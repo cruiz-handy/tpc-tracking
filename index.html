@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Professional Couriers | tpcindia.com</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   
-  <!-- Firebase SDKs (Compat Version for Easy Static Hosting) -->
+  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 
@@ -26,11 +26,10 @@
     .tpc-orange-text { color: #e85c1b; }
     .tpc-dark-purple { background-color: #464257; }
     
-    /* Custom Radio Styling */
     input[type="radio"].tpc-radio {
       accent-color: #0075ff;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
     }
 
     /* Timeline Vertical Red Line */
@@ -90,7 +89,6 @@
       background-color: #da121a;
     }
 
-    /* Chat Bubble Shape */
     .chat-option-pill {
       border: 1px solid #666;
       border-radius: 4px 18px 18px 18px;
@@ -106,27 +104,22 @@
 </head>
 <body class="bg-gray-100 flex justify-center">
 
-  <!-- Main Mobile/Responsive Container -->
   <div class="w-full max-w-[430px] bg-white min-h-screen shadow-xl relative flex flex-col">
 
     <!-- Top Sticky Header -->
     <header class="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-sm">
-      <!-- TPC Logo SVG -->
       <div onclick="goHome()" class="cursor-pointer flex items-center">
         <svg width="185" height="42" viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Yellow & Orange Kites -->
           <polygon points="10,12 28,6 24,22" fill="#FBB03B"/>
           <polygon points="22,8 34,4 31,26" fill="#F15A24"/>
           <text x="38" y="18" fill="#DA121A" font-family="Arial, sans-serif" font-weight="bold" font-size="9">THE</text>
           <text x="38" y="33" fill="#DA121A" font-family="Arial, sans-serif" font-weight="900" font-size="18" letter-spacing="0.5">PROFESSIONAL</text>
-          <!-- Red Swoosh Arrow -->
           <path d="M32 28 L195 28 L189 23 M195 28 L189 33" stroke="#DA121A" stroke-width="1.8" fill="none"/>
           <text x="142" y="42" fill="#DA121A" font-family="Arial, sans-serif" font-weight="bold" font-size="9">COURIERS</text>
           <text x="38" y="51" fill="#3FA9F5" font-family="Arial, sans-serif" font-weight="600" font-size="6.2">DOMESTIC • INTERNATIONAL • COURIER, CARGO &amp; PREMIUM SERVICES</text>
         </svg>
       </div>
 
-      <!-- Hamburger Button -->
       <button onclick="toggleMenu()" class="border border-gray-300 rounded px-3 py-2 bg-white hover:bg-gray-50 focus:outline-none">
         <div class="w-5 h-0.5 bg-gray-600 mb-1"></div>
         <div class="w-5 h-0.5 bg-gray-600 mb-1"></div>
@@ -136,7 +129,7 @@
 
     <!-- Dropdown Menu Overlay -->
     <div id="mobileMenu" class="hidden absolute top-[66px] left-0 w-full bg-white z-50 px-6 py-5 shadow-lg border-b border-gray-200">
-      <ul class="space-y-4 font-bold text-[16px] text-black">
+      <ul class="space-y-4 font-semibold text-[16px] text-black">
         <li><a href="#" onclick="goHome(); toggleMenu()" class="block">Home</a></li>
         <li><a href="#aboutSection" onclick="goHome(); toggleMenu()" class="block">About Us</a></li>
         <li><a href="#servicesSection" onclick="goHome(); toggleMenu()" class="block">Services</a></li>
@@ -144,13 +137,13 @@
         <li><a href="#footerSection" onclick="goHome(); toggleMenu()" class="block">Operations</a></li>
       </ul>
       <div class="mt-5 space-y-3 flex flex-col items-start">
-        <button class="tpc-red text-white font-semibold text-sm px-6 py-2.5 rounded-full w-44 text-center leading-tight shadow">
+        <button class="tpc-red text-white font-medium text-sm px-6 py-2.5 rounded-full w-44 text-center leading-tight shadow">
           Request a<br>Pickup
         </button>
-        <button class="border border-gray-500 text-black font-semibold text-sm px-6 py-2.5 rounded-2xl w-44 text-center leading-tight">
+        <button class="border border-gray-500 text-black font-medium text-sm px-6 py-2.5 rounded-2xl w-44 text-center leading-tight">
           Customer<br>Care
         </button>
-        <button class="border border-gray-500 text-black font-semibold text-sm px-6 py-2 rounded-full text-center">
+        <button class="border border-gray-500 text-black font-medium text-sm px-6 py-2 rounded-full text-center">
           Login
         </button>
       </div>
@@ -158,14 +151,13 @@
 
     <!-- Left Floating Red Tab -->
     <div class="fixed left-0 top-1/2 -translate-y-1/2 z-30 tpc-red text-white w-6 h-9 rounded-r-full flex items-center justify-center shadow-md cursor-pointer">
-      <span class="font-bold text-sm">&rsaquo;</span>
+      <span class="font-medium text-sm">&rsaquo;</span>
     </div>
 
     <!-- ==================== VIEW 1: HOME PAGE ==================== -->
     <main id="homeView" class="flex-1">
-      <!-- Top Tagline -->
       <div class="text-center pt-3 pb-2 px-4">
-        <h2 class="text-[#7c3f3f] font-bold text-[15px] leading-snug">
+        <h2 class="text-[#7c3f3f] font-semibold text-[15px] leading-snug">
           India's Premier Express and Logistics<br>Company
         </h2>
       </div>
@@ -173,34 +165,28 @@
       <!-- 5-Slide Hero Carousel -->
       <div class="relative mx-4 overflow-hidden rounded-sm shadow-sm bg-gray-100 h-[225px]">
         <div id="carouselTrack" class="flex transition-transform duration-500 ease-out h-full">
-          <!-- Slide 1 -->
           <div class="min-w-full h-full relative">
             <img src="images/slide1.jpg" onerror="this.src='https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=800&q=80'" alt="Delivery 1" class="w-full h-full object-cover opacity-90" />
             <div class="absolute inset-0 bg-white/15"></div>
           </div>
-          <!-- Slide 2 -->
           <div class="min-w-full h-full relative">
             <img src="images/slide2.jpg" onerror="this.src='https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=800&q=80'" alt="Delivery 2" class="w-full h-full object-cover opacity-90" />
             <div class="absolute inset-0 bg-white/15"></div>
           </div>
-          <!-- Slide 3 -->
           <div class="min-w-full h-full relative">
             <img src="images/slide3.jpg" onerror="this.src='https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=800&q=80'" alt="Delivery 3" class="w-full h-full object-cover opacity-90" />
             <div class="absolute inset-0 bg-white/15"></div>
           </div>
-          <!-- Slide 4 -->
           <div class="min-w-full h-full relative">
             <img src="images/slide4.jpg" onerror="this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80'" alt="Delivery 4" class="w-full h-full object-cover opacity-90" />
             <div class="absolute inset-0 bg-white/15"></div>
           </div>
-          <!-- Slide 5 -->
           <div class="min-w-full h-full relative">
             <img src="images/slide5.jpg" onerror="this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80'" alt="Delivery 5" class="w-full h-full object-cover opacity-90" />
             <div class="absolute inset-0 bg-white/15"></div>
           </div>
         </div>
 
-        <!-- 5 Dots Indicator -->
         <div class="absolute bottom-3 left-0 right-0 flex justify-center space-x-2.5 z-10">
           <button onclick="goToSlide(0)" class="slide-dot w-3 h-3 rounded-full border-2 border-white bg-white"></button>
           <button onclick="goToSlide(1)" class="slide-dot w-3 h-3 rounded-full border-2 border-white bg-transparent"></button>
@@ -214,19 +200,18 @@
       <div class="px-5 pt-6 pb-4">
         <div class="flex items-center justify-between gap-2">
           <div class="flex-1">
-            <label id="trackingLabel" class="block text-[13px] font-extrabold text-black tracking-wide uppercase">
+            <label id="trackingLabel" class="block text-[13px] font-semibold text-black tracking-wide uppercase">
               CONSIGNMENT NUMBER
             </label>
             <input id="trackingInput" type="text" placeholder="Enter tracking number" class="w-full text-sm text-gray-700 placeholder-gray-400 border-b border-gray-200 py-1.5 focus:outline-none focus:border-red-600 uppercase" />
           </div>
-          <button onclick="initiateTracking()" class="tpc-red text-white text-xs font-semibold px-4 py-2.5 rounded shadow hover:bg-red-700 transition">
+          <button onclick="initiateTracking()" class="tpc-red text-white text-xs font-medium px-4 py-2.5 rounded shadow hover:bg-red-700 transition">
             SEARCH
           </button>
         </div>
 
         <!-- App Store Badges -->
         <div class="flex justify-center gap-3 mt-7">
-          <!-- Google Play Badge -->
           <div class="bg-black text-white rounded-md px-3 py-1.5 flex items-center gap-2 border border-gray-700 cursor-pointer">
             <svg class="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
@@ -236,38 +221,37 @@
             </svg>
             <div class="leading-none">
               <div class="text-[8px] uppercase">GET IT ON</div>
-              <div class="text-[13px] font-semibold">Google Play</div>
+              <div class="text-[13px] font-medium">Google Play</div>
             </div>
           </div>
 
-          <!-- App Store Badge -->
           <div class="bg-black text-white rounded-md px-3 py-1.5 flex items-center gap-2 border border-gray-700 cursor-pointer">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.01 2.97 1.07.08 2.16-.53 2.83-1.34z"/>
             </svg>
             <div class="leading-none">
               <div class="text-[8px]">Download on the</div>
-              <div class="text-[13px] font-semibold">App Store</div>
+              <div class="text-[13px] font-medium">App Store</div>
             </div>
           </div>
         </div>
 
         <!-- Red Category Bar -->
-        <div class="tpc-red text-white rounded-md mt-4 py-3 px-3 flex justify-around items-center text-[13px] font-medium shadow">
-          <button onclick="selectTrackMode('Domestic')" class="hover:underline focus:font-bold">Domestic</button>
-          <button onclick="selectTrackMode('International')" class="hover:underline focus:font-bold">International</button>
-          <button onclick="selectTrackMode('RefNo')" class="hover:underline focus:font-bold">Ref No.</button>
-          <button onclick="openMassTracking()" class="hover:underline focus:font-bold">Mass</button>
+        <div class="tpc-red text-white rounded-md mt-4 py-3 px-3 flex justify-around items-center text-[13px] font-normal shadow">
+          <button onclick="selectTrackMode('Domestic')" class="hover:underline">Domestic</button>
+          <button onclick="selectTrackMode('International')" class="hover:underline">International</button>
+          <button onclick="selectTrackMode('RefNo')" class="hover:underline">Ref No.</button>
+          <button onclick="openMassTracking()" class="hover:underline">Mass</button>
         </div>
       </div>
 
-      <!-- Content Sections (About, Fraud Notice, Logo, Vision, Premium Services) -->
+      <!-- Content Sections -->
       <section id="aboutSection" class="px-6 pt-6 pb-8 space-y-6 text-[#333333]">
         <div>
-          <h2 class="tpc-orange-text font-extrabold text-[22px] leading-tight mb-3">
+          <h2 class="tpc-orange-text font-bold text-[22px] leading-tight mb-3">
             RELIABILITY.<br>DELIVERED.
           </h2>
-          <div class="space-y-4 text-[13.5px] font-semibold leading-relaxed text-gray-800">
+          <div class="space-y-4 text-[13.5px] font-normal leading-relaxed text-gray-800">
             <p>Established in 1987, The Professional Couriers, a pioneer, now proudly stands among India’s leading express and logistics companies.</p>
             <p>Our scope of operations covers air, rail and road and stretches from metros and mega cities to the remotest corners of the country and the globe.</p>
             <p>We have world-class infrastructure, cutting edge AI-driven technology, and a fast-growing number of 1000 hubs and sub hubs, 3300 branches. We serve over 70,000 destinations in 200+ countries.</p>
@@ -278,20 +262,19 @@
         </div>
 
         <div class="pt-2">
-          <h2 class="tpc-orange-text font-extrabold text-[21px] leading-tight mb-3">
+          <h2 class="tpc-orange-text font-bold text-[21px] leading-tight mb-3">
             Customised &amp; diverse courier services. Delivered.
           </h2>
-          <p class="text-[13.5px] font-semibold leading-relaxed text-gray-800">
+          <p class="text-[13.5px] font-normal leading-relaxed text-gray-800">
             Our sweeping range of solutions cover delivering all types of cargo - documents, high value, critical and urgent shipments. Across India and the world. Our 200+ major hubs, 850+ sub hubs, 3300+ branches, and 70,000+ delivery points across India, ensure the smooth movement of shipments to every nook and corner of the country. And to over 200 countries via our international network. Want to stay updated on consignment status? Our robust web-based tracking system will let you do just that.
           </p>
         </div>
 
-        <!-- Fraud Awareness Notice -->
         <div class="pt-2">
-          <h2 class="tpc-orange-text font-extrabold text-[20px] leading-tight mb-3">
+          <h2 class="tpc-orange-text font-bold text-[20px] leading-tight mb-3">
             Fraud Awareness<br>Notice
           </h2>
-          <div class="space-y-4 text-[13px] font-semibold leading-relaxed text-gray-800">
+          <div class="space-y-4 text-[13px] font-normal leading-relaxed text-gray-800">
             <p>The Professional Couriers never asks customers to pay any delivery charges through mobile links or UPI methods. Please treat any such request over the phone as a fraud call.</p>
             <p>Under no circumstances, will The Professional Couriers be liable for any sort of loss caused due to identity theft or phishing e-mails or vishing calls or URL or in similar way/pattern what-so-ever.</p>
             <p>Any suspicious delivery charge payment requests from individuals or employees should immediately be reported on email to <a href="mailto:ho@tpcglobe.com" class="underline text-gray-900">ho@tpcglobe.com</a></p>
@@ -299,7 +282,6 @@
           </div>
         </div>
 
-        <!-- Our New Logo -->
         <div class="pt-4">
           <div class="mb-2">
             <svg width="175" height="40" viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -312,16 +294,15 @@
               <text x="38" y="51" fill="#3FA9F5" font-family="Arial, sans-serif" font-weight="600" font-size="6.2">DOMESTIC • INTERNATIONAL • COURIER, CARGO &amp; PREMIUM SERVICES</text>
             </svg>
           </div>
-          <h3 class="tpc-orange-text font-extrabold text-[19px] mb-2">Our new logo</h3>
-          <p class="text-[13px] font-semibold leading-relaxed text-gray-800">
+          <h3 class="tpc-orange-text font-bold text-[19px] mb-2">Our new logo</h3>
+          <p class="text-[13px] font-normal leading-relaxed text-gray-800">
             The new logo of The Professional Couriers perfectly captures the vision of the company - which is to expand its reach, while delivering world class service, value for money, and propelling the company to a position of leadership. The motif of two kites in tandem in the new logo is symbolic of its vision to soar high, to conquer new horizons and to explore new frontiers. The 'Yellow Kite' represents sunshine and optimism and the 'Orange Kite' represents energy and dedication.
           </p>
         </div>
 
-        <!-- VISION -->
         <div class="pt-3">
-          <h3 class="tpc-orange-text font-extrabold text-[19px] mb-2 uppercase">VISION</h3>
-          <div class="space-y-3 text-[13px] font-semibold leading-relaxed text-gray-800">
+          <h3 class="tpc-orange-text font-bold text-[19px] mb-2 uppercase">VISION</h3>
+          <div class="space-y-3 text-[13px] font-normal leading-relaxed text-gray-800">
             <p>To become India’s largest courier and logistics company and to be known for the most cost-effective and efficient services.</p>
             <p>To continue to deliver on our promise of a ‘Safe, timely and cost-effective’ delivery experience via the latest technology, non-stop network expansion and customized solutions.</p>
             <p>Pursue value-addition at every touchpoint for a peerless client experience.</p>
@@ -333,34 +314,32 @@
 
       <!-- Reach Us to Reach Them & Premium Services -->
       <section id="servicesSection" class="bg-gray-50 px-5 py-8 border-t border-gray-200">
-        <div class="tpc-red text-white text-center italic font-bold text-[15px] py-2 px-4 mb-6 shadow-sm">
+        <div class="tpc-red text-white text-center italic font-semibold text-[15px] py-2 px-4 mb-6 shadow-sm">
           Reach Us to Reach Them
         </div>
 
         <div class="text-center mb-8">
-          <h3 class="font-extrabold text-[16px] text-gray-900 uppercase mb-3">
+          <h3 class="font-bold text-[16px] text-gray-900 uppercase mb-3">
             PROFESSIONAL SERVICE.<br>DELIVERED.
           </h3>
-          <p class="text-[12px] font-semibold text-gray-700 leading-relaxed mb-3">
+          <p class="text-[12px] font-normal text-gray-700 leading-relaxed mb-3">
             We are constantly evolving with the changing times. And we are constantly strengthening and expanding our network. We are on mission-mode when it comes to ensuring the safety of the consignment you have entrusted us with. We ensure customer delight through the timely and safe delivery of packages, consistently.
           </p>
-          <p class="text-[12px] font-semibold text-gray-700 leading-relaxed">
+          <p class="text-[12px] font-normal text-gray-700 leading-relaxed">
             All of this is achieved via professional management, flawless teamwork, a constant refinement of our services and a ceaseless effort to constantly widen our network. Since our name is The Professional Couriers, we are always obliged to be thoroughly professional.
           </p>
         </div>
 
         <div class="text-center mb-6">
-          <h3 class="font-extrabold text-[16px] text-gray-900 uppercase mb-2">
+          <h3 class="font-bold text-[16px] text-gray-900 uppercase mb-2">
             OUR PREMIUM SERVICES.
           </h3>
-          <p class="text-[12px] font-semibold text-gray-700 leading-relaxed">
+          <p class="text-[12px] font-normal text-gray-700 leading-relaxed">
             Our premium services include express deliveries, specialised in offering the safest and fastest delivery of urgent consignments; e-commerce services; international courier and cargo services, business-class services with time-sensitive consignments delivered with utmost care and safety.
           </p>
         </div>
 
-        <!-- 5 Service Cards Grid -->
         <div class="space-y-4">
-          <!-- 1. Pro premium -->
           <div class="bg-white p-2 shadow-sm border border-gray-100 flex items-center gap-3">
             <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=80" class="w-28 h-24 object-cover" alt="Pro Premium" />
             <div class="flex-1 text-center">
@@ -369,7 +348,6 @@
             </div>
           </div>
 
-          <!-- 2. Pro eserve -->
           <div class="bg-white p-2 shadow-sm border border-gray-100 flex items-center gap-3">
             <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=300&q=80" class="w-28 h-24 object-cover" alt="Pro Eserve" />
             <div class="flex-1 text-center">
@@ -378,7 +356,6 @@
             </div>
           </div>
 
-          <!-- 3. PRIORITY CLASS -->
           <div class="bg-white p-2 shadow-sm border border-gray-100 flex items-center gap-3">
             <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=300&q=80" class="w-28 h-24 object-cover" alt="Priority Class" />
             <div class="flex-1 text-center">
@@ -387,23 +364,21 @@
             </div>
           </div>
 
-          <!-- 4. INTERNATIONAL COURIERS -->
           <div class="bg-white p-2 shadow-sm border border-gray-100 flex items-center gap-3">
             <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=300&q=80" class="w-28 h-24 object-cover" alt="International" />
             <div class="flex-1 text-center">
-              <div class="text-[#da121a] font-black text-[11px]">THE PROFESSIONAL</div>
-              <div class="text-gray-500 text-[7px] font-semibold">INTERNATIONAL COURIERS</div>
+              <div class="text-[#da121a] font-bold text-[11px]">THE PROFESSIONAL</div>
+              <div class="text-gray-500 text-[7px] font-medium">INTERNATIONAL COURIERS</div>
             </div>
           </div>
 
-          <!-- 5. Pro EX -->
           <div class="bg-white p-2 shadow-sm border border-gray-100 flex items-center gap-3">
             <div class="w-28 h-24 bg-neutral-700 text-white flex flex-col items-center justify-center p-1 text-center">
               <div class="bg-white text-black px-2 py-0.5 rounded-t-full font-bold text-xs">Pro<span class="text-[#da121a]">EX</span></div>
-              <div class="text-[#da121a] font-black text-lg leading-none mt-1">2X <span class="text-[7px] text-white font-normal inline-block text-left leading-tight">QUALITY<br>SECURITY<br>SPEED</span></div>
+              <div class="text-[#da121a] font-bold text-lg leading-none mt-1">2X <span class="text-[7px] text-white font-normal inline-block text-left leading-tight">QUALITY<br>SECURITY<br>SPEED</span></div>
             </div>
             <div class="flex-1 text-center">
-              <div class="font-extrabold text-2xl text-gray-800">Pro<span class="text-[#da121a]">EX</span></div>
+              <div class="font-bold text-2xl text-gray-800">Pro<span class="text-[#da121a]">EX</span></div>
               <div class="text-[7px] text-gray-400">The Ultra premium standard</div>
             </div>
           </div>
@@ -414,32 +389,32 @@
     <!-- ==================== VIEW 2: MASS TRACKING ==================== -->
     <section id="massTrackingView" class="hidden flex-1 px-5 py-6">
       <div class="h-14 w-full bg-gradient-to-r from-[#3a364e] to-[#524c6b] rounded mb-6"></div>
-      <h2 class="text-[20px] font-bold text-gray-800 mb-5">Multiple Consignment Tracking</h2>
+      <h2 class="text-[20px] font-semibold text-gray-800 mb-5">Multiple Consignment Tracking</h2>
 
       <div class="flex gap-3 mb-6">
-        <button id="stdTrackBtn" onclick="setMassType('standard')" class="border border-gray-600 rounded-full px-5 py-2 text-xs font-semibold bg-gray-100">Standard Track</button>
-        <button id="prmTrackBtn" onclick="setMassType('premium')" class="border border-gray-600 rounded-full px-5 py-2 text-xs font-semibold bg-white">Premium Track</button>
+        <button id="stdTrackBtn" onclick="setMassType('standard')" class="border border-gray-600 rounded-full px-5 py-2 text-xs font-medium bg-gray-100">Standard Track</button>
+        <button id="prmTrackBtn" onclick="setMassType('premium')" class="border border-gray-600 rounded-full px-5 py-2 text-xs font-medium bg-white">Premium Track</button>
       </div>
 
-      <p id="massInstructions" class="text-[13px] font-semibold text-gray-700 leading-relaxed mb-5">
+      <p id="massInstructions" class="text-[13px] font-normal text-gray-700 leading-relaxed mb-5">
         Please enter a maximum of 100 consignment numbers only each time for multiple tracking. Enter the Consignment number seperated by comma (,) Eg:-(BLR12345678, BLR12345679) for discontinuous numbers or first consignment number and last 3 digits of the last consignment number separated by hyphen (-) (BLR12345678-098)
       </p>
 
       <div id="premiumRadios" class="hidden flex items-center gap-6 mb-5">
-        <label class="flex items-center gap-2 text-sm font-semibold">
+        <label class="flex items-center gap-2 text-sm font-normal">
           <input type="radio" name="premPrefix" value="PRO" checked class="tpc-radio"> PRO
         </label>
-        <label class="flex items-center gap-2 text-sm font-semibold">
+        <label class="flex items-center gap-2 text-sm font-normal">
           <input type="radio" name="premPrefix" value="PRC" class="tpc-radio"> PRC
         </label>
       </div>
 
       <div class="flex items-center gap-3 mb-4">
-        <label class="text-sm font-semibold text-gray-800 whitespace-nowrap">Consignment No</label>
+        <label class="text-sm font-normal text-gray-800 whitespace-nowrap">Consignment No</label>
         <input id="massInput" type="text" placeholder="Enter here" class="flex-1 border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-red-500" />
       </div>
 
-      <button onclick="initiateMassTracking()" class="border border-gray-600 rounded-full px-7 py-2 text-xs font-semibold hover:bg-gray-100">
+      <button onclick="initiateMassTracking()" class="border border-gray-600 rounded-full px-7 py-2 text-xs font-medium hover:bg-gray-100">
         Track
       </button>
     </section>
@@ -447,38 +422,37 @@
     <!-- ==================== VIEW 3: DYNAMIC CAPTCHA ==================== -->
     <section id="captchaView" class="hidden flex-1 bg-gray-100 px-5 py-8">
       <div class="bg-white rounded-xl shadow-md p-6 text-center">
-        <p class="text-[13.5px] font-semibold text-gray-700 mb-6 leading-relaxed">
+        <p class="text-[13.5px] font-normal text-gray-700 mb-6 leading-relaxed">
           Dear Patron, please validate this captcha for getting tracking information.
         </p>
 
-        <h3 class="text-[16px] font-bold text-gray-900 mb-4">Verify Captcha</h3>
+        <h3 class="text-[16px] font-semibold text-gray-900 mb-4">Verify Captcha</h3>
 
         <div class="flex items-center justify-center gap-4 mb-3">
           <canvas id="captchaCanvas" width="165" height="45" class="bg-white"></canvas>
-          <button onclick="generateCaptcha()" class="text-blue-700 underline text-xs font-semibold">Refresh</button>
+          <button onclick="generateCaptcha()" class="text-blue-700 underline text-xs font-medium">Refresh</button>
         </div>
 
         <input id="captchaInput" type="text" placeholder="Enter Captcha" class="w-full border border-gray-300 rounded px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-red-600" />
-        <p id="captchaError" class="hidden text-xs text-red-600 font-semibold mb-2">Invalid Captcha! Please try again.</p>
+        <p id="captchaError" class="hidden text-xs text-red-600 font-medium mb-2">Invalid Captcha! Please try again.</p>
 
-        <button onclick="verifyCaptchaAndTrack()" class="w-full tpc-red text-white font-bold py-2.5 rounded text-sm mt-2 shadow hover:bg-red-700">
+        <button onclick="verifyCaptchaAndTrack()" class="w-full tpc-red text-white font-medium py-2.5 rounded text-sm mt-2 shadow hover:bg-red-700">
           Submit
         </button>
 
-        <!-- App Store Badges inside Captcha Card -->
         <div class="flex justify-center gap-2.5 mt-7">
           <div class="bg-black text-white rounded px-2.5 py-1 flex items-center gap-1.5">
             <span class="text-green-400 text-sm">&#9654;</span>
             <div class="text-left leading-none">
               <div class="text-[7px]">GET IT ON</div>
-              <div class="text-[11px] font-semibold">Google Play</div>
+              <div class="text-[11px] font-medium">Google Play</div>
             </div>
           </div>
           <div class="bg-black text-white rounded px-2.5 py-1 flex items-center gap-1.5">
             <span class="text-white text-sm">&#63743;</span>
             <div class="text-left leading-none">
               <div class="text-[7px]">Download on the</div>
-              <div class="text-[11px] font-semibold">App Store</div>
+              <div class="text-[11px] font-medium">App Store</div>
             </div>
           </div>
         </div>
@@ -488,72 +462,64 @@
     <!-- ==================== VIEW 4: TRACK N TRACE RESULT ==================== -->
     <section id="trackResultView" class="hidden flex-1 bg-gray-100 px-4 py-6 space-y-4">
       
-      <!-- Loading Spinner -->
       <div id="loadingSpinner" class="hidden text-center py-10">
         <div class="inline-block w-8 h-8 border-4 border-red-600 border-t-transparent rounded-full animate-spin"></div>
-        <p class="text-xs font-semibold text-gray-600 mt-2">Fetching consignment details...</p>
+        <p class="text-xs font-normal text-gray-600 mt-2">Fetching consignment details...</p>
       </div>
 
       <div id="trackingResultContent" class="space-y-4">
-        <!-- Top Stepper Card -->
         <div class="bg-white rounded-xl shadow-sm p-6 text-center">
-          <h2 class="font-oswald text-[32px] font-semibold text-[#1e1b2e] tracking-wide mb-1">Track n Trace</h2>
+          <h2 class="font-oswald text-[32px] font-medium text-[#1e1b2e] tracking-wide mb-1">Track n Trace</h2>
           <div class="w-16 h-1 bg-gradient-to-r from-red-600 to-orange-400 mx-auto rounded-full mb-8"></div>
 
-          <!-- 3-Step Progress Bar -->
           <div class="relative flex justify-between items-center px-4 mb-2">
-            <!-- Connecting Gray Line -->
             <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-[2px] bg-gray-200 z-0"></div>
 
-            <!-- Step 1: Booked -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconBooked" class="text-lg mb-1">📦</div>
               <div id="dotBooked" class="w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center">
                 <div class="w-2.5 h-2.5 rounded-full bg-red-600"></div>
               </div>
-              <span class="text-[11px] font-bold text-gray-600 mt-2">Booked</span>
+              <span class="text-[11px] font-medium text-gray-600 mt-2">Booked</span>
             </div>
 
-            <!-- Step 2: Transit -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconTransit" class="hidden text-lg mb-1">🚚</div>
               <div id="dotTransit" class="w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center">
                 <div id="innerTransit" class="hidden w-2.5 h-2.5 rounded-full bg-red-600"></div>
               </div>
-              <span class="text-[11px] font-bold text-gray-600 mt-2">Transit</span>
+              <span class="text-[11px] font-medium text-gray-600 mt-2">Transit</span>
             </div>
 
-            <!-- Step 3: Delivered -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconDelivered" class="hidden text-lg mb-1">✅</div>
               <div id="dotDelivered" class="w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center">
                 <div id="innerDelivered" class="hidden w-2.5 h-2.5 rounded-full bg-red-600"></div>
               </div>
-              <span class="text-[11px] font-bold text-gray-600 mt-2">Delivered</span>
+              <span class="text-[11px] font-medium text-gray-600 mt-2">Delivered</span>
             </div>
           </div>
         </div>
 
-        <!-- Status Summary & Buttons Card -->
         <div class="bg-white rounded-xl shadow-sm p-5 text-center">
           <div class="bg-[#fdf2f2] border-l-4 border-[#da121a] rounded-r-lg p-4 mb-5">
-            <p id="statusHeadline" class="text-[14.5px] font-semibold text-gray-800 leading-relaxed">
-              TPC1001 is booked at CHENNAI on Monday, November 30, 2026 at 10:30:00
+            <p id="statusHeadline" class="text-[14px] font-normal text-gray-800 leading-relaxed">
+              TPC1001 is booked at CHENNAI on Tuesday, December 01, 2026 at 01:49:00
             </p>
           </div>
 
           <div class="flex flex-col items-center space-y-3">
-            <button onclick="scrollToDetails()" class="tpc-red text-white font-semibold text-sm px-8 py-2.5 rounded-full shadow hover:bg-red-700">
+            <button onclick="scrollToDetails()" class="tpc-red text-white font-medium text-sm px-8 py-2.5 rounded-full shadow hover:bg-red-700">
               View All Details
             </button>
-            <button class="border border-[#da121a] text-[#da121a] font-semibold text-sm px-7 py-2 rounded-full">
+            <button class="border border-[#da121a] text-[#da121a] font-medium text-sm px-7 py-2 rounded-full">
               Request For Confirmation
             </button>
           </div>
 
           <div class="flex items-center justify-between mt-5 pt-3 border-t border-gray-100">
-            <span class="text-xs font-semibold text-gray-700 text-left">If there is any service<br>issue</span>
-            <button class="border border-[#da121a] text-[#da121a] font-semibold text-xs px-5 py-2 rounded-full">
+            <span class="text-xs font-normal text-gray-700 text-left">If there is any service<br>issue</span>
+            <button class="border border-[#da121a] text-[#da121a] font-medium text-xs px-5 py-2 rounded-full">
               Register<br>Complaint
             </button>
           </div>
@@ -561,66 +527,63 @@
 
         <!-- Detailed Information & Bottom-Up Branch Timeline -->
         <div id="allDetailsSection" class="bg-white rounded-xl shadow-sm p-5 space-y-4">
-          <p id="enquiryTimestamp" class="text-[11.5px] font-semibold text-gray-500 leading-relaxed">
-            Status Enquiry made on Nov 30, 2026 at 23:00:00 | For consignee, receiver and proof of delivery details, please contact the booking station.
+          <p id="enquiryTimestamp" class="text-[11.5px] font-normal text-gray-500 leading-relaxed">
+            Status Enquiry made on Dec 01, 2026 at 02:00:00 | For consignee, receiver and proof of delivery details, please contact the booking station.
           </p>
 
           <div class="border-b border-gray-200 pb-2">
-            <div class="text-[10px] font-bold text-gray-500 uppercase">CONSIGNMENT NO.</div>
-            <div id="detailConsignmentNo" class="text-[15px] font-extrabold text-gray-900">TPC1001</div>
+            <div class="text-[10px] font-medium text-gray-500 uppercase">CONSIGNMENT NO.</div>
+            <div id="detailConsignmentNo" class="text-[15px] font-semibold text-gray-900">TPC1001</div>
           </div>
 
           <div class="border-b border-gray-200 pb-2">
-            <div class="text-[10px] font-bold text-gray-500 uppercase">ORIGIN</div>
-            <div id="detailOrigin" class="text-[15px] font-extrabold text-gray-900">Chennai</div>
+            <div class="text-[10px] font-medium text-gray-500 uppercase">ORIGIN</div>
+            <div id="detailOrigin" class="text-[15px] font-semibold text-gray-900">Chennai</div>
           </div>
 
           <div class="border-b border-gray-200 pb-2">
-            <div class="text-[10px] font-bold text-gray-500 uppercase">DESTINATION</div>
-            <div id="detailDestination" class="text-[15px] font-extrabold text-gray-900">Kochi</div>
+            <div class="text-[10px] font-medium text-gray-500 uppercase">DESTINATION</div>
+            <div id="detailDestination" class="text-[15px] font-semibold text-gray-900">Kochi</div>
           </div>
 
           <div>
-            <div class="text-xs font-semibold text-gray-800 mb-1.5">For international Consignments :</div>
-            <button class="border border-[#da121a] text-[#da121a] font-semibold text-xs px-6 py-1.5 rounded-full">Click Here</button>
+            <div class="text-xs font-normal text-gray-800 mb-1.5">For international Consignments :</div>
+            <button class="border border-[#da121a] text-[#da121a] font-medium text-xs px-6 py-1.5 rounded-full">Click Here</button>
           </div>
 
           <div class="pt-2">
-            <div class="text-[11px] font-extrabold text-[#e8a317] uppercase border-b border-gray-200 pb-1 mb-3">DELIVERY DETAILS</div>
+            <div class="text-[11px] font-semibold text-[#e8a317] uppercase border-b border-gray-200 pb-1 mb-3">DELIVERY DETAILS</div>
             <div class="border-b border-gray-200 pb-2 mb-3">
-              <div class="text-[10px] font-bold text-gray-500 uppercase">STATUS</div>
-              <div id="detailStatus" class="text-[15px] font-extrabold text-gray-900">Booked</div>
+              <div class="text-[10px] font-medium text-gray-500 uppercase">STATUS</div>
+              <div id="detailStatus" class="text-[15px] font-semibold text-gray-900">Booked</div>
             </div>
             <div class="flex justify-between border-b border-gray-200 pb-2">
               <div>
-                <div class="text-[10px] font-bold text-gray-500 uppercase">DATE</div>
-                <div id="detailDate" class="text-[13px] font-extrabold text-gray-900">Monday, November 30, 2026</div>
+                <div class="text-[10px] font-medium text-gray-500 uppercase">DATE</div>
+                <div id="detailDate" class="text-[13px] font-semibold text-gray-900">Tuesday, December 01, 2026</div>
               </div>
               <div class="text-right">
-                <div class="text-[10px] font-bold text-gray-500 uppercase">TIME</div>
-                <div id="detailTime" class="text-[13px] font-extrabold text-gray-900">10:30:00</div>
+                <div class="text-[10px] font-medium text-gray-500 uppercase">TIME</div>
+                <div id="detailTime" class="text-[13px] font-semibold text-gray-900">01:49:00</div>
               </div>
             </div>
           </div>
 
-          <!-- FORWARDING DETAILS (Bottom-to-Top: CHENNAI at bottom -> CHENNAI MAIN HUB -> Destination at top) -->
           <div class="pt-2">
-            <div class="text-[11px] font-extrabold text-[#e8a317] uppercase mb-4">FORWARDING DETAILS</div>
-            <div id="forwardingTimeline" class="timeline-container space-y-4">
-              <!-- Timeline cards injected dynamically (Latest at top with Orange dot, Past below with Red dot, CHENNAI at bottom) -->
-            </div>
+            <div class="text-[11px] font-semibold text-[#e8a317] uppercase mb-4">FORWARDING DETAILS</div>
+            <div id="forwardingTimeline" class="timeline-container space-y-4"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== FOOTER (Important Links) ==================== -->
+    <!-- ==================== FOOTER ==================== -->
     <footer id="footerSection" class="mt-auto">
       <div class="tpc-dark-purple text-white px-5 py-8 text-center">
-        <h3 class="text-[17px] font-bold mb-2">Important Links</h3>
+        <h3 class="text-[17px] font-semibold mb-2">Important Links</h3>
         <div class="w-14 h-0.5 bg-[#da121a] mx-auto mb-5"></div>
 
-        <p class="text-[11.5px] leading-loose text-gray-200 font-medium mb-6">
+        <p class="text-[11.5px] leading-loose text-gray-200 font-normal mb-6">
           Home &nbsp;|&nbsp; About Us &nbsp;|&nbsp; Services &nbsp;|&nbsp; Network &nbsp;|&nbsp;
           Operations &nbsp;|&nbsp; Request a pickup &nbsp;|&nbsp; Log In &nbsp;|&nbsp;
           Customer Care &nbsp;|&nbsp; Request to Patrons &nbsp;|&nbsp;
@@ -633,11 +596,11 @@
 
         <div class="mb-6">
           <p class="text-[12px] text-gray-200 mb-2">Sign up for industry alert, news and insights from us!</p>
-          <button class="tpc-red text-white text-xs font-semibold px-4 py-1.5 rounded">Subscribe</button>
+          <button class="tpc-red text-white text-xs font-medium px-4 py-1.5 rounded">Subscribe</button>
         </div>
 
         <div class="flex items-center justify-center gap-3 mb-6">
-          <span class="text-xs font-semibold">Follow us on</span>
+          <span class="text-xs font-normal">Follow us on</span>
           <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">IG</span>
           <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">f</span>
           <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">𝕏</span>
@@ -646,7 +609,7 @@
         </div>
 
         <div>
-          <p class="text-[12px] font-semibold mb-2">TPC GO 🚀 has officially launched — check it out!</p>
+          <p class="text-[12px] font-normal mb-2">TPC GO 🚀 has officially launched — check it out!</p>
           <div class="flex justify-center gap-3">
             <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">&#9654;</span>
             <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">&#63743;</span>
@@ -654,7 +617,6 @@
         </div>
       </div>
 
-      <!-- Bottom Red Copyright Bar -->
       <div class="tpc-red text-white text-center px-4 py-4 text-[10.5px]">
         <p class="mb-1">&copy; 2026 All Rights Reserved The Professional Couriers</p>
         <p class="space-x-3">
@@ -668,15 +630,13 @@
       </div>
     </footer>
 
-    <!-- ==================== RIGHT-SIDE FLOATING CHATBOT ==================== -->
-    <!-- Floating Courier Agent Button (Right Side) -->
-    <button onclick="toggleChatBox()" class="fixed bottom-5 right-5 z-50 w-13 h-13 rounded-full bg-[#f5cba7] border-2 border-white shadow-lg flex items-center justify-center overflow-hidden hover:scale-105 transition">
-      <svg class="w-11 h-11" viewBox="0 0 64 64">
+    <!-- ==================== RIGHT-SIDE FLOATING CHATBOT (PNG AVATAR) ==================== -->
+    <button onclick="toggleChatBox()" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#f5cba7] border-2 border-white shadow-lg flex items-center justify-center overflow-hidden hover:scale-105 transition">
+      <img src="images/agent-avatar.png" alt="TPC Agent" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <svg style="display:none;" class="w-12 h-12" viewBox="0 0 64 64">
         <circle cx="32" cy="32" r="32" fill="#f3c69f"/>
-        <!-- Orange Cap -->
         <path d="M18 22 C18 12, 46 12, 46 22 Z" fill="#e86f2c"/>
         <rect x="16" y="21" width="32" height="3" rx="1.5" fill="#d35400"/>
-        <!-- Face & Shirt -->
         <circle cx="32" cy="31" r="10" fill="#c68652"/>
         <circle cx="28" cy="29" r="1.2" fill="#222"/>
         <circle cx="36" cy="29" r="1.2" fill="#222"/>
@@ -685,10 +645,9 @@
       </svg>
     </button>
 
-    <!-- Static Square Chatbot Interface (Right-Aligned) -->
     <div id="chatModal" class="hidden fixed bottom-20 right-4 z-50 w-[330px] bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden">
       <div class="tpc-dark-purple text-white px-4 py-3 flex justify-between items-center">
-        <span class="text-xs font-bold tracking-wider uppercase">TPC LIVE CHAT</span>
+        <span class="text-xs font-semibold tracking-wider uppercase">TPC LIVE CHAT</span>
         <button onclick="toggleChatBox()" class="text-white font-bold text-base leading-none">&times;</button>
       </div>
       <div class="p-4 bg-white max-h-[420px] overflow-y-auto">
@@ -713,16 +672,15 @@
 
   <!-- ==================== JAVASCRIPT & FIREBASE LOGIC ==================== -->
   <script>
-    // 1. FIREBASE CONFIGURATION (Replace with your actual Firebase Project Config)
     const firebaseConfig = {
-  apiKey: "AIzaSyBmMEIOeVPnwqo3_VuiolIvC0BmVIXUN5I",
-  authDomain: "tcp-tracking-940d1.firebaseapp.com",
-  databaseURL: "https://tcp-tracking-940d1-default-rtdb.firebaseio.com",
-  projectId: "tcp-tracking-940d1",
-  storageBucket: "tcp-tracking-940d1.firebasestorage.app",
-  messagingSenderId: "799605517593",
-  appId: "1:799605517593:web:1d4837b5adf67330c4a988"
-};
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://tcp-tracking-940d1-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
     let db = null;
     try {
@@ -731,20 +689,19 @@
         db = firebase.database();
       }
     } catch (e) {
-      console.warn("Firebase not configured yet, using sample fallback data.");
+      console.warn("Firebase fallback active.");
     }
 
-    // Sample Fallback Consignments (Works immediately even before Firebase is linked)
     const sampleConsignments = {
       "TPC1001": {
         origin: "Chennai",
         destination: "Kochi",
         status: "Booked",
-        date: "Monday, November 30, 2026",
-        time: "10:30:00",
-        headline: "TPC1001 is booked at CHENNAI on Monday, November 30, 2026 at 10:30:00",
+        date: "Tuesday, December 01, 2026",
+        time: "01:49:00",
+        headline: "TPC1001 is booked at CHENNAI on Tuesday, December 01, 2026 at 01:49:00",
         timeline: [
-          { date: "Nov 30 2026 • 10:30", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
+          { date: "Dec 01 2026 • 01:49", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
         ]
       },
       "TPC2002": {
@@ -752,17 +709,16 @@
         destination: "Kochi",
         status: "Transit",
         date: "Tuesday, December 01, 2026",
-        time: "14:20:00",
+        time: "01:49:00",
         headline: "TPC2002 is in transit - Despatched to KOCHI from CHENNAI MAIN HUB",
         timeline: [
-          { date: "Dec 01 2026 • 14:20", title: "Despatched to", area: "KOCHI", from: "CHENNAI MAIN HUB" },
-          { date: "Nov 30 2026 • 18:45", title: "Received at", area: "CHENNAI MAIN HUB", from: "CHENNAI" },
-          { date: "Nov 30 2026 • 10:30", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
+          { date: "Dec 01 2026 • 01:49", title: "Despatched to", area: "KOCHI", from: "CHENNAI MAIN HUB" },
+          { date: "Dec 01 2026 • 01:20", title: "Received at", area: "CHENNAI MAIN HUB", from: "CHENNAI" },
+          { date: "Dec 01 2026 • 01:00", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
         ]
       }
     };
 
-    // Carousel Logic
     let currentSlide = 0;
     const totalSlides = 5;
     function goToSlide(index) {
@@ -778,7 +734,6 @@
       goToSlide((currentSlide + 1) % totalSlides);
     }, 4000);
 
-    // Menu & Chat Toggle
     function toggleMenu() {
       document.getElementById('mobileMenu').classList.toggle('hidden');
     }
@@ -786,7 +741,6 @@
       document.getElementById('chatModal').classList.toggle('hidden');
     }
 
-    // Track Mode Selector
     function selectTrackMode(mode) {
       const label = document.getElementById('trackingLabel');
       const input = document.getElementById('trackingInput');
@@ -802,7 +756,6 @@
       }
     }
 
-    // Navigation Helpers
     function hideAllViews() {
       ['homeView', 'massTrackingView', 'captchaView', 'trackResultView'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
@@ -840,7 +793,6 @@
       }
     }
 
-    // Dynamic Captcha Generator
     let currentCaptchaCode = "";
     function generateCaptcha() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -854,7 +806,6 @@
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle Distortion Lines
       ctx.strokeStyle = "#cccccc";
       ctx.lineWidth = 1;
       for (let i = 0; i < 4; i++) {
@@ -864,7 +815,6 @@
         ctx.stroke();
       }
 
-      // Draw Red Characters
       ctx.font = "bold 24px Arial";
       ctx.fillStyle = "#b91c1c";
       for (let i = 0; i < code.length; i++) {
@@ -910,7 +860,6 @@
       loadConsignmentFromFirebase(activeTrackingId);
     }
 
-    // Fetch Tracking Info from Firebase Realtime DB (or Fallback)
     function loadConsignmentFromFirebase(trackingId) {
       const spinner = document.getElementById('loadingSpinner');
       const content = document.getElementById('trackingResultContent');
@@ -924,8 +873,7 @@
             if (data) {
               renderTrackingUI(trackingId, data);
             } else {
-              // Default to Booked at Chennai if ID is new
-              renderTrackingUI(trackingId, getDefaultChennaiBooked(trackingId));
+              renderTrackingUI(trackingId, sampleConsignments[trackingId] || getDefaultChennaiBooked(trackingId));
             }
           })
           .catch(() => {
@@ -934,7 +882,7 @@
       } else {
         setTimeout(() => {
           renderTrackingUI(trackingId, sampleConsignments[trackingId] || getDefaultChennaiBooked(trackingId));
-        }, 400);
+        }, 350);
       }
     }
 
@@ -943,11 +891,11 @@
         origin: "Chennai",
         destination: "Chennai",
         status: "Booked",
-        date: "Monday, November 30, 2026",
-        time: "10:30:00",
-        headline: `${id} is booked at CHENNAI on Monday, November 30, 2026 at 10:30:00`,
+        date: "Tuesday, December 01, 2026",
+        time: "01:49:00",
+        headline: `${id} is booked at CHENNAI on Tuesday, December 01, 2026 at 01:49:00`,
         timeline: [
-          { date: "Nov 30 2026 • 10:30", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
+          { date: "Dec 01 2026 • 01:49", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
         ]
       };
     }
@@ -956,7 +904,6 @@
       document.getElementById('loadingSpinner').classList.add('hidden');
       document.getElementById('trackingResultContent').classList.remove('hidden');
 
-      // Update Stepper (Booked -> Transit -> Delivered)
       const status = (data.status || "Booked").toLowerCase();
       const iconBooked = document.getElementById('iconBooked');
       const iconTransit = document.getElementById('iconTransit');
@@ -968,7 +915,6 @@
       const innerTransit = document.getElementById('innerTransit');
       const innerDelivered = document.getElementById('innerDelivered');
 
-      // Reset Stepper
       iconBooked.classList.add('hidden');
       iconTransit.classList.add('hidden');
       iconDelivered.classList.add('hidden');
@@ -991,23 +937,19 @@
         dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
       }
 
-      // Summary Headline & Details
       document.getElementById('statusHeadline').innerText = data.headline || `${trackingId} is ${data.status} at ${data.destination}`;
       document.getElementById('detailConsignmentNo').innerText = trackingId;
       document.getElementById('detailOrigin').innerText = data.origin || "Chennai";
-      document.getElementById('detailDestination').innerText = data.destination || "Kochi";
+      document.getElementById('detailDestination').innerText = data.destination || "Chennai";
       document.getElementById('detailStatus').innerText = data.status || "Booked";
-      document.getElementById('detailDate').innerText = data.date || "Monday, November 30, 2026";
-      document.getElementById('detailTime').innerText = data.time || "10:30:00";
+      document.getElementById('detailDate').innerText = data.date || "Tuesday, December 01, 2026";
+      document.getElementById('detailTime').innerText = data.time || "01:49:00";
 
-      // Render Bottom-to-Top Timeline
-      // Top item (index 0) = Current active step -> ORANGE DOT
-      // Lower items (index > 0) = Completed past steps -> RED DOT (Bottommost is always CHENNAI)
       const timelineContainer = document.getElementById('forwardingTimeline');
       timelineContainer.innerHTML = "";
 
       const events = data.timeline || [
-        { date: "Nov 30 2026 • 10:30", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
+        { date: "Dec 01 2026 • 01:49", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
       ];
 
       events.forEach((ev, index) => {
@@ -1020,11 +962,11 @@
           <div class="relative border ${cardBorder} rounded-lg p-3.5 shadow-xs">
             <span class="${dotClass}"></span>
             <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="${badgeBg} text-[11px] font-bold px-2.5 py-0.5 rounded">${ev.date}</span>
-              <span class="text-xs text-gray-600 font-medium">${ev.title}</span>
+              <span class="${badgeBg} text-[11px] font-medium px-2.5 py-0.5 rounded">${ev.date}</span>
+              <span class="text-xs text-gray-600 font-normal">${ev.title}</span>
             </div>
-            <div class="text-[13px] font-semibold text-gray-800 uppercase mb-1">${ev.area}</div>
-            <div class="text-[12px] text-gray-600">From <span class="font-semibold uppercase">${ev.from}</span></div>
+            <div class="text-[13px] font-medium text-gray-800 uppercase mb-1">${ev.area}</div>
+            <div class="text-[12px] text-gray-600">From <span class="font-medium uppercase">${ev.from}</span></div>
           </div>
         `;
         timelineContainer.insertAdjacentHTML('beforeend', cardHTML);
