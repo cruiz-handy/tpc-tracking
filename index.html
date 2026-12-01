@@ -678,45 +678,35 @@
 
   <!-- ==================== JAVASCRIPT & FIREBASE LOGIC ==================== -->
   <script>
+    // Replace with your Firebase Console -> Project Settings -> General config
     const firebaseConfig = {
-  apiKey: "AIzaSyBmMEIOeVPnwqo3_VuiolIvC0BmVIXUN5I",
-  authDomain: "tcp-tracking-940d1.firebaseapp.com",
-  databaseURL: "https://tcp-tracking-940d1-default-rtdb.firebaseio.com",
-  projectId: "tcp-tracking-940d1",
-  storageBucket: "tcp-tracking-940d1.firebasestorage.app",
-  messagingSenderId: "799605517593",
-  appId: "1:799605517593:web:1d4837b5adf67330c4a988"
-};
+     apiKey: "AIzaSyBmMEIOeVPnwqo3_VuiolIvC0BmVIXUN5I",
+     authDomain: "tcp-tracking-940d1.firebaseapp.com",
+     databaseURL: "https://tcp-tracking-940d1-default-rtdb.firebaseio.com",
+     projectId: "tcp-tracking-940d1",
+     storageBucket: "tcp-tracking-940d1.firebasestorage.app",
+     messagingSenderId: "799605517593",
+     appId: "1:799605517593:web:1d4837b5adf67330c4a988"
+   };
 
     let db = null;
     try {
-      if (firebaseConfig.apiKey !== "YOUR_API_KEY" || firebaseConfig.databaseURL) {
+      if (firebaseConfig.databaseURL) {
         firebase.initializeApp(firebaseConfig);
         db = firebase.database();
       }
     } catch (e) {
-      console.warn("Firebase fallback active.");
+      console.warn("Firebase fallback active.", e);
     }
 
     const sampleConsignments = {
       "TPC1001": {
         origin: "Chennai",
         destination: "Kochi",
-        status: "Booked",
+        status: "In Transit",
         date: "Tuesday, December 01, 2026",
         time: "01:49:00",
-        headline: "TPC1001 is booked at CHENNAI on Tuesday, December 01, 2026 at 01:49:00",
-        timeline: [
-          { date: "Dec 01 2026 • 01:49", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
-        ]
-      },
-      "TPC2002": {
-        origin: "Chennai",
-        destination: "Kochi",
-        status: "Transit",
-        date: "Tuesday, December 01, 2026",
-        time: "01:49:00",
-        headline: "TPC2002 is in transit - Despatched to KOCHI from CHENNAI MAIN HUB",
+        headline: "TPC1001 is in transit - Despatched to KOCHI from CHENNAI MAIN HUB",
         timeline: [
           { date: "Dec 01 2026 • 01:49", title: "Despatched to", area: "KOCHI", from: "CHENNAI MAIN HUB" },
           { date: "Dec 01 2026 • 01:20", title: "Received at", area: "CHENNAI MAIN HUB", from: "CHENNAI" },
@@ -910,7 +900,8 @@
       document.getElementById('loadingSpinner').classList.add('hidden');
       document.getElementById('trackingResultContent').classList.remove('hidden');
 
-      const status = (data.status || "Booked").toLowerCase().trim();
+      const rawStatus = data.status || "Booked";
+      const status = rawStatus.toLowerCase().trim();
       const iconBooked = document.getElementById('iconBooked');
       const iconTransit = document.getElementById('iconTransit');
       const iconDelivered = document.getElementById('iconDelivered');
@@ -961,11 +952,16 @@
         progressLine.style.width = "0%";
       }
 
-      document.getElementById('statusHeadline').innerText = data.headline || `${trackingId} is ${data.status} at ${data.destination}`;
+      const dest = data.destination || "Kochi";
+      const defaultHeadline = status.includes('transit')
+        ? `${trackingId} is in transit to ${dest.toUpperCase()}`
+        : `${trackingId} is ${rawStatus} at ${dest.toUpperCase()}`;
+
+      document.getElementById('statusHeadline').innerText = data.headline || defaultHeadline;
       document.getElementById('detailConsignmentNo').innerText = trackingId;
       document.getElementById('detailOrigin').innerText = data.origin || "Chennai";
-      document.getElementById('detailDestination').innerText = data.destination || "Chennai";
-      document.getElementById('detailStatus').innerText = data.status || "Booked";
+      document.getElementById('detailDestination').innerText = dest;
+      document.getElementById('detailStatus').innerText = rawStatus;
       document.getElementById('detailDate').innerText = data.date || "Tuesday, December 01, 2026";
       document.getElementById('detailTime').innerText = data.time || "01:49:00";
 
