@@ -473,16 +473,21 @@
           <div class="w-16 h-1 bg-gradient-to-r from-red-600 to-orange-400 mx-auto rounded-full mb-8"></div>
 
           <div class="relative flex justify-between items-center px-4 mb-2">
+            <!-- Connecting Gray Line -->
             <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-[2px] bg-gray-200 z-0"></div>
+            <!-- Active Red Progress Line -->
+            <div id="progressLineActive" class="absolute left-8 top-1/2 -translate-y-1/2 h-[2px] bg-red-600 z-0 transition-all duration-300" style="width: 0%;"></div>
 
+            <!-- Step 1: Booked -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconBooked" class="text-lg mb-1">📦</div>
               <div id="dotBooked" class="w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center">
-                <div class="w-2.5 h-2.5 rounded-full bg-red-600"></div>
+                <div id="innerBooked" class="w-2.5 h-2.5 rounded-full bg-red-600"></div>
               </div>
               <span class="text-[11px] font-medium text-gray-600 mt-2">Booked</span>
             </div>
 
+            <!-- Step 2: Transit -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconTransit" class="hidden text-lg mb-1">🚚</div>
               <div id="dotTransit" class="w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center">
@@ -491,6 +496,7 @@
               <span class="text-[11px] font-medium text-gray-600 mt-2">Transit</span>
             </div>
 
+            <!-- Step 3: Delivered -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconDelivered" class="hidden text-lg mb-1">✅</div>
               <div id="dotDelivered" class="w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center">
@@ -684,7 +690,7 @@
 
     let db = null;
     try {
-      if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+      if (firebaseConfig.apiKey !== "YOUR_API_KEY" || firebaseConfig.databaseURL) {
         firebase.initializeApp(firebaseConfig);
         db = firebase.database();
       }
@@ -904,7 +910,7 @@
       document.getElementById('loadingSpinner').classList.add('hidden');
       document.getElementById('trackingResultContent').classList.remove('hidden');
 
-      const status = (data.status || "Booked").toLowerCase();
+      const status = (data.status || "Booked").toLowerCase().trim();
       const iconBooked = document.getElementById('iconBooked');
       const iconTransit = document.getElementById('iconTransit');
       const iconDelivered = document.getElementById('iconDelivered');
@@ -912,29 +918,47 @@
       const dotBooked = document.getElementById('dotBooked');
       const dotTransit = document.getElementById('dotTransit');
       const dotDelivered = document.getElementById('dotDelivered');
+
+      const innerBooked = document.getElementById('innerBooked');
       const innerTransit = document.getElementById('innerTransit');
       const innerDelivered = document.getElementById('innerDelivered');
+      const progressLine = document.getElementById('progressLineActive');
 
+      // Reset Stepper
       iconBooked.classList.add('hidden');
       iconTransit.classList.add('hidden');
       iconDelivered.classList.add('hidden');
+
       dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center";
       dotTransit.className = "w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center";
       dotDelivered.className = "w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center";
+
+      innerBooked.classList.add('hidden');
       innerTransit.classList.add('hidden');
       innerDelivered.classList.add('hidden');
+      progressLine.style.width = "0%";
 
-      if (status === 'transit') {
-        iconTransit.classList.remove('hidden');
-        dotTransit.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
-        innerTransit.classList.remove('hidden');
-      } else if (status === 'delivered') {
+      if (status.includes('delivered')) {
         iconDelivered.classList.remove('hidden');
+        dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
+        dotTransit.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
         dotDelivered.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
+        innerBooked.classList.remove('hidden');
+        innerTransit.classList.remove('hidden');
         innerDelivered.classList.remove('hidden');
+        progressLine.style.width = "calc(100% - 64px)";
+      } else if (status.includes('transit')) {
+        iconTransit.classList.remove('hidden');
+        dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
+        dotTransit.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
+        innerBooked.classList.remove('hidden');
+        innerTransit.classList.remove('hidden');
+        progressLine.style.width = "calc(50% - 32px)";
       } else {
         iconBooked.classList.remove('hidden');
         dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
+        innerBooked.classList.remove('hidden');
+        progressLine.style.width = "0%";
       }
 
       document.getElementById('statusHeadline').innerText = data.headline || `${trackingId} is ${data.status} at ${data.destination}`;
