@@ -1129,10 +1129,15 @@
             if (snapshot.exists() && snapshot.val()) {
               return { id: cleanId, data: snapshot.val() };
             }
-            if (Object.prototype.hasOwnProperty.call(sampleConsignments, cleanId)) {
-              return { id: cleanId, data: sampleConsignments[cleanId] };
-            }
-            return null;
+            return db.ref(cleanId).once('value').then((rootSnap) => {
+              if (rootSnap.exists() && rootSnap.val()) {
+                return { id: cleanId, data: rootSnap.val() };
+              }
+              if (Object.prototype.hasOwnProperty.call(sampleConsignments, cleanId)) {
+                return { id: cleanId, data: sampleConsignments[cleanId] };
+              }
+              return null;
+            });
           })
           .catch(() => {
             if (Object.prototype.hasOwnProperty.call(sampleConsignments, cleanId)) {
