@@ -110,6 +110,23 @@
     .chat-option-pill:hover {
       background-color: #f9fafb;
     }
+
+    .guide-chevron-label {
+      background-color: #e86f1c;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 9px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      padding: 7px 8px;
+      min-width: 78px;
+      max-width: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      clip-path: polygon(0% 0%, 82% 0%, 100% 50%, 82% 100%, 0% 100%);
+    }
   </style>
 </head>
 <body class="bg-gray-100 flex justify-center">
@@ -174,9 +191,9 @@
           </div>
         </div>
 
-        <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">International Service Guide</button>
+        <button onclick="openServiceGuide()" class="block text-left hover:text-orange-300 transition w-full">International Service Guide</button>
         <button onclick="openVolumetricWeight()" class="block text-left hover:text-orange-300 transition w-full">Rate Finder</button>
-        <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">Media Room &amp; Events</button>
+        <button onclick="openServiceGuide()" class="block text-left hover:text-orange-300 transition w-full">Media Room &amp; Events</button>
         <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">Request to Patrons</button>
         <button onclick="closeQuickLinks(); scrollToFooter();" class="block text-left hover:text-orange-300 transition w-full">Terms &amp; Conditions</button>
         <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">Corporate Social Responsibility</button>
@@ -796,6 +813,233 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 7: SERVICE GUIDE ==================== -->
+    <section id="serviceGuideView" class="hidden flex-1 bg-white pb-8">
+      <!-- Banner -->
+      <div class="relative h-28 w-full bg-gradient-to-r from-[#2c2942] via-[#3a3654] to-[#4c466b] flex items-center px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-black/25"></div>
+        <div class="relative z-10 text-white text-[17px] font-medium flex items-center gap-2">
+          <button onclick="goHome()" class="hover:underline">Home</button>
+          <span class="text-gray-300">&rsaquo;</span>
+          <span>Service Guide</span>
+        </div>
+      </div>
+
+      <div class="px-3 pt-6 space-y-6">
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center mb-1">
+            <img src="courier.png" alt="The Professional International Couriers" class="w-[155px] h-[34px] object-contain" />
+          </div>
+          <div class="text-[10.5px] font-bold text-gray-900 uppercase tracking-tight">
+            HOW TO BOOK INTERNATIONAL SHIPMENTS
+          </div>
+          <div class="text-[10px] font-semibold text-gray-800 mt-0.5">
+            Items Allowed
+          </div>
+        </div>
+
+        <!-- International Items Allowed Guide Rows -->
+        <div class="space-y-1.5 border border-gray-200 p-1.5 bg-white">
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">AIR CARD</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Credit Special Services</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">BABY FOOD</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Cerelac &amp; Lactogen - limited quantity Special Services</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">BOOKS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Religious books, story books, Study books, etc.</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">CD &amp; VCD</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Mention the proper description of content and use as per IEC &amp; CITES/EIC</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">CLOTHING</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Up to every Rs.25,000/- &amp; each pack should not weigh more than 25kg</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">CHEMICAL POWDER</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Refer paper works at the most recent international guide pages (Special Services)</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">COFFEE SAMPLE</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Only roasted samples (Special Services)</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">ENGLISH / AYURVEDIC MEDICINE</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Refer paper works at the most recent international guide pages</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">CONTACT LENS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">With sealed liquid container (IATA required at the item level)</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">ELECTRONICS &amp; COMPUTER SPARE PARTS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Form 6 for Out of Co Special Services</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">ELECTRICAL ITEMS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Switch socket, wires, switches, switchboard, ceiling fans &amp; CTH (Special Services)</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">FOOD STUFFS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Only branded snacks &amp; sweets etc. with limited quantity up to 5 kgs (Special Services)</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">GUNNY BAGS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Sample from 5 to 8 kg</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">HERBS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Any plant with seeds, leaves, or flowers used for flavoring food, medicine or perfume</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">RATION CARD</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Original (Special Services)</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">PLYWOOD SAMPLE</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Fumigation Certificate</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">DRIVING LICENCE</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Original Special Services</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">RELOADABLE ITEMS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Trend, prepared, garments pack &amp; kurties - Only Branded Special Services</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">RICE</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Allowed quantity from 500 gm to 1 kg into all countries (Special Services)</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">PROHIBITED ITEM</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">WARRANTY SWITCHES (ALL KINDS), BLANK SHARED (MIXED PVC), CHARCOAL/WOODEN CHARCOAL / MATCHES / CEMENT / DEFENSIVE COLLECTION / HALL HOME THEATRE / INK / LAP TOP / UP STEEL / PRECIOUS STONES / LIME / NAIL POLISH / PASSPORTS VALID / MATCHES AND CARD / JEWELLERY CREATOR / TOBACCO / WINE</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">IMPORTANT NOTE</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">1) Kindly ensure to collect the entire data of the shipper and the consignee while booking the shipments.<br>2) Shipper / Consignee Full Address with Area, State, Country, Zip Code and Contact Number.<br>3) University Shipments should have the Company Name, Department Name, Street ID &amp; Contact Number.<br>4) On delivery station updation, please ensure to type Receiver's Name &amp; Relationship in TCS.</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">CUSTOM DUTIES &amp; TAXES</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Custom duties &amp; taxes will be levied for the following countries:<br>1) Bangladesh 2) Indonesia 3) Pakistan 4) Philippines 5) Sri Lanka 6) Thailand 7) Oman 8) Kuwait</div>
+          </div>
+        </div>
+
+        <p class="text-[8.5px] text-center text-gray-700 leading-snug px-2">
+          For rest of the countries the customs duties &amp; taxes may or may not be levied. Kindly inform the same to the customer at the time of booking.
+        </p>
+
+        <!-- Second Part: Documentation & Requirements -->
+        <div class="text-center pt-2">
+          <div class="text-[10.5px] font-bold text-gray-900 uppercase tracking-tight">
+            HOW TO BOOK INTERNATIONAL SHIPMENTS
+          </div>
+        </div>
+
+        <div class="space-y-1.5 border border-gray-200 p-1.5 bg-white">
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">DOCUMENTS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Any type of paper content is document (No Proof Required)</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">SAMPLES</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Other than paper content Sample/Gift. Example: CD, Pen, Frame, Cup, Cloth, Sweets, Spices, Medicines etc.<br>More than 1,000 kg documents should be converted to samples (Requires ID Proof and 100 Invoice)</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">COMMERCIAL</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Individual and Company exports</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">PHYSICAL SAMPLES</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need 2 photo ID Proof and Invoice - 2 ID Proofs - Either PAN or Driving License &amp; Voter ID, Passport Copy, Aadhar Card</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">COMPANY SAMPLE</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Invoice in Company Letter Head, GST Copy and Company ID Proof (Any 2 ID Proof: IEC, Import Export Code, Companies Registration Certificate, Telephone Bill, Electric Bill, PAN, etc.)</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">MEDICINES</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Original Doctor Prescription, Original Medicine Purchase Bill, Doctor Certificate and ID Proof.<br>Should not exceed above 2,500 gm in weight and value limited to below Rs. 10,000/- only.</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">WEDDING ALLOWED COUNTRIES</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">AUSTRALIA, CHINA, COLOMBO, SRI LANKA, MALAYSIA, OMAN, QATAR, SINGAPORE, UAE, UK AND CANADA - If the consignee is a Permanent Resident in Canada, he cannot forward the marriage in &amp; to from India.<br>USA - A proof should be attached with passport copy which is mandatory.</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">CHEMICAL</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Company Invoice and Non-DGR certificate, Lab Analysis Certificate &amp; MSDS (all papers with 10 points to mark) and Need original papers signed &amp; sealed by Companies Authority.</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">WOODEN</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Invoice, Fumigation Certificate, Purchase Bill, Type of wood confirmation letter in company letterhead and ID Proof.</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">BOOKS AND ANTIQUES</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Antique Certificate, Purchase Bill and ID Proof</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">SEEDS AND PLANTS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Plant Quarantine Certificate, Invoice, Phyto Sanitary Certificate and ID Proof</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">RE-EXPORTS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Need Repair and Return paper works, BE (Bill of Entry) copy, Import AWB copy and Request Letter on mail.</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">COMMERCIAL SHIPMENTS</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">More than Rs.25,000/- value or above 10 kg shipment and Bulk value commercial shipments needs the following papers:<br>Invoice (5 Copies), Packing List (5 Copies), Purchase Order, Bank Certificate, Annexure-A, Authorised Dealer Code, IE Code, Shipper Letter Of Instruction and FOBO Declaration Form.</div>
+          </div>
+          <div class="flex items-stretch bg-white">
+            <div class="guide-chevron-label">SPECIAL NOTE</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Kindly do not accept Non-Desk shipments packed in A2 cash cover or cloth packing. The said shipment should be packed in carton box only &amp; the volumetric weight should be calculated &amp; charged accordingly.</div>
+          </div>
+          <div class="flex items-stretch bg-[#f4f4f4]">
+            <div class="guide-chevron-label">THE CHINA NETWORK ALLOWED</div>
+            <div class="flex-1 px-2.5 py-1.5 text-[8.5px] text-gray-800 leading-tight">Singapore, Bangladesh, Dubai, Nepal and Kuwait</div>
+          </div>
+        </div>
+
+        <!-- PICPL Office Contact -->
+        <div class="pt-3 pb-2 text-center">
+          <div class="text-[10px] font-bold text-gray-900 uppercase mb-2">PICPL OFFICE CONTACT</div>
+          <div class="grid grid-cols-3 gap-1 text-[7.5px] text-gray-800 leading-tight">
+            <div>
+              <div class="font-semibold">South India : Mr. Feroz Ali</div>
+              <div>98840 33033</div>
+              <div class="text-gray-600">feroz@picpl.com</div>
+            </div>
+            <div>
+              <div class="font-semibold">South India : Mr. Md Ashraf</div>
+              <div>98440 46331</div>
+              <div class="text-gray-600">ashraf@picpl.com</div>
+            </div>
+            <div>
+              <div class="font-semibold">West India : Mr. Sebastian</div>
+              <div>82916 87368</div>
+              <div class="text-gray-600">sebastian@picpl.com</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1 text-[7.5px] text-gray-800 leading-tight mt-2 max-w-[260px] mx-auto">
+            <div>
+              <div class="font-semibold">North India : Mr. Saju</div>
+              <div>98202 89707</div>
+              <div class="text-gray-600">saju@picpl.com</div>
+            </div>
+            <div>
+              <div class="font-semibold">East India : Mr. Zulfikar</div>
+              <div>98312 34058</div>
+              <div class="text-gray-600">zulfikar@picpl.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer id="footerSection" class="mt-auto">
       <div class="tpc-dark-purple text-white px-5 py-8 text-center">
@@ -1127,7 +1371,7 @@
     }
 
     function hideAllViews() {
-      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView'].forEach(id => {
+      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -1157,6 +1401,13 @@
       document.getElementById('volResultBox').classList.add('hidden');
       hideAllViews();
       document.getElementById('volumetricView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openServiceGuide() {
+      closeQuickLinks();
+      hideAllViews();
+      document.getElementById('serviceGuideView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
