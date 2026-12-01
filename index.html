@@ -3,1119 +3,565 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Professional Couriers - India's Premier Express and Logistics Company</title>
+  <title>The Professional Couriers</title>
   <style>
-    :root {
-      --tpc-red: #d91e2a;
-      --tpc-red-dark: #b3131e;
-      --tpc-orange: #f26522;
-      --tpc-navy: #2c2848;
-      --tpc-navy-dark: #1f1b35;
-      --tpc-text: #222222;
-      --tpc-muted: #666666;
-      --tpc-border: #e2e5ec;
-      --tpc-bg: #ffffff;
-      --tpc-soft: #f6f7fb;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--tpc-text);
-      background: var(--tpc-bg);
-      line-height: 1.5;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #222222;
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-    }
-
-    /* Top Brand Bar + Hero Section matching IMG_5473.jpeg */
-    .top-header-wrap {
-      position: relative;
+    /* Header & Logo (IMG_5473.jpeg style) */
+    .top-bar {
       background: #ffffff;
-      z-index: 40;
-      padding: 14px 18px 10px;
-      border-bottom: 1px solid #f0f0f0;
+      padding: 12px 14px 8px;
     }
-
-    .top-headline {
+    .top-title {
       text-align: center;
-      font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+      font-size: 1.5rem;
       font-weight: 700;
       color: #8f3b3b;
       line-height: 1.25;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-
-    .header-row {
+    .header-flex {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      max-width: 1240px;
-      margin: 0 auto;
+      gap: 10px;
     }
-
-    /* Larger left-shifted logo */
-    .brand-logo-link {
+    .logo-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin-left: 0;
-      padding-left: 0;
+      gap: 8px;
       cursor: pointer;
+      margin-left: 0;
     }
-
-    .brand-logo-img {
-      height: 58px;
+    .logo-img {
+      height: 62px;
       width: auto;
-      max-width: 290px;
+      max-width: 280px;
       object-fit: contain;
       display: block;
     }
-
-    .brand-fallback {
+    .logo-text-fallback {
       display: none;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-fallback.show {
-      display: flex;
-    }
-
-    .brand-wordmark {
-      display: flex;
       flex-direction: column;
       line-height: 1.05;
     }
-
-    .brand-wordmark .small-the {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--tpc-red);
-      letter-spacing: 0.5px;
-    }
-
-    .brand-wordmark .main-name {
-      font-size: 1.38rem;
+    .logo-text-fallback.show { display: flex; }
+    .logo-main {
+      font-size: 1.35rem;
       font-weight: 900;
-      color: var(--tpc-red);
-      letter-spacing: -0.5px;
+      color: #d91e2a;
+      letter-spacing: -0.4px;
     }
-
-    .brand-wordmark .sub-name {
+    .logo-sub {
       font-size: 0.72rem;
       font-weight: 800;
-      color: var(--tpc-navy);
+      color: #2c2848;
       text-align: right;
-      letter-spacing: 1px;
     }
-
-    .brand-tagline {
-      font-size: 0.62rem;
+    .logo-tag {
+      font-size: 0.58rem;
       font-weight: 700;
       color: #2c7be5;
-      letter-spacing: 0.3px;
       margin-top: 2px;
-      text-transform: uppercase;
     }
-
-    .hamburger-btn {
+    .menu-btn {
       width: 48px;
       height: 44px;
+      border: 1px solid #d5d5d5;
       border-radius: 6px;
-      border: 1px solid #dcdcdc;
-      background: rgba(255, 255, 255, 0.92);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      background: #ffffff;
+      font-size: 1.35rem;
+      color: #666666;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .hamburger-btn span {
-      width: 22px;
-      height: 2.5px;
-      background: #777777;
-      border-radius: 2px;
-      display: block;
-    }
-
-    /* Slide-out Navigation Drawer */
-    .nav-drawer-backdrop {
+    /* Drawer */
+    .drawer-bg {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(20, 18, 34, 0.55);
-      z-index: 120;
+      background: rgba(0,0,0,0.45);
+      z-index: 90;
+    }
+    .drawer-bg.open { display: block; }
+    .drawer {
       display: none;
-    }
-
-    .nav-drawer-backdrop.open {
-      display: block;
-    }
-
-    .nav-drawer {
       position: fixed;
       top: 0;
-      right: -320px;
-      width: 300px;
-      max-width: 85vw;
+      right: 0;
+      width: 270px;
       height: 100vh;
       background: #ffffff;
-      z-index: 130;
-      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.18);
-      transition: right 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
+      z-index: 100;
+      padding: 16px;
       overflow-y: auto;
+      box-shadow: -6px 0 20px rgba(0,0,0,0.15);
     }
-
-    .nav-drawer.open {
-      right: 0;
-    }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--tpc-border);
-      margin-bottom: 14px;
-    }
-
-    .drawer-title {
-      font-weight: 800;
-      color: var(--tpc-navy);
-      font-size: 1.05rem;
-    }
-
-    .close-btn {
-      background: #f2f3f7;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.15rem;
-      cursor: pointer;
-      color: var(--tpc-navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .drawer-link {
-      padding: 11px 12px;
-      border-radius: 8px;
-      color: var(--tpc-navy);
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      text-align: left;
+    .drawer.open { display: block; }
+    .drawer-item {
+      display: block;
       width: 100%;
-      font-size: 0.96rem;
+      text-align: left;
+      padding: 10px 8px;
+      border: none;
+      border-bottom: 1px solid #f0f0f0;
+      background: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #2c2848;
+      cursor: pointer;
     }
 
-    .drawer-link:hover {
-      background: var(--tpc-soft);
-      color: var(--tpc-red);
-    }
-
-    /* Hero Banner with White Overlay over faces */
-    .hero-section {
+    /* Hero with White Overlay */
+    .hero-box {
       position: relative;
       width: 100%;
-      min-height: 340px;
-      max-height: 520px;
+      height: 360px;
       overflow: hidden;
-      background: #eef2f6;
+      background: #f5f5f5;
     }
-
-    .hero-slide-img {
+    .hero-img {
       width: 100%;
-      height: 410px;
+      height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 20%;
       display: block;
     }
-
-    /* Soft white overlay hitting faces / top-to-bottom fade */
-    .hero-white-overlay {
+    .white-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(255, 255, 255, 0.56) 45%,
-        rgba(255, 255, 255, 0.34) 100%
+        rgba(255,255,255,0.75) 0%,
+        rgba(255,255,255,0.52) 50%,
+        rgba(255,255,255,0.28) 100%
       );
       pointer-events: none;
-      z-index: 2;
     }
-
-    .hero-dots {
+    .dots {
       position: absolute;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       gap: 10px;
-      z-index: 5;
+      z-index: 4;
     }
-
-    .hero-dot {
+    .dot {
       width: 13px;
       height: 13px;
       border-radius: 50%;
       border: 2px solid #ffffff;
       background: transparent;
       cursor: pointer;
-      padding: 0;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
+    .dot.active { background: #ffffff; }
 
-    .hero-dot.active {
-      background: #ffffff;
-    }
-
-    /* Main Container */
-    .page-container {
-      max-width: 1120px;
+    /* Content Area */
+    .main-wrap {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 26px 18px 44px;
+      padding: 20px 14px 36px;
     }
-
-    .breadcrumb-banner {
-      background: linear-gradient(90deg, #2d2948 0%, #48426d 100%);
+    .banner {
+      background: #332e52;
       color: #ffffff;
-      padding: 18px 20px;
-      border-radius: 10px;
-      margin-bottom: 22px;
-      font-size: 1rem;
+      padding: 16px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      margin-bottom: 18px;
     }
-
-    .section-heading-orange {
-      color: var(--tpc-orange);
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin-bottom: 12px;
+    .orange-h2 {
+      color: #f26522;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
       line-height: 1.25;
     }
-
-    .section-sub {
-      color: var(--tpc-muted);
-      margin-bottom: 18px;
-      font-size: 0.98rem;
-    }
-
-    .card-box {
-      background: #ffffff;
-      border: 1px solid var(--tpc-border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 6px 20px rgba(24, 24, 48, 0.05);
-      margin-bottom: 20px;
-    }
-
-    .btn-red {
-      background: var(--tpc-red);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 24px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-red:hover {
-      background: var(--tpc-red-dark);
-    }
-
-    .btn-navy {
-      background: var(--tpc-navy);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 22px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--tpc-navy);
-      border: 1.5px solid var(--tpc-border);
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .btn-outline.active-tab {
-      background: var(--tpc-navy);
-      color: #ffffff;
-      border-color: var(--tpc-navy);
-      box-shadow: 0 3px 0 var(--tpc-red);
-    }
-
-    .form-group {
+    .sub-p {
+      color: #555555;
       margin-bottom: 14px;
+      font-size: 0.95rem;
     }
-
-    .form-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.86rem;
-      color: #2b2b2b;
-      margin-bottom: 6px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cfd4df;
-      border-radius: 6px;
-      font-size: 0.94rem;
-      background: #ffffff;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--tpc-navy);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
-    /* Quick Tracking Strip on Home */
-    .track-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .track-strip input {
-      flex: 1 1 240px;
-      padding: 12px 14px;
-      border: 1.5px solid #cfd4df;
+    .box {
+      border: 1px solid #e3e3e3;
       border-radius: 8px;
-      font-size: 0.96rem;
-    }
-
-    /* Network Tabs & Alphabet */
-    .net-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(130px, 1fr));
-      gap: 10px;
-      max-width: 520px;
-      margin-bottom: 18px;
-    }
-
-    .alpha-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .alpha-btn {
-      height: 44px;
-      border: 1px solid var(--tpc-border);
+      padding: 16px;
+      margin-bottom: 16px;
       background: #ffffff;
-      color: var(--tpc-orange);
-      font-weight: 800;
-      font-size: 1rem;
-      border-radius: 6px;
+    }
+    .btn-red {
+      background: #d91e2a;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 700;
       cursor: pointer;
     }
-
-    .alpha-btn:hover, .alpha-btn.active {
-      background: var(--tpc-orange);
+    .btn-dark {
+      background: #2c2848;
       color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-pill {
+      background: #ffffff;
+      color: #2c2848;
+      border: 1px solid #d5d5d5;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-pill.active {
+      background: #2c2848;
+      color: #ffffff;
+      border-bottom: 3px solid #d91e2a;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .inp {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cccccc;
+      border-radius: 5px;
+      font-size: 0.92rem;
+    }
+    .invalid-msg {
+      margin-top: 10px;
+      color: #b3131e;
+      font-weight: 800;
+      background: #ffe6e8;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    .ok-msg {
+      margin-top: 10px;
+      color: #156638;
+      font-weight: 700;
+      background: #e6f7ed;
+      padding: 10px;
+      border-radius: 6px;
     }
 
-    .station-card {
-      border-left: 4px solid var(--tpc-navy);
-      background: #f4f5f9;
-      padding: 14px;
-      border-radius: 8px;
-      margin-bottom: 12px;
+    /* Network Grid */
+    .net-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 460px;
+      margin-bottom: 16px;
+    }
+    .alpha-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .alpha-btn {
+      height: 42px;
+      border: 1px solid #dddddd;
+      background: #ffffff;
+      color: #f26522;
+      font-weight: 800;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .st-card {
+      background: #f4f4f6;
+      border-left: 4px solid #2c2848;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-
-    .pin-badge {
-      background: var(--tpc-navy);
+    .pin-tag {
+      background: #2c2848;
       color: #ffffff;
       font-size: 0.78rem;
       font-weight: 700;
       padding: 6px 10px;
-      border-radius: 6px;
-      text-align: center;
+      border-radius: 5px;
       white-space: nowrap;
     }
 
-    /* Pickup Service Cards */
-    .pickup-service-card {
-      border: 1px solid var(--tpc-border);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      background: #ffffff;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .pickup-thumb {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #f3f4f8;
-    }
-
-    /* Login Card Styling */
-    .login-shell {
-      max-width: 440px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px solid var(--tpc-border);
-      box-shadow: 0 12px 30px rgba(24, 24, 48, 0.1);
-      padding: 24px;
-    }
-
-    .role-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .role-btn {
-      border: 1.5px solid var(--tpc-border);
-      border-radius: 10px;
-      padding: 12px;
-      background: #ffffff;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .role-btn.active {
-      background: var(--tpc-navy);
-      color: #ffffff;
-      border-color: var(--tpc-navy);
-    }
-
-    .captcha-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .captcha-box {
-      padding: 8px 14px;
-      background: #fff4f4;
-      border: 1px dashed var(--tpc-red);
-      color: var(--tpc-red);
-      font-weight: 900;
-      letter-spacing: 4px;
-      font-size: 1.05rem;
-      border-radius: 6px;
-      user-select: none;
-    }
-
-    .error-banner-invalid {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: #ffe5e8;
-      border: 1px solid #f5a3ad;
-      color: #a80c1c;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .success-banner {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: #e6f7ed;
-      border: 1px solid #96ddb3;
-      color: #156638;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    /* FAQ Accordion */
-    .faq-item {
-      border: 1px solid var(--tpc-border);
-      border-radius: 8px;
-      margin-bottom: 10px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .faq-q {
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      background: #f9fafe;
-      border: none;
-      font-weight: 700;
-      color: var(--tpc-navy);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .faq-a {
-      display: none;
-      padding: 14px 16px;
-      border-top: 1px solid var(--tpc-border);
-      color: #3a3a3a;
-      font-size: 0.93rem;
-    }
-
-    .faq-item.open .faq-a {
-      display: block;
-    }
-
-    /* Holiday State Chips */
-    .state-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .state-chip {
-      border: 1px solid var(--tpc-border);
-      background: #f8f9fc;
-      color: #2659b5;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 11px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .state-chip.active {
-      background: #2659b5;
-      color: #ffffff;
-      border-color: #2659b5;
-    }
-
-    /* Floating Chat Button & Popup */
-    .chat-fab {
+    /* Chat Popup */
+    .chat-btn {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: 60px;
-      height: 60px;
+      right: 16px;
+      bottom: 16px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: var(--tpc-red);
+      background: #d91e2a;
       color: #ffffff;
-      border: 3px solid #ffffff;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      border: 2px solid #ffffff;
+      font-size: 1.3rem;
       cursor: pointer;
-      z-index: 150;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
+      z-index: 120;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
     }
-
-    .chat-popup {
-      position: fixed;
-      right: 18px;
-      bottom: 88px;
-      width: 355px;
-      max-width: calc(100vw - 28px);
-      max-height: 76vh;
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px solid var(--tpc-border);
-      box-shadow: 0 14px 36px rgba(18, 16, 36, 0.26);
-      z-index: 160;
+    .chat-win {
       display: none;
+      position: fixed;
+      right: 16px;
+      bottom: 82px;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      max-height: 75vh;
+      background: #ffffff;
+      border: 1px solid #d5d5d5;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+      z-index: 130;
       flex-direction: column;
       overflow: hidden;
     }
-
-    .chat-popup.open {
-      display: flex;
-    }
-
-    .chat-header {
-      background: var(--tpc-navy);
+    .chat-win.open { display: flex; }
+    .chat-top {
+      background: #2c2848;
       color: #ffffff;
-      padding: 13px 15px;
+      padding: 12px 14px;
+      font-weight: 700;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-weight: 800;
-      font-size: 0.95rem;
+      align-items: center;
     }
-
-    .chat-body {
-      padding: 14px;
+    .chat-msgs {
+      padding: 12px;
       overflow-y: auto;
       flex: 1;
-      background: #fafbfe;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      background: #fafafa;
     }
-
-    .msg-bot {
+    .b-msg {
       background: #ffffff;
-      border: 1px solid var(--tpc-border);
-      border-radius: 10px 10px 10px 2px;
-      padding: 10px 12px;
+      border: 1px solid #e2e2e2;
+      padding: 9px 11px;
+      border-radius: 8px;
       font-size: 0.88rem;
-      color: #222;
-      max-width: 90%;
       align-self: flex-start;
+      max-width: 90%;
     }
-
-    .msg-user {
-      background: #6c6f7a;
+    .u-msg {
+      background: #6f727a;
       color: #ffffff;
-      border-radius: 10px 10px 2px 10px;
-      padding: 9px 12px;
+      padding: 8px 11px;
+      border-radius: 8px;
       font-size: 0.88rem;
-      max-width: 85%;
       align-self: flex-end;
+      max-width: 85%;
     }
-
-    .chat-option-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 4px;
-    }
-
-    .chat-opt-btn {
+    .c-opt {
       background: #ffffff;
-      border: 1.5px solid #cfd5e3;
-      color: var(--tpc-navy);
-      font-weight: 700;
+      border: 1px solid #cccccc;
+      color: #2c2848;
+      padding: 7px 12px;
+      border-radius: 18px;
       font-size: 0.84rem;
-      padding: 8px 12px;
-      border-radius: 20px;
+      font-weight: 700;
       text-align: left;
       cursor: pointer;
       align-self: flex-start;
     }
-
-    .chat-opt-btn.primary-red {
-      background: var(--tpc-red);
+    .c-opt.red-full {
+      background: #d91e2a;
       color: #ffffff;
-      border-color: var(--tpc-red);
-      border-radius: 8px;
-      text-align: center;
+      border: none;
+      border-radius: 6px;
       width: 100%;
+      text-align: center;
     }
-
-    .chat-opt-btn:hover {
-      border-color: var(--tpc-red);
-      color: var(--tpc-red);
-    }
-
-    .chat-opt-btn.primary-red:hover {
-      color: #ffffff;
-      background: var(--tpc-red-dark);
-    }
-
-    .chat-input-bar {
+    .chat-foot {
       display: flex;
-      gap: 8px;
-      padding: 10px;
-      border-top: 1px solid var(--tpc-border);
+      gap: 6px;
+      padding: 8px;
+      border-top: 1px solid #e5e5e5;
       background: #ffffff;
     }
 
-    .chat-input-bar input {
-      flex: 1;
-      padding: 8px 10px;
-      border: 1px solid #cfd4df;
-      border-radius: 6px;
-      font-size: 0.88rem;
-    }
-
-    /* Global Footer Visible on Every Page & Popup */
-    .global-footer {
-      background: var(--tpc-navy);
+    /* Global Footer */
+    .footer-box {
+      background: #2c2848;
       color: #ffffff;
-      margin-top: 32px;
-    }
-
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 18px 24px;
       text-align: center;
+      padding: 28px 14px 0;
     }
-
-    .footer-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    .footer-links-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px 12px;
-      font-size: 0.85rem;
-      line-height: 1.8;
-      margin-bottom: 22px;
-    }
-
-    .footer-link-item {
-      color: #e8e9f3;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-size: 0.85rem;
-      padding: 2px 4px;
-    }
-
-    .footer-link-item:hover {
-      color: #ff9aa2;
-      text-decoration: underline;
-    }
-
-    .footer-sep {
-      color: rgba(255, 255, 255, 0.35);
-    }
-
-    .footer-subscribe-box {
-      margin: 16px auto 20px;
-      font-size: 0.9rem;
-    }
-
-    .footer-sub-btn {
-      background: var(--tpc-red);
-      color: #ffffff;
-      border: none;
-      padding: 6px 16px;
-      border-radius: 6px;
-      font-weight: 700;
-      margin-left: 8px;
-      cursor: pointer;
+    .footer-links {
+      max-width: 920px;
+      margin: 12px auto 18px;
       font-size: 0.84rem;
+      line-height: 1.9;
     }
-
-    .social-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin: 14px 0 18px;
-      flex-wrap: wrap;
-    }
-
-    .social-circle {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      background: transparent;
-      color: #ffffff;
-    }
-
-    .tpc-go-line {
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    .store-badges {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .store-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1.5px solid #ffffff;
-      background: transparent;
-      color: #ffffff;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .footer-bottom-bar {
-      background: var(--tpc-red);
-      color: #ffffff;
-      padding: 14px 18px;
-      text-align: center;
-      font-size: 0.8rem;
-    }
-
-    .footer-legal-links {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .footer-legal-links button {
+    .footer-links button {
       background: none;
       border: none;
       color: #ffffff;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      text-decoration: underline;
+      padding: 0 4px;
     }
-
-    @media (max-width: 600px) {
-      .brand-logo-img {
-        height: 48px;
-        max-width: 225px;
-      }
-      .hero-slide-img {
-        height: 320px;
-      }
+    .footer-links button:hover { text-decoration: underline; }
+    .footer-sub {
+      background: #d91e2a;
+      color: #ffffff;
+      border: none;
+      padding: 5px 14px;
+      border-radius: 5px;
+      font-weight: 700;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+    .footer-copy {
+      background: #d91e2a;
+      color: #ffffff;
+      padding: 12px;
+      margin-top: 18px;
+      font-size: 0.78rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Header + Headline -->
-  <header class="top-header-wrap">
-    <h1 class="top-headline">India's Premier Express and Logistics Company</h1>
-    <div class="header-row">
-      <div class="brand-logo-link" onclick="navigateTo('home')">
+  <header class="top-bar">
+    <div class="top-title">India's Premier Express and Logistics Company</div>
+    <div class="header-flex">
+      <div class="logo-wrap" onclick="goPage('home')">
         <img
           src="logo.png"
           alt="The Professional Couriers"
-          class="brand-logo-img"
-          onload="this.style.display='block'; document.getElementById('brandFallback').classList.remove('show');"
-          onerror="this.style.display='none'; document.getElementById('brandFallback').classList.add('show');"
+          class="logo-img"
+          onload="this.style.display='block';document.getElementById('logoFb').classList.remove('show')"
+          onerror="this.style.display='none';document.getElementById('logoFb').classList.add('show')"
         />
-        <div id="brandFallback" class="brand-fallback show">
-          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
-            <polygon points="4,6 24,14 14,22" fill="#f26522" />
-            <polygon points="10,20 22,16 16,28" fill="#d91e2a" />
-          </svg>
-          <div>
-            <div class="brand-wordmark">
-              <span class="small-the">THE</span>
-              <span class="main-name">PROFESSIONAL➔</span>
-              <span class="sub-name">COURIERS</span>
-            </div>
-            <div class="brand-tagline">DOMESTIC • INTERNATIONAL • COURIER, CARGO &amp; PREMIUM SERVICES</div>
-          </div>
+        <div id="logoFb" class="logo-text-fallback show">
+          <span class="logo-main">THE PROFESSIONAL➔</span>
+          <span class="logo-sub">COURIERS</span>
+          <span class="logo-tag">DOMESTIC • INTERNATIONAL • COURIER, CARGO &amp; PREMIUM SERVICES</span>
         </div>
       </div>
-
-      <button class="hamburger-btn" aria-label="Open Navigation Menu" onclick="toggleDrawer(true)">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <button class="menu-btn" onclick="openDrawer(true)">☰</button>
     </div>
   </header>
 
-  <!-- Slide-out Navigation Drawer -->
-  <div id="drawerBackdrop" class="nav-drawer-backdrop" onclick="toggleDrawer(false)"></div>
-  <aside id="navDrawer" class="nav-drawer" aria-label="Main Menu">
-    <div class="drawer-head">
-      <span class="drawer-title">TPC Navigation</span>
-      <button class="close-btn" onclick="toggleDrawer(false)">✕</button>
+  <div id="drawerBg" class="drawer-bg" onclick="openDrawer(false)"></div>
+  <nav id="drawer" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>Menu</strong>
+      <button onclick="openDrawer(false)" style="border:none;background:none;font-size:1.2rem;cursor:pointer;">✕</button>
     </div>
-    <button class="drawer-link" onclick="goDrawer('home')">Home</button>
-    <button class="drawer-link" onclick="goDrawer('about')">About Us</button>
-    <button class="drawer-link" onclick="goDrawer('services')">Services</button>
-    <button class="drawer-link" onclick="goDrawer('network')">Network</button>
-    <button class="drawer-link" onclick="goDrawer('operations')">Operations</button>
-    <button class="drawer-link" onclick="goDrawer('pickup')">Request a Pickup</button>
-    <button class="drawer-link" onclick="goDrawer('customercare')">Customer Care</button>
-    <button class="drawer-link" onclick="goDrawer('login')">Log In</button>
-    <button class="drawer-link" onclick="goDrawer('otp-login')">OTP Login</button>
-    <button class="drawer-link" onclick="goDrawer('faq')">FAQ</button>
-    <button class="drawer-link" onclick="goDrawer('business-enquiry')">Business Enquiry</button>
-    <button class="drawer-link" onclick="goDrawer('contact')">Contact Us</button>
-    <button class="drawer-link" onclick="goDrawer('sitemap')">Sitemap</button>
-    <button class="drawer-link" onclick="goDrawer('holiday-list')">Holiday List - 2026</button>
-  </aside>
+    <button class="drawer-item" onclick="goDrawer('home')">Home</button>
+    <button class="drawer-item" onclick="goDrawer('about')">About Us</button>
+    <button class="drawer-item" onclick="goDrawer('services')">Services</button>
+    <button class="drawer-item" onclick="goDrawer('network')">Network</button>
+    <button class="drawer-item" onclick="goDrawer('operations')">Operations</button>
+    <button class="drawer-item" onclick="goDrawer('pickup')">Request a Pickup</button>
+    <button class="drawer-item" onclick="goDrawer('customercare')">Customer Care</button>
+    <button class="drawer-item" onclick="goDrawer('login')">Log In</button>
+    <button class="drawer-item" onclick="goDrawer('otp')">OTP Login</button>
+    <button class="drawer-item" onclick="goDrawer('faq')">FAQ</button>
+    <button class="drawer-item" onclick="goDrawer('enquiry')">Business Enquiry</button>
+    <button class="drawer-item" onclick="goDrawer('contact')">Contact Us</button>
+    <button class="drawer-item" onclick="goDrawer('sitemap')">Sitemap</button>
+    <button class="drawer-item" onclick="goDrawer('holidays')">Holiday List - 2026</button>
+  </nav>
 
-  <!-- Hero Section with White Overlay over faces -->
-  <section class="hero-section" id="heroSection">
+  <section class="hero-box">
     <img
-      id="heroImg"
-      class="hero-slide-img"
+      id="heroPhoto"
+      class="hero-img"
       src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=80"
-      alt="Delivery executive smiling with customer"
+      alt="Delivery executive with customer"
     />
-    <div class="hero-white-overlay"></div>
-    <div class="hero-dots" id="heroDots">
-      <button class="hero-dot" onclick="setHeroSlide(0)" aria-label="Slide 1"></button>
-      <button class="hero-dot" onclick="setHeroSlide(1)" aria-label="Slide 2"></button>
-      <button class="hero-dot active" onclick="setHeroSlide(2)" aria-label="Slide 3"></button>
-      <button class="hero-dot" onclick="setHeroSlide(3)" aria-label="Slide 4"></button>
-      <button class="hero-dot" onclick="setHeroSlide(4)" aria-label="Slide 5"></button>
+    <div class="white-overlay"></div>
+    <div class="dots">
+      <button class="dot" onclick="setSlide(0)"></button>
+      <button class="dot" onclick="setSlide(1)"></button>
+      <button class="dot active" onclick="setSlide(2)"></button>
+      <button class="dot" onclick="setSlide(3)"></button>
+      <button class="dot" onclick="setSlide(4)"></button>
     </div>
   </section>
 
-  <!-- Dynamic Page View Container -->
-  <main class="page-container" id="pageContainer"></main>
+  <main id="appView" class="main-wrap"></main>
 
-  <!-- Floating Chat Trigger & Popup -->
-  <button class="chat-fab" title="TPC Live Chat" aria-label="Open TPC Live Chat" onclick="toggleChat(true)">
-    💬
-  </button>
-
-  <section id="chatPopup" class="chat-popup" aria-label="TPC Live Chat Popup">
-    <div class="chat-header">
+  <button class="chat-btn" onclick="toggleChat(true)">💬</button>
+  <div id="chatWin" class="chat-win">
+    <div class="chat-top">
       <span>TPC LIVE CHAT</span>
-      <button class="close-btn" style="background:rgba(255,255,255,0.16);color:#fff;" onclick="toggleChat(false)">✕</button>
+      <button onclick="toggleChat(false)" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">✕</button>
     </div>
-    <div id="chatBody" class="chat-body"></div>
-    <div class="chat-input-bar">
-      <input id="chatInput" type="text" placeholder="Type tracking ID or message..." onkeydown="handleChatKey(event)" />
-      <button class="btn-red" style="padding:8px 14px;border-radius:6px;font-size:0.84rem;" onclick="sendChatInput()">Send</button>
+    <div id="chatMsgs" class="chat-msgs"></div>
+    <div class="chat-foot">
+      <input id="chatInp" class="inp" placeholder="Type tracking ID..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button class="btn-red" style="border-radius:5px;padding:8px 12px;" onclick="sendChat()">Send</button>
     </div>
-  </section>
+  </div>
 
-  <!-- Global Footer (Always Present Across Every View) -->
-  <footer class="global-footer" id="globalFooter">
-    <div class="footer-inner">
-      <h2 class="footer-title">Important Links</h2>
-      <div class="footer-links-wrap">
-        <button class="footer-link-item" onclick="navigateTo('home')">Home</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('about')">About Us</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('services')">Services</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('network')">Network</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('operations')">Operations</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('pickup')">Request a pickup</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('login')">Log In</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('customercare')">Customer Care</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('business-enquiry')">Request to Patrons</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('international-guide')">International Service Guide</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('media-events')">Media Room &amp; Events</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('faq')">FAQ</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('contact')">Contact Us</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="handleProPremiumClick()">ProPremium</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('otp-login')">OTP Login</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('propremium-login')">ProPremium Login</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('priority-login')">Priority Class Login</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('sitemap')">Sitemap</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('careers')">Careers</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('login')">TPC Login</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('services')">International</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('services')">Domestic</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('android-app')">Android</button><span class="footer-sep">|</span>
-        <button class="footer-link-item" onclick="navigateTo('holiday-list')">Holiday List</button>
-      </div>
-
-      <div class="footer-subscribe-box">
-        <span>Sign up for industry alert, news and insights from us!</span>
-        <button class="footer-sub-btn" onclick="openSubscribeNotice()">Subscribe</button>
-        <div id="subscribeMsg" style="margin-top:8px;font-size:0.84rem;color:#ffd3d7;"></div>
-      </div>
-
-      <div class="social-row">
-        <span>Follow us on</span>
-        <button class="social-circle" onclick="navigateTo('media-events')" aria-label="Instagram">IG</button>
-        <button class="social-circle" onclick="navigateTo('media-events')" aria-label="Facebook">f</button>
-        <button class="social-circle" onclick="navigateTo('media-events')" aria-label="Twitter">𝕏</button>
-        <button class="social-circle" onclick="navigateTo('media-events')" aria-label="LinkedIn">in</button>
-        <button class="social-circle" onclick="navigateTo('media-events')" aria-label="YouTube">▶</button>
-      </div>
-
-      <div class="tpc-go-line">
-        TPC GO 🚀 has officially launched — check it out!
-      </div>
-      <div class="store-badges">
-        <button class="store-btn" onclick="navigateTo('android-app')" aria-label="Google Play">▶</button>
-        <button class="store-btn" onclick="navigateTo('android-app')" aria-label="App Store"></button>
-      </div>
+  <footer id="globalFooter" class="footer-box">
+    <h3>Important Links</h3>
+    <div class="footer-links">
+      <button onclick="goPage('home')">Home</button> |
+      <button onclick="goPage('about')">About Us</button> |
+      <button onclick="goPage('services')">Services</button> |
+      <button onclick="goPage('network')">Network</button> |
+      <button onclick="goPage('operations')">Operations</button> |
+      <button onclick="goPage('pickup')">Request a pickup</button> |
+      <button onclick="goPage('login')">Log In</button> |
+      <button onclick="goPage('customercare')">Customer Care</button> |
+      <button onclick="goPage('enquiry')">Request to Patrons</button> |
+      <button onclick="goPage('info')">International Service Guide</button> |
+      <button onclick="goPage('info')">Media Room &amp; Events</button> |
+      <button onclick="goPage('faq')">FAQ</button> |
+      <button onclick="goPage('contact')">Contact Us</button> |
+      <button onclick="void(0)">ProPremium</button> |
+      <button onclick="goPage('otp')">OTP Login</button> |
+      <button onclick="goPage('prologin')">ProPremium Login</button> |
+      <button onclick="goPage('prclogin')">Priority Class Login</button> |
+      <button onclick="goPage('sitemap')">Sitemap</button> |
+      <button onclick="goPage('info')">Careers</button> |
+      <button onclick="goPage('login')">TPC Login</button> |
+      <button onclick="goPage('services')">International</button> |
+      <button onclick="goPage('services')">Domestic</button> |
+      <button onclick="goPage('info')">Android</button> |
+      <button onclick="goPage('holidays')">Holiday List</button>
     </div>
 
-    <div class="footer-bottom-bar">
-      <div>© 2026 All Rights Reserved The Professional Couriers</div>
-      <div class="footer-legal-links">
-        <button onclick="navigateTo('legal-disclaimer')">Disclaimer Policy</button>
-        <button onclick="navigateTo('legal-terms')">Terms of Usage</button>
-        <button onclick="navigateTo('legal-privacy')">Privacy Policy</button>
-        <button onclick="navigateTo('legal-return')">Return Policy</button>
-        <button onclick="navigateTo('legal-quality')">Quality Policy</button>
-        <button onclick="navigateTo('legal-cookies')">Cookie Settings</button>
-      </div>
+    <div style="font-size:0.88rem;margin-bottom:14px;">
+      Sign up for industry alert, news and insights from us!
+      <button class="footer-sub" onclick="document.getElementById('subNote').textContent='Subscribed.'">Subscribe</button>
+      <div id="subNote" style="margin-top:6px;color:#ffd2d6;"></div>
+    </div>
+
+    <div style="font-size:0.85rem;">TPC GO 🚀 has officially launched — check it out!</div>
+
+    <div class="footer-copy">
+      © 2026 All Rights Reserved The Professional Couriers<br/>
+      Disclaimer Policy &nbsp; Terms of Usage &nbsp; Privacy Policy &nbsp; Return Policy &nbsp; Quality Policy &nbsp; Cookie Settings
     </div>
   </footer>
 
   <script>
-    const heroSlides = [
+    const slides = [
       "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
       "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1400&q=80",
       "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=80",
@@ -1123,1201 +569,416 @@
       "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1400&q=80"
     ];
 
-    const consignmentStatuses = {
-      "TPC1001": { status: "Booked", origin: "Kochi (COK)", dest: "Bengaluru (BLR)", date: "01 Dec 2026" },
-      "BK101": { status: "Booked", origin: "Chennai (MAA)", dest: "Hyderabad (HYD)", date: "01 Dec 2026" },
-      "TPC2002": { status: "In Transit", origin: "Mumbai (BOM)", dest: "Kochi (COK)", date: "30 Nov 2026" },
-      "TR202": { status: "In Transit", origin: "New Delhi (DEL)", dest: "Chennai (MAA)", date: "30 Nov 2026" }
+    const trackingMap = {
+      "TPC1001": "Booked",
+      "BK101": "Booked",
+      "TPC2002": "In Transit",
+      "TR202": "In Transit"
     };
 
-    const proExStations = [
-      { code: "ADB", city: "ADILABAD", contact: "Mr. Vinod | WhatsApp: 9440386019", pins: "1 PIN Code", pinList: ["504001"] },
-      { code: "ADK", city: "ADDANKI", contact: "VIJAYA LAKSHMI | WhatsApp: 9666985789", pins: "5 PIN Codes", pinList: ["523201", "523211", "523212", "523221", "523264"] },
-      { code: "ADN", city: "ADONI", contact: "T PADMA | WhatsApp: 9100146001", pins: "1 PIN Code", pinList: ["518301"] },
-      { code: "AFP", city: "AFZALPUR", contact: "SURYAKANT | WhatsApp: 9845595864", pins: "1 PIN Code", pinList: ["585301"] },
-      { code: "AGH", city: "ALIGARH", contact: "MR. VINOD KUMAR | WhatsApp: 9837011223", pins: "1 PIN Code", pinList: ["202001"] },
-      { code: "COK", city: "KOCHI", contact: "TPC Regional Desk | WhatsApp: 9847001122", pins: "12 PIN Codes", pinList: ["682001", "682018", "682024", "682035"] },
-      { code: "BLR", city: "BENGALURU", contact: "TPC Hub Desk | WhatsApp: 9845001122", pins: "24 PIN Codes", pinList: ["560001", "560002", "560034", "560100"] }
+    const stations = [
+      { code: "ADB", name: "ADILABAD", info: "Mr. Vinod | WhatsApp: 9440386019", badge: "1 PIN Code" },
+      { code: "ADK", name: "ADDANKI", info: "VIJAYA LAKSHMI | WhatsApp: 9666985789", badge: "5 PIN Codes" },
+      { code: "ADN", name: "ADONI", info: "T PADMA | WhatsApp: 9100146001", badge: "1 PIN Code" },
+      { code: "AFP", name: "AFZALPUR", info: "SURYAKANT | WhatsApp: 9845595864", badge: "1 PIN Code" },
+      { code: "AGH", name: "ALIGARH", info: "MR. VINOD KUMAR | WhatsApp: 9837011223", badge: "1 PIN Code" }
     ];
 
-    const faqList = [
-      { q: "How can I track my consignment?", a: "Enter your consignment number on the Home page or open TPC Live Chat and select 'Track your consignment' to see live status such as Booked or In Transit." },
-      { q: "What services does The Professional Couriers offer?", a: "We offer Standard, Propremium, Priority Class, International courier, ProEX ultra-premium express, cargo, and special messenger services." },
-      { q: "How do I request a pickup?", a: "Go to Request a Pickup, choose your service (Standard, Propremium, Priority Class, International, or ProEX), click View Details, fill in pickup details, and continue." },
-      { q: "How wide is the TPC domestic network?", a: "Our network connects over 200+ Major Hubs, 850+ support Hubs, 3300+ branches, and 70,000+ destinations across India." },
-      { q: "Which international gateways does TPC operate?", a: "International operations run through gateways at Mumbai, Chennai, Kolkata, and New Delhi with associate hubs in New York, Dubai, Singapore, and London." },
-      { q: "How can I register a complaint or track a query?", a: "Open Customer Care and select Register Complaint, Track Query Status, or Feedback." },
-      { q: "How can businesses send a business enquiry?", a: "Select Business Enquiry or Request to Patrons to submit your company name, contact details, volume requirements, and message." },
-      { q: "Where can I check station codes, PIN codes, and ProEX PINs?", a: "Open Network to search by Pincode, Delivery Area, Our Station, Station Code, Quick View (A–Z), or ProEX PINs." },
-      { q: "Where can I find holiday schedules?", a: "Open Holiday List from the footer or menu to view state-wise holidays for 2026." }
+    const faqs = [
+      ["How do I track my consignment?", "Enter your tracking ID on the home screen or use Track your consignment inside TPC Live Chat."],
+      ["What services are available?", "Standard, Propremium, Priority Class, International, and ProEX services."],
+      ["How do I request a pickup?", "Open Request a Pickup, select a service, click View Details, and submit your details."],
+      ["How large is the network?", "200+ Major Hubs, 850+ support Hubs, 3300+ branches, and 70,000+ destinations in India."],
+      ["Where are international gateways?", "Mumbai, Chennai, Kolkata, and New Delhi, with associate hubs in New York, Dubai, Singapore, and London."],
+      ["How can I register a complaint?", "Go to Customer Care and select Register Complaint."],
+      ["How can I send a business enquiry?", "Open Business Enquiry or Request to Patrons and submit the form."],
+      ["How can I check station and PIN details?", "Open Network and choose Pincode, Delivery Area, Our Station, Station Code, Quick View, or ProEX PINs."],
+      ["Where can I check 2026 holidays?", "Open Holiday List from the menu or footer."]
     ];
 
-    const holidayStates = [
-      "Bihar", "Chandigarh", "Chhattisgarh", "Delhi", "Gujarat", "Guwahati", "Haryana",
-      "Himachal Pradesh", "Jharkhand (XR)", "Karnataka", "Kerala", "Manipur",
-      "Madhya Pradesh", "Mumbai - Central", "Mumbai - Western", "Odisha", "Punjab",
-      "Rajasthan", "Tamil Nadu", "Uttar Pradesh", "Uttarakhand", "West Bengal"
+    const holidays = [
+      ["Republic Day", "26-Jan-2026 (Monday)"],
+      ["Holi", "04-Mar-2026 (Wednesday)"],
+      ["Eid-ul-Fitr", "21-Mar-2026 (Saturday)"],
+      ["May Day", "01-May-2026 (Friday)"],
+      ["Independence Day", "15-Aug-2026 (Saturday)"],
+      ["Gandhi Jayanti", "02-Oct-2026 (Friday)"],
+      ["Maha Ashtami", "19-Oct-2026 (Monday)"],
+      ["Vijaya Dashami", "20-Oct-2026 (Tuesday)"],
+      ["Diwali", "08-Nov-2026 (Sunday)"],
+      ["Chhath Puja", "15-Nov-2026 (Sunday)"],
+      ["Chhath Puja", "16-Nov-2026 (Monday)"],
+      ["Christmas", "25-Dec-2026 (Friday)"]
     ];
 
-    const holidays2026 = [
-      { name: "Republic Day", date: "26-Jan-2026 (Monday)" },
-      { name: "Holi", date: "04-Mar-2026 (Wednesday)" },
-      { name: "Eid-ul-Fitr", date: "21-Mar-2026 (Saturday)" },
-      { name: "May Day", date: "01-May-2026 (Friday)" },
-      { name: "Independence Day", date: "15-Aug-2026 (Saturday)" },
-      { name: "Gandhi Jayanti", date: "02-Oct-2026 (Friday)" },
-      { name: "Maha Ashtami", date: "19-Oct-2026 (Monday)" },
-      { name: "Vijaya Dashami", date: "20-Oct-2026 (Tuesday)" },
-      { name: "Diwali", date: "08-Nov-2026 (Sunday)" },
-      { name: "Chhath Puja", date: "15-Nov-2026 (Sunday)" },
-      { name: "Chhath Puja", date: "16-Nov-2026 (Monday)" },
-      { name: "Christmas", date: "25-Dec-2026 (Friday)" }
-    ];
+    let netMode = "pincode";
+    let alphaChar = "A";
+    let chatWait = null;
 
-    let currentRoute = "home";
-    let heroIndex = 2;
-    let networkTab = "pincode";
-    let selectedAlpha = "A";
-    let selectedHolidayState = "Bihar";
-    let chatAwaitingMode = null;
-
-    function setHeroSlide(idx) {
-      heroIndex = idx;
-      document.getElementById("heroImg").src = heroSlides[idx];
-      const dots = document.querySelectorAll(".hero-dot");
-      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    function setSlide(i) {
+      document.getElementById("heroPhoto").src = slides[i];
+      document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
     }
 
-    function toggleDrawer(open) {
-      document.getElementById("navDrawer").classList.toggle("open", open);
-      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    function openDrawer(show) {
+      document.getElementById("drawer").classList.toggle("open", show);
+      document.getElementById("drawerBg").classList.toggle("open", show);
     }
 
-    function goDrawer(route) {
-      toggleDrawer(false);
-      navigateTo(route);
+    function goDrawer(page) {
+      openDrawer(false);
+      goPage(page);
     }
 
-    function handleProPremiumClick() {
-      // Intentionally no action when ProPremium link is tapped
+    function getStatusForId(id) {
+      const clean = (id || "").trim().toUpperCase();
+      if (!clean) return null;
+      if (trackingMap[clean]) return trackingMap[clean];
+      if (clean.startsWith("BK")) return "Booked";
+      return "In Transit";
     }
 
-    function openSubscribeNotice() {
-      const el = document.getElementById("subscribeMsg");
-      if (el) {
-        el.textContent = "Subscribed to The Professional Couriers industry alerts & updates.";
-      }
-    }
+    function goPage(page, arg = "") {
+      const view = document.getElementById("appView");
 
-    function navigateTo(route, extraParam = null) {
-      currentRoute = route;
-      const container = document.getElementById("pageContainer");
+      if (page === "home") {
+        const st = arg ? getStatusForId(arg) : null;
+        view.innerHTML = `
+          <div class="box">
+            <h2 class="orange-h2">Track Consignment</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="homeTrk" class="inp" style="flex:1;min-width:200px;" value="${arg}" placeholder="Enter tracking ID (e.g. TPC1001 or TPC2002)" />
+              <button class="btn-red" onclick="goPage('home', document.getElementById('homeTrk').value)">Search</button>
+            </div>
+            ${st ? `<div class="ok-msg">Tracking ID <strong>${arg.toUpperCase()}</strong> Status: <strong>${st}</strong></div>` : ""}
+          </div>
+        `;
+      } else if (page === "about") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; About Us</div>
+          <div class="box">
+            <h2 class="orange-h2">About Us</h2>
+            <p>Established in 1987, The Professional Couriers provides domestic and international express courier and logistics services.</p>
+          </div>
+        `;
+      } else if (page === "services") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; Services</div>
+          <div class="box">
+            <h2 class="orange-h2">Services</h2>
+            <p>STANDARD • Propremium • PRIORITYCLASS • INTERNATIONAL • ProEX</p>
+          </div>
+        `;
+      } else if (page === "network") {
+        let panel = "";
+        if (netMode === "pincode") {
+          panel = `<div class="box" style="border-left:4px solid #d91e2a;max-width:460px;">
+            <div class="field"><label>Enter pincode</label><input id="nInp" class="inp" placeholder="e.g. 560001" /></div>
+            <button class="btn-pill" onclick="document.getElementById('nRes').innerHTML='<div class=ok-msg>Serviceable pincode.</div>'">Search</button>
+            <div id="nRes"></div>
+          </div>`;
+        } else if (netMode === "area") {
+          panel = `<div class="box" style="border-left:4px solid #d91e2a;max-width:460px;">
+            <div class="field"><label>Enter delivery area</label><input id="nInp" class="inp" placeholder="Area name" /></div>
+            <button class="btn-pill" onclick="document.getElementById('nRes').innerHTML='<div class=ok-msg>Delivery area covered.</div>'">Search</button>
+            <div id="nRes"></div>
+          </div>`;
+        } else if (netMode === "station") {
+          panel = `<div class="box" style="border-left:4px solid #d91e2a;max-width:460px;">
+            <div class="field"><label>Enter station</label><input id="nInp" class="inp" placeholder="Station name" /></div>
+            <button class="btn-pill" onclick="document.getElementById('nRes').innerHTML='<div class=ok-msg>Station active.</div>'">Search</button>
+            <div id="nRes"></div>
+          </div>`;
+        } else if (netMode === "code") {
+          panel = `<div class="box" style="border-left:4px solid #d91e2a;max-width:460px;">
+            <div class="field"><label>Enter station code</label><input id="nInp" class="inp" placeholder="Station code" /></div>
+            <button class="btn-pill" onclick="document.getElementById('nRes').innerHTML='<div class=ok-msg>Station code verified.</div>'">Search</button>
+            <div id="nRes"></div>
+          </div>`;
+        } else if (netMode === "quick") {
+          const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+          panel = `<div class="box">
+            <div class="sub-p">Browse stations by first letter (${alphaChar})</div>
+            <div class="alpha-wrap">
+              ${letters.map(c => `<button class="alpha-btn" onclick="alphaChar='${c}';goPage('network')">${c}</button>`).join("")}
+            </div>
+          </div>`;
+        } else if (netMode === "proex") {
+          panel = `<div style="max-width:480px;">
+            <div style="text-align:center;margin-bottom:12px;">
+              <button class="btn-dark" style="margin-bottom:8px;">Download PIN Excel</button><br/>
+              <button class="btn-dark">Download Contact Excel</button>
+            </div>
+            <div class="box" style="padding:0;overflow:hidden;">
+              <div style="background:#464266;color:#fff;padding:10px 14px;font-weight:700;">● Pro EX PIN Assistant</div>
+              <div style="padding:12px;background:#f4f5f9;">
+                <div class="b-msg" style="margin-bottom:10px;">Hi! Type a PIN code and I'll check Pro EX service availability for you.</div>
+                <div style="display:flex;gap:6px;">
+                  <input class="inp" placeholder="Enter PIN code..." />
+                  <button class="btn-dark" style="border-radius:6px;" onclick="this.parentElement.nextElementSibling.innerHTML='<div class=ok-msg>Pro EX available.</div>'">Search</button>
+                </div>
+                <div></div>
+              </div>
+            </div>
+            <p class="sub-p">The following stations provide Pro EX services. For your requirements, you may contact them at the numbers provided below.</p>
+            ${stations.map(s => `
+              <div class="st-card">
+                <div><strong>Station: ${s.code} - ${s.name}</strong><div style="font-size:0.82rem;color:#555;">${s.info}</div></div>
+                <span class="pin-tag">${s.badge} ▶</span>
+              </div>
+            `).join("")}
+          </div>`;
+        }
 
-      if (route === "home") {
-        container.innerHTML = renderHomeView(extraParam);
-      } else if (route === "about") {
-        container.innerHTML = renderAboutView();
-      } else if (route === "services") {
-        container.innerHTML = renderServicesView();
-      } else if (route === "network") {
-        container.innerHTML = renderNetworkView();
-      } else if (route === "operations") {
-        container.innerHTML = renderOperationsView();
-      } else if (route === "pickup") {
-        container.innerHTML = renderPickupHubView();
-      } else if (route === "pickup-detail") {
-        container.innerHTML = renderPickupDetailView(extraParam || "STANDARD");
-      } else if (route === "login") {
-        container.innerHTML = renderSignInView("Standard (STD)", "member", "STD", "station", "R 3 7 A X");
-      } else if (route === "otp-login") {
-        container.innerHTML = renderSimpleSignInCard("OTP Login", "Login to continue →", "OTP", "2 x J U R");
-      } else if (route === "propremium-login") {
-        container.innerHTML = renderSimpleSignInCard("Propremium Login", "Login to continue →", "Propremium", "B Z 8 M K", "PRO");
-      } else if (route === "priority-login") {
-        container.innerHTML = renderSimpleSignInCard("Priority Class Login", "Login to continue →", "PRIORITYCLASS", "D L C U 9", "PRC");
-      } else if (route === "customercare") {
-        container.innerHTML = renderCustomerCareHub();
-      } else if (route === "cc-complaint") {
-        container.innerHTML = renderComplaintForm();
-      } else if (route === "cc-track") {
-        container.innerHTML = renderTrackQueryStatus();
-      } else if (route === "cc-feedback") {
-        container.innerHTML = renderFeedbackForm();
-      } else if (route === "business-enquiry") {
-        container.innerHTML = renderBusinessEnquiry();
-      } else if (route === "contact") {
-        container.innerHTML = renderContactUs();
-      } else if (route === "faq") {
-        container.innerHTML = renderFAQ();
-      } else if (route === "sitemap") {
-        container.innerHTML = renderSitemap();
-      } else if (route === "holiday-list") {
-        container.innerHTML = renderHolidayList();
+        view.innerHTML = `
+          <h2 class="orange-h2">Search station and service area details</h2>
+          <p class="sub-p">Choose how you want to search, then enter your details.</p>
+          <div class="net-grid">
+            <button class="btn-pill ${netMode==='pincode'?'active':''}" onclick="netMode='pincode';goPage('network')">Pincode</button>
+            <button class="btn-pill ${netMode==='area'?'active':''}" onclick="netMode='area';goPage('network')">Delivery Area</button>
+            <button class="btn-pill ${netMode==='station'?'active':''}" onclick="netMode='station';goPage('network')">Our Station</button>
+            <button class="btn-pill ${netMode==='code'?'active':''}" onclick="netMode='code';goPage('network')">Station Code</button>
+            <button class="btn-pill ${netMode==='quick'?'active':''}" onclick="netMode='quick';goPage('network')">Quick View</button>
+            <button class="btn-pill ${netMode==='proex'?'active':''}" onclick="netMode='proex';goPage('network')">Pro EX PINs</button>
+          </div>
+          ${panel}
+        `;
+      } else if (page === "operations") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; Operations</div>
+          <div class="box">
+            <h2 class="orange-h2">Convenient. Systematic. Cost-Effective.</h2>
+            <p class="sub-p">Hub &amp; spoke network across India with 200+ Major Hubs, 850+ support Hubs, 3300+ branches, and 70,000+ Destinations. International Gateways at Mumbai, Chennai, Kolkata &amp; New Delhi with hubs at New York, Dubai, Singapore and London.</p>
+            <h2 class="orange-h2">Complete Traceability</h2>
+            <p class="sub-p">Systematic documentation and track and trace for all consignments.</p>
+          </div>
+        `;
+      } else if (page === "pickup") {
+        const list = ["STANDARD", "Propremium", "PRIORITYCLASS", "INTERNATIONAL", "ProEX"];
+        view.innerHTML = `
+          <div class="banner">Home &gt; Pickup Request</div>
+          <h2 class="orange-h2">Please click on any one of the below service icon to continue</h2>
+          ${list.map(srv => `
+            <div class="box" style="text-align:center;">
+              <h3 style="margin-bottom:10px;">${srv}</h3>
+              <button class="btn-red" onclick="goPage('pickup-form','${srv}')">View Details</button>
+            </div>
+          `).join("")}
+        `;
+      } else if (page === "pickup-form") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; Pickup Request (${arg})</div>
+          <div class="box" style="max-width:520px;">
+            <div style="background:#d91e2a;color:#fff;padding:10px;font-weight:700;margin-bottom:12px;">1 ENTER DETAILS</div>
+            <div class="field"><label>FROM</label><input class="inp" placeholder="Enter Pincode or Place Name" /></div>
+            <div class="field"><label>TO</label><input class="inp" placeholder="Enter Pincode or Place Name" /></div>
+            <div class="field"><label>PICKUP DATE</label><input type="date" class="inp" /></div>
+            <div class="field"><label>WEIGHT (KG)</label><input class="inp" placeholder="Approx. weight" value="1" /></div>
+            <div class="field"><label>CONSIGNMENT TYPE</label><input class="inp" value="Document" /></div>
+            <button class="btn-red" onclick="document.getElementById('pkOut').innerHTML='<div class=ok-msg>Pickup submitted for ${arg}.</div>'">CONTINUE</button>
+            <div id="pkOut"></div>
+          </div>
+        `;
+      } else if (page === "login" || page === "otp" || page === "prologin" || page === "prclogin") {
+        const titleMap = {
+          login: "Sign in",
+          otp: "Sign In (OTP Login)",
+          prologin: "Sign In (Propremium)",
+          prclogin: "Sign In (PRIORITYCLASS)"
+        };
+        view.innerHTML = `
+          <div style="margin-bottom:10px;"><button class="btn-pill" onclick="goPage('home')">← Back to Home</button></div>
+          <div class="box" style="max-width:420px;">
+            <h2 style="margin-bottom:12px;">${titleMap[page]}</h2>
+            <div class="field"><label>Login ID / Client ID / Station Code</label><input id="lId" class="inp" /></div>
+            <div class="field"><label>Password</label><input id="lPw" type="password" class="inp" /></div>
+            <div class="field"><label>Enter Captcha</label><input id="lCap" class="inp" /></div>
+            <button class="btn-red" style="width:100%;" onclick="document.getElementById('lErr').innerHTML='<div class=invalid-msg>Invalid</div>'">Sign in</button>
+            <div id="lErr"></div>
+          </div>
+        `;
+      } else if (page === "customercare") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; Customer Care</div>
+          <div class="box" style="display:flex;flex-direction:column;gap:12px;max-width:380px;">
+            <button class="btn-red" style="border-radius:6px;" onclick="goPage('cc-comp')">REGISTER COMPLAINT</button>
+            <button class="btn-dark" style="border-radius:6px;" onclick="goPage('cc-trk')">TRACK QUERY STATUS</button>
+            <button class="btn-dark" style="border-radius:6px;" onclick="goPage('cc-fb')">FEEDBACK</button>
+          </div>
+        `;
+      } else if (page === "cc-comp") {
+        view.innerHTML = `
+          <div class="box" style="max-width:540px;">
+            <h2 style="margin-bottom:12px;">Ticket Registration Form</h2>
+            <div class="field"><label>ConsignmentNo*</label><input class="inp" /></div>
+            <div class="field"><label>Name*</label><input class="inp" /></div>
+            <div class="field"><label>MobileNo*</label><input class="inp" /></div>
+            <div class="field"><label>Complaint Notes</label><input class="inp" /></div>
+            <button class="btn-red" onclick="document.getElementById('cOut').innerHTML='<div class=ok-msg>Complaint registered.</div>'">Register</button>
+            <div id="cOut"></div>
+          </div>
+        `;
+      } else if (page === "cc-trk") {
+        view.innerHTML = `
+          <div class="box" style="max-width:460px;">
+            <h2 style="margin-bottom:12px;">Track Query Status</h2>
+            <div class="field"><input id="qNum" class="inp" placeholder="Consignment Number / CRMID No / Mobile No" /></div>
+            <button class="btn-red" onclick="document.getElementById('qOut').innerHTML='<div class=ok-msg>Query status checked.</div>'">Search</button>
+            <div id="qOut"></div>
+          </div>
+        `;
+      } else if (page === "cc-fb") {
+        view.innerHTML = `
+          <div class="box" style="max-width:480px;">
+            <h2 style="margin-bottom:12px;">FEEDBACK</h2>
+            <div class="field"><input class="inp" placeholder="*Name" /></div>
+            <div class="field"><input class="inp" placeholder="*Email" /></div>
+            <div class="field"><input class="inp" placeholder="*Mobile" /></div>
+            <div class="field"><textarea class="inp" rows="3" placeholder="*Message"></textarea></div>
+            <button class="btn-red" onclick="document.getElementById('fOut').innerHTML='<div class=ok-msg>Feedback submitted.</div>'">SUBMIT</button>
+            <div id="fOut"></div>
+          </div>
+        `;
+      } else if (page === "enquiry") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; Business Enquiry</div>
+          <div class="box" style="max-width:500px;">
+            <h2 class="orange-h2">Business Enquiry</h2>
+            <div class="field"><input class="inp" placeholder="Company Name*" /></div>
+            <div class="field"><input class="inp" placeholder="Contact Person*" /></div>
+            <div class="field"><input class="inp" placeholder="Mobile / Email*" /></div>
+            <button class="btn-red" onclick="document.getElementById('eOut').innerHTML='<div class=ok-msg>Enquiry submitted successfully.</div>'">Submit</button>
+            <div id="eOut"></div>
+          </div>
+        `;
+      } else if (page === "contact") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; Contact Us</div>
+          <div class="box" style="max-width:500px;">
+            <h2 class="orange-h2">Contact Us</h2>
+            <div class="field"><input id="brInp" class="inp" placeholder="Search branch or pincode" /></div>
+            <button class="btn-red" onclick="document.getElementById('brOut').innerHTML='<div class=ok-msg>Branch details found.</div>'">Search Branch</button>
+            <div id="brOut"></div>
+          </div>
+        `;
+      } else if (page === "faq") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; FAQ</div>
+          <h2 class="orange-h2">FAQ</h2>
+          ${faqs.map(([q, a]) => `
+            <div class="box"><strong>${q}</strong><p class="sub-p" style="margin:6px 0 0;">${a}</p></div>
+          `).join("")}
+        `;
+      } else if (page === "sitemap") {
+        view.innerHTML = `
+          <div class="banner">Home &gt; About Us &gt; SITE MAP</div>
+          <div class="box">
+            <h2 class="orange-h2">Sitemap</h2>
+            <p class="sub-p">Home • About Us • Services • Network • Operations • Request a Pickup • Customer Care • FAQ • Contact Us • Holiday List</p>
+          </div>
+        `;
+      } else if (page === "holidays") {
+        view.innerHTML = `
+          <div class="box">
+            <h2 style="margin-bottom:12px;">Holiday List - 2026</h2>
+            ${holidays.map(([n, d]) => `<div class="box" style="padding:10px;margin-bottom:8px;"><strong>${n}</strong><div style="font-size:0.82rem;color:#666;">${d}</div></div>`).join("")}
+          </div>
+        `;
       } else {
-        container.innerHTML = renderInfoPage(route);
+        view.innerHTML = `<div class="box"><h2 class="orange-h2">The Professional Couriers</h2><p class="sub-p">Service information page.</p></div>`;
       }
 
       document.getElementById("globalFooter").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo(0, 0);
     }
 
-    function getConsignmentResult(rawId) {
-      const cleaned = (rawId || "").trim().toUpperCase();
-      if (!cleaned) {
-        return { error: "Please enter a valid consignment / tracking ID." };
-      }
-      if (consignmentStatuses[cleaned]) {
-        return { id: cleaned, ...consignmentStatuses[cleaned] };
-      }
-      if (cleaned.startsWith("BK") || cleaned.endsWith("1")) {
-        return { id: cleaned, status: "Booked", origin: "Origin Hub", dest: "Destination Hub", date: "01 Dec 2026" };
-      }
-      return { id: cleaned, status: "In Transit", origin: "Origin Hub", dest: "Destination Hub", date: "01 Dec 2026" };
-    }
-
-    function renderHomeView(preTrackId) {
-      const tracked = preTrackId ? getConsignmentResult(preTrackId) : null;
-      let trackBoxHtml = "";
-      if (tracked) {
-        if (tracked.error) {
-          trackBoxHtml = `<div class="error-banner-invalid">${tracked.error}</div>`;
-        } else {
-          trackBoxHtml = `
-            <div class="card-box" style="margin-top:14px;border-left:5px solid ${tracked.status === "Booked" ? "#1f6feb" : "#f26522"};">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <strong>Consignment ID: ${tracked.id}</strong>
-                <span style="background:${tracked.status === "Booked" ? "#e7f1ff" : "#fff1e6"};color:${tracked.status === "Booked" ? "#0b57d0" : "#b84300"};padding:5px 12px;border-radius:999px;font-weight:800;">
-                  ${tracked.status}
-                </span>
-              </div>
-              <p style="margin-top:8px;font-size:0.9rem;color:#444;">
-                Route: <strong>${tracked.origin}</strong> → <strong>${tracked.dest}</strong> | Updated: ${tracked.date}
-              </p>
-            </div>
-          `;
-        }
-      }
-
-      return `
-        <div class="card-box">
-          <h2 class="section-heading-orange" style="margin-bottom:10px;">Track Your Consignment</h2>
-          <div class="track-strip">
-            <input id="homeTrackInput" type="text" value="${preTrackId || ""}" placeholder="Enter Consignment Number (e.g. TPC1001 or TPC2002)" onkeydown="if(event.key==='Enter') runHomeTrack()" />
-            <button class="btn-red" onclick="runHomeTrack()">Track Now</button>
-          </div>
-          <div style="margin-top:8px;font-size:0.82rem;color:#666;">
-            Sample IDs: <strong>TPC1001</strong> (Booked) • <strong>TPC2002</strong> (In Transit)
-          </div>
-          ${trackBoxHtml}
-        </div>
-
-        <div class="grid-3">
-          <div class="card-box">
-            <h3 style="color:var(--tpc-navy);margin-bottom:8px;">Express &amp; Standard</h3>
-            <p class="section-sub" style="margin-bottom:14px;">Reliable domestic and international courier and cargo delivery across 70,000+ destinations.</p>
-            <button class="btn-outline" onclick="navigateTo('services')">Explore Services</button>
-          </div>
-          <div class="card-box">
-            <h3 style="color:var(--tpc-navy);margin-bottom:8px;">Schedule a Pickup</h3>
-            <p class="section-sub" style="margin-bottom:14px;">Book pickups for Standard, Propremium, Priority Class, International, or ProEX.</p>
-            <button class="btn-red" onclick="navigateTo('pickup')">Request a Pickup</button>
-          </div>
-          <div class="card-box">
-            <h3 style="color:var(--tpc-navy);margin-bottom:8px;">Station &amp; PIN Lookup</h3>
-            <p class="section-sub" style="margin-bottom:14px;">Search by Pincode, Delivery Area, Station Name, Station Code, A–Z Quick View, or ProEX PINs.</p>
-            <button class="btn-navy" onclick="navigateTo('network')">Search Network</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function runHomeTrack() {
-      const val = document.getElementById("homeTrackInput").value;
-      navigateTo("home", val);
-    }
-
-    function renderAboutView() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; About Us</span></div>
-        <div class="card-box">
-          <h2 class="section-heading-orange">About The Professional Couriers</h2>
-          <p style="margin-bottom:12px;">Established in 1987, The Professional Couriers is a pioneer in express courier, cargo, and logistics solutions across India and international trade lanes.</p>
-          <p>Backed by a hub-and-spoke network, dedicated branch teams, and systematic consignment tracking, we deliver speed, accountability, and convenience every day.</p>
-        </div>
-      `;
-    }
-
-    function renderServicesView() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Services</span></div>
-        <h2 class="section-heading-orange">Our Services</h2>
-        <div class="grid-2">
-          <div class="card-box">
-            <h3 style="color:var(--tpc-red);margin-bottom:6px;">STANDARD</h3>
-            <p>Dependable everyday domestic delivery for documents and parcels across stations and branches.</p>
-          </div>
-          <div class="card-box">
-            <h3 style="color:var(--tpc-red);margin-bottom:6px;">Propremium</h3>
-            <p>Priority time-bound domestic service with enhanced handling and tracking visibility.</p>
-          </div>
-          <div class="card-box">
-            <h3 style="color:var(--tpc-red);margin-bottom:6px;">PRIORITYCLASS</h3>
-            <p>Business-class express service designed for urgent commercial and corporate shipments.</p>
-          </div>
-          <div class="card-box">
-            <h3 style="color:var(--tpc-red);margin-bottom:6px;">INTERNATIONAL &amp; ProEX</h3>
-            <p>Global shipping through major gateways alongside ProEX ultra-premium 2X speed, security, and quality.</p>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderNetworkView() {
-      let tabContent = "";
-      if (networkTab === "pincode") {
-        tabContent = `
-          <div class="card-box" style="border-left:4px solid var(--tpc-red);max-width:520px;">
-            <div class="form-group">
-              <label>Enter pincode</label>
-              <input id="netQueryInput" class="form-control" placeholder="e.g. 560001" />
-            </div>
-            <button class="btn-outline" onclick="runNetworkSearch('pincode')">Search</button>
-            <div id="netSearchResult" style="margin-top:14px;"></div>
-          </div>
-        `;
-      } else if (networkTab === "area") {
-        tabContent = `
-          <div class="card-box" style="border-left:4px solid var(--tpc-red);max-width:520px;">
-            <div class="form-group">
-              <label>Enter delivery area</label>
-              <input id="netQueryInput" class="form-control" placeholder="Area name" />
-            </div>
-            <button class="btn-outline" onclick="runNetworkSearch('area')">Search</button>
-            <div id="netSearchResult" style="margin-top:14px;"></div>
-          </div>
-        `;
-      } else if (networkTab === "station") {
-        tabContent = `
-          <div class="card-box" style="border-left:4px solid var(--tpc-red);max-width:520px;">
-            <div class="form-group">
-              <label>Enter station</label>
-              <input id="netQueryInput" class="form-control" placeholder="Station name" />
-            </div>
-            <button class="btn-outline" onclick="runNetworkSearch('station')">Search</button>
-            <div id="netSearchResult" style="margin-top:14px;"></div>
-          </div>
-        `;
-      } else if (networkTab === "code") {
-        tabContent = `
-          <div class="card-box" style="border-left:4px solid var(--tpc-red);max-width:520px;">
-            <div class="form-group">
-              <label>Enter station code</label>
-              <input id="netQueryInput" class="form-control" placeholder="Station code" />
-            </div>
-            <button class="btn-outline" onclick="runNetworkSearch('code')">Search</button>
-            <div id="netSearchResult" style="margin-top:14px;"></div>
-          </div>
-        `;
-      } else if (networkTab === "quick") {
-        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-        const matching = proExStations.filter(s => s.city.startsWith(selectedAlpha) || s.code.startsWith(selectedAlpha));
-        tabContent = `
-          <div class="card-box">
-            <h3 style="color:var(--tpc-muted);margin-bottom:10px;">Browse stations by first letter</h3>
-            <div class="alpha-grid">
-              ${letters.map(ch => `<button class="alpha-btn ${selectedAlpha === ch ? "active" : ""}" onclick="selectAlphaLetter('${ch}')">${ch}</button>`).join("")}
-            </div>
-            <div style="margin-top:18px;">
-              <strong style="color:var(--tpc-navy);">Stations starting with "${selectedAlpha}":</strong>
-              <div style="margin-top:10px;">
-                ${matching.length ? matching.map(st => `
-                  <div class="station-card">
-                    <div>
-                      <strong>Station: ${st.code} - ${st.city}</strong>
-                      <div style="font-size:0.86rem;color:#555;margin-top:3px;">${st.contact}</div>
-                    </div>
-                    <div class="pin-badge">${st.pins}</div>
-                  </div>
-                `).join("") : `<p style="color:#666;margin-top:8px;">Showing sample network stations for letter ${selectedAlpha}.</p>`}
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (networkTab === "proex") {
-        tabContent = `
-          <div style="max-width:540px;">
-            <div style="display:flex;flex-direction:column;gap:8px;align-items:center;margin-bottom:16px;">
-              <button class="btn-navy" onclick="downloadSampleNote('ProEX_PIN_Codes.txt','504001, 523201, 518301, 585301, 202001, 682001, 560001')">Download PIN Excel</button>
-              <button class="btn-navy" onclick="downloadSampleNote('ProEX_Station_Contacts.txt','ADB - Adilabad: 9440386019 | ADK - Addanki: 9666985789 | ADN - Adoni: 9100146001')">Download Contact Excel</button>
-            </div>
-
-            <div class="card-box" style="padding:0;overflow:hidden;">
-              <div style="background:#464266;color:#fff;padding:12px 16px;font-weight:700;">● Pro EX PIN Assistant</div>
-              <div style="padding:14px;background:#f4f5f9;">
-                <div class="msg-bot" style="margin-bottom:12px;">Hi! Type a PIN code and I'll check Pro EX service availability for you.</div>
-                <div style="display:flex;gap:8px;">
-                  <input id="proExPinInput" class="form-control" placeholder="Enter PIN code..." />
-                  <button class="btn-navy" style="border-radius:8px;padding:10px 16px;" onclick="checkProExPin()">Search</button>
-                </div>
-                <div id="proExPinReply" style="margin-top:10px;font-size:0.88rem;font-weight:700;"></div>
-              </div>
-            </div>
-
-            <p style="font-size:0.88rem;color:#444;margin-bottom:12px;">
-              The following stations provide Pro EX services. For your requirements, you may contact them at the numbers provided below.
-            </p>
-
-            ${proExStations.slice(0, 5).map(st => `
-              <div class="station-card">
-                <div>
-                  <div style="font-weight:800;color:#222;">Station: ${st.code} - ${st.city}</div>
-                  <div style="font-size:0.84rem;color:#555;margin-top:4px;">${st.contact}</div>
-                </div>
-                <div class="pin-badge">${st.pins} ▶</div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }
-
-      return `
-        <div class="card-box">
-          <h2 class="section-heading-orange">Search station and service area details</h2>
-          <p class="section-sub">Choose how you want to search, then enter your details.</p>
-          <div class="net-tabs">
-            <button class="btn-outline ${networkTab === "pincode" ? "active-tab" : ""}" onclick="switchNetworkTab('pincode')">Pincode</button>
-            <button class="btn-outline ${networkTab === "area" ? "active-tab" : ""}" onclick="switchNetworkTab('area')">Delivery Area</button>
-            <button class="btn-outline ${networkTab === "station" ? "active-tab" : ""}" onclick="switchNetworkTab('station')">Our Station</button>
-            <button class="btn-outline ${networkTab === "code" ? "active-tab" : ""}" onclick="switchNetworkTab('code')">Station Code</button>
-            <button class="btn-outline ${networkTab === "quick" ? "active-tab" : ""}" onclick="switchNetworkTab('quick')">Quick View</button>
-            <button class="btn-outline ${networkTab === "proex" ? "active-tab" : ""}" onclick="switchNetworkTab('proex')">Pro EX PINs</button>
-          </div>
-          ${tabContent}
-        </div>
-      `;
-    }
-
-    function switchNetworkTab(tab) {
-      networkTab = tab;
-      navigateTo("network");
-    }
-
-    function selectAlphaLetter(ch) {
-      selectedAlpha = ch;
-      navigateTo("network");
-    }
-
-    function runNetworkSearch(mode) {
-      const q = (document.getElementById("netQueryInput").value || "").trim();
-      const out = document.getElementById("netSearchResult");
-      if (!q) {
-        out.innerHTML = `<div class="error-banner-invalid">Please enter a search value.</div>`;
-        return;
-      }
-      out.innerHTML = `<div class="success-banner">Serviceable under TPC Network for <strong>${q}</strong> (${mode.toUpperCase()}).</div>`;
-    }
-
-    function checkProExPin() {
-      const pin = (document.getElementById("proExPinInput").value || "").trim();
-      const out = document.getElementById("proExPinReply");
-      if (!pin) {
-        out.style.color = "#b3131e";
-        out.textContent = "Please enter a PIN code.";
-        return;
-      }
-      const match = proExStations.find(s => s.pinList.includes(pin));
-      out.style.color = "#156638";
-      out.textContent = match
-        ? `Pro EX available via ${match.code} - ${match.city} (${match.contact})`
-        : `PIN ${pin} is supported under standard/express serviceability.`;
-    }
-
-    function downloadSampleNote(filename, content) {
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function renderOperationsView() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Operations</span></div>
-        <div class="card-box">
-          <h2 class="section-heading-orange">Convenient. Systematic. Cost-Effective.</h2>
-          <p style="margin-bottom:14px;">
-            All our operations are based on the hub &amp; spoke concept and aim to offer cost-effective, reliable and timely services as the key criterion. Through our extensive domestic and international network operations, we ensure the smooth and speedy movement of loads.
-          </p>
-          <p style="margin-bottom:14px;">
-            Our network across India encompasses over 200+ Major Hubs and 850+ support Hubs with more than 3300+ branches, ensuring our network's connectivity to 70,000+ Destinations in India.
-          </p>
-          <p style="margin-bottom:14px;">
-            Our International Gateways at Mumbai, Chennai, Kolkata &amp; New Delhi ensure smooth working for International Operations while co-ordinating with our International Business Associate hubs located at New York, Dubai, Singapore and London.
-          </p>
-          <p style="margin-bottom:20px;">
-            We execute the dispatch of our loads through our Fleet of Vehicles, Leased Railway Wagons, and via On Travel Courier (OTC) by Train or Transport. It is also carried out through On-Board Courier (OBC) by commercial flights and Special Messenger Services (SMS) across the Country.
-          </p>
-
-          <h2 class="section-heading-orange">Complete Traceability</h2>
-          <p>
-            We are committed to providing affordable delivery service adhering to strict time schedules while maintaining high-quality standards. Systematic documentation provides support for efficiency in operations and enables complete traceability of all consignments. Our advanced track and trace.
-          </p>
-        </div>
-      `;
-    }
-
-    function renderPickupHubView() {
-      const services = [
-        {
-          key: "STANDARD",
-          title: "STANDARD",
-          sub: "THE PROFESSIONAL COURIERS",
-          img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80"
-        },
-        {
-          key: "Propremium",
-          title: "Propremium",
-          sub: "a professional service",
-          img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80"
-        },
-        {
-          key: "PRIORITYCLASS",
-          title: "PRIORITYCLASS",
-          sub: "a business class service",
-          img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=700&q=80"
-        },
-        {
-          key: "INTERNATIONAL",
-          title: "INTERNATIONAL",
-          sub: "THE PROFESSIONAL INTERNATIONAL COURIERS",
-          img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=700&q=80"
-        },
-        {
-          key: "ProEX",
-          title: "ProEX",
-          sub: "The Ultra premium standard",
-          img: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=700&q=80"
-        }
-      ];
-
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Pickup Request</span></div>
-        <h2 class="section-heading-orange">Please click on any one of the below service icon to continue</h2>
-        <div class="grid-3">
-          ${services.map(s => `
-            <div class="pickup-service-card">
-              <img src="${s.img}" alt="${s.title}" class="pickup-thumb" />
-              <div>
-                <div style="font-size:1.3rem;font-weight:900;color:var(--tpc-navy);">${s.title}</div>
-                <div style="font-size:0.8rem;color:#666;">${s.sub}</div>
-              </div>
-              <button class="btn-red" style="width:100%;" onclick="navigateTo('pickup-detail','${s.key}')">View Details</button>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function renderPickupDetailView(serviceKey) {
-      const isIntlOrProEx = serviceKey === "INTERNATIONAL" || serviceKey === "ProEX";
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Pickup Request (${serviceKey})</span></div>
-        <div class="card-box" style="max-width:560px;margin:0 auto 20px;">
-          <div style="background:var(--tpc-navy);color:#fff;padding:10px 14px;border-radius:6px;font-weight:800;margin-bottom:14px;display:inline-block;">
-            ENTER DETAILS — ${serviceKey}
-          </div>
-
-          <div class="form-group">
-            <label>*From (Enter Pincode or Place Name)</label>
-            <input id="pkFrom" class="form-control" placeholder="Enter Pincode or Place Name" />
-          </div>
-          <div class="form-group">
-            <label>*To (${isIntlOrProEx ? "Enter Destination or Country Name" : "Enter Pincode or Place Name"})</label>
-            <input id="pkTo" class="form-control" placeholder="${isIntlOrProEx ? "Enter Destination or Country Name" : "Enter Pincode or Place Name"}" />
-          </div>
-          <div class="form-group">
-            <label>*Pickup Date</label>
-            <select id="pkDate" class="form-control">
-              <option value="">Select Date</option>
-              <option value="02-Dec-2026">02-Dec-2026</option>
-              <option value="03-Dec-2026">03-Dec-2026</option>
-              <option value="04-Dec-2026">04-Dec-2026</option>
-            </select>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>*Pickup Hour</label>
-              <select id="pkHour" class="form-control">
-                <option value="">Hour</option>
-                <option>10</option><option>11</option><option>12</option><option>14</option><option>16</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>*Pickup Minute</label>
-              <select id="pkMin" class="form-control">
-                <option value="">Minute</option>
-                <option>00</option><option>15</option><option>30</option><option>45</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>*Weight (${isIntlOrProEx ? "KG" : "Approx. weight KG"})</label>
-            <input id="pkWeight" type="number" step="0.1" class="form-control" placeholder="Approx. weight" value="1" />
-          </div>
-          <div class="form-group">
-            <label>*Consignment Type</label>
-            <select id="pkType" class="form-control">
-              <option value="">Select Type</option>
-              <option value="Document" selected>Document</option>
-              <option value="Parcel">Parcel</option>
-            </select>
-          </div>
-
-          ${isIntlOrProEx ? `
-            <div class="form-group" style="display:flex;align-items:center;gap:8px;">
-              <input id="pkHyperLocal" type="checkbox" />
-              <label for="pkHyperLocal" style="margin:0;">Hyper Local</label>
-            </div>
-            <div style="font-weight:800;color:var(--tpc-navy);margin-bottom:14px;">
-              Courier Charges: ₹ <span id="pkRateVal">0.00</span>
-            </div>
-          ` : `
-            <div class="form-group" style="display:flex;align-items:center;gap:8px;">
-              <input id="pkHoliday" type="checkbox" />
-              <label for="pkHoliday" style="margin:0;">HOLIDAY</label>
-            </div>
-          `}
-
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn-red" onclick="calcPickupRate('${serviceKey}')">CHECK RATES</button>
-            <button class="btn-navy" onclick="submitPickupRequest('${serviceKey}')">CONTINUE</button>
-          </div>
-          <div id="pickupFeedback"></div>
-        </div>
-      `;
-    }
-
-    function calcPickupRate(serviceKey) {
-      const w = parseFloat(document.getElementById("pkWeight").value || "1") || 1;
-      const base = serviceKey === "INTERNATIONAL" ? 850 : serviceKey === "ProEX" ? 190 : 95;
-      const amt = (base * Math.max(1, w)).toFixed(2);
-      const rateEl = document.getElementById("pkRateVal");
-      if (rateEl) rateEl.textContent = amt;
-      document.getElementById("pickupFeedback").innerHTML =
-        `<div class="success-banner">Estimated Charges for <strong>${serviceKey}</strong> (${w} kg): <strong>₹ ${amt}</strong></div>`;
-    }
-
-    function submitPickupRequest(serviceKey) {
-      const fromVal = (document.getElementById("pkFrom").value || "").trim();
-      const toVal = (document.getElementById("pkTo").value || "").trim();
-      document.getElementById("pickupFeedback").innerHTML =
-        `<div class="success-banner">Pickup request registered for <strong>${serviceKey}</strong> (${fromVal || "Origin"} → ${toVal || "Destination"}).</div>`;
-    }
-
-    /* Always-Invalid Login Views */
-    function renderSignInView(serviceLabel, accountType, serviceCode, memberRole, captchaText) {
-      return `
-        <div style="margin-bottom:14px;">
-          <button class="btn-outline" onclick="navigateTo('home')">← Back to Home</button>
-        </div>
-        <div class="login-shell">
-          <h2 style="font-size:1.55rem;font-weight:900;color:#111;">Sign in</h2>
-          <p style="font-size:0.88rem;color:#555;margin-top:2px;">
-            Signing in to <strong style="color:var(--tpc-red);">${accountType === "client" ? "Client account" : serviceLabel}</strong>
-          </p>
-
-          <div class="role-switch">
-            <button class="role-btn ${accountType === "member" ? "active" : ""}" onclick="navigateTo('login')">
-              <div style="font-weight:800;font-size:0.95rem;">Member</div>
-              <div style="font-size:0.75rem;opacity:0.85;">Stations &amp; employees</div>
-            </button>
-            <button class="role-btn ${accountType === "client" ? "active" : ""}" onclick="renderClientModeInsideLogin()">
-              <div style="font-weight:800;font-size:0.95rem;">Client</div>
-              <div style="font-size:0.75rem;opacity:0.85;">Client &amp; master ID</div>
-            </button>
-          </div>
-
-          <div id="dynamicLoginFields">
-            ${renderMemberFields(serviceCode, memberRole)}
-          </div>
-
-          <div class="form-group">
-            <label>Password</label>
-            <input id="loginPassword" type="password" class="form-control" placeholder="Enter your password" />
-          </div>
-
-          <div class="form-group">
-            <label>Enter the captcha shown</label>
-            <div class="captcha-row">
-              <div class="captcha-box" id="captchaCodeDisplay">${captchaText}</div>
-              <button class="btn-outline" style="padding:8px 12px;" onclick="refreshCaptchaText()">↻</button>
-              <input id="loginCaptcha" class="form-control" style="max-width:130px;" placeholder="Captcha" />
-            </div>
-          </div>
-
-          <button class="btn-red" style="width:100%;margin-top:8px;" onclick="triggerAlwaysInvalid('loginErrorBox')">Sign in</button>
-          <div id="loginErrorBox"></div>
-
-          <p style="font-size:0.78rem;color:#666;margin-top:14px;">
-            🔒 Secure sign-in. Sessions end after 30 minutes of inactivity.
-          </p>
-        </div>
-      `;
-    }
-
-    function renderMemberFields(serviceCode, memberRole) {
-      return `
-        <div style="font-size:0.76rem;font-weight:800;color:#444;margin-bottom:8px;">① CHOOSE SERVICE</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
-          ${["STD", "PEX", "PRO", "PRC"].map(code => `
-            <span style="padding:6px 12px;border-radius:8px;border:1.5px solid ${code === serviceCode ? "var(--tpc-red)" : "#ddd"};color:${code === serviceCode ? "var(--tpc-red)" : "#333"};font-weight:800;font-size:0.82rem;">
-              ${code}
-            </span>
-          `).join("")}
-        </div>
-        <div style="font-size:0.76rem;font-weight:800;color:#444;margin-bottom:8px;">② SIGN IN AS</div>
-        <div style="display:flex;gap:8px;margin-bottom:14px;">
-          <span style="flex:1;padding:8px;border-radius:8px;border:1.5px solid ${memberRole === "station" ? "var(--tpc-red)" : "#ddd"};text-align:center;font-weight:700;font-size:0.84rem;">Station / Branch</span>
-          <span style="flex:1;padding:8px;border-radius:8px;border:1.5px solid ${memberRole === "employee" ? "var(--tpc-red)" : "#ddd"};text-align:center;font-weight:700;font-size:0.84rem;">Employee</span>
-        </div>
-        <div class="form-group">
-          <label>Station / Sub-branch code</label>
-          <input id="loginUserId" class="form-control" placeholder="e.g. BLR or BLRBSR" />
-        </div>
-      `;
-    }
-
-    function renderClientModeInsideLogin() {
-      document.getElementById("dynamicLoginFields").innerHTML = `
-        <div class="form-group">
-          <label>Client ID</label>
-          <input id="loginUserId" class="form-control" placeholder="e.g. MAAVNMO315" />
-          <div style="font-size:0.75rem;color:#666;margin-top:4px;">Master account holders can sign in here with their Master ID.</div>
-        </div>
-      `;
-    }
-
-    function renderSimpleSignInCard(heading, subtext, badgeText, captchaText, loginTypeSelected = null) {
-      const typeSelectorHtml = loginTypeSelected ? `
-        <div style="margin-top:16px;font-size:0.8rem;color:#555;">
-          <div style="margin-bottom:6px;font-weight:700;">Select login type</div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            ${["STD", "PEX", "PRO", "PRC"].map(t => `
-              <label style="display:inline-flex;align-items:center;gap:4px;font-weight:700;">
-                <input type="radio" name="lt_${heading}" ${t === loginTypeSelected ? "checked" : ""} /> ${t}
-              </label>
-            `).join("")}
-          </div>
-        </div>
-      ` : "";
-
-      return `
-        <div style="margin-bottom:14px;">
-          <button class="btn-outline" onclick="navigateTo('home')">← Back to Home</button>
-        </div>
-        <div class="login-shell" style="padding:0;overflow:hidden;">
-          <div style="background:var(--tpc-navy);color:#fff;padding:20px;">
-            <div style="background:#fff;color:var(--tpc-navy);display:inline-block;padding:6px 12px;border-radius:6px;font-weight:900;margin-bottom:10px;">
-              ${badgeText}
-            </div>
-            <div style="font-size:1.05rem;font-weight:700;">${subtext}</div>
-          </div>
-          <div style="padding:22px;">
-            <h2 style="font-size:1.5rem;font-weight:900;margin-bottom:14px;">${heading}</h2>
-            <div class="form-group">
-              <label>Login ID</label>
-              <input id="simpleLoginId" class="form-control" />
-            </div>
-            <div class="form-group">
-              <label>Password</label>
-              <input id="simpleLoginPass" type="password" class="form-control" />
-            </div>
-            <div class="form-group">
-              <label>Enter Captcha</label>
-              <input id="simpleLoginCap" class="form-control" />
-              <div class="captcha-row">
-                <div class="captcha-box" id="captchaCodeDisplay">${captchaText}</div>
-                <button class="btn-outline" style="padding:6px 10px;" onclick="refreshCaptchaText()">↻</button>
-              </div>
-            </div>
-            <button class="btn-red" style="width:100%;" onclick="triggerAlwaysInvalid('simpleLoginError')">SIGN IN</button>
-            <div id="simpleLoginError"></div>
-            ${typeSelectorHtml}
-          </div>
-        </div>
-      `;
-    }
-
-    function refreshCaptchaText() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let code = "";
-      for (let i = 0; i < 5; i++) {
-        code += chars[Math.floor(Math.random() * chars.length)] + (i < 4 ? " " : "");
-      }
-      const el = document.getElementById("captchaCodeDisplay");
-      if (el) el.textContent = code.trim();
-    }
-
-    function triggerAlwaysInvalid(targetId) {
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.innerHTML = `<div class="error-banner-invalid">Invalid</div>`;
-      }
-    }
-
-    /* Customer Care Views */
-    function renderCustomerCareHub() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Customer Care</span></div>
-        <div class="card-box" style="display:flex;flex-direction:column;gap:14px;max-width:440px;">
-          <button class="btn-red" style="border-radius:8px;justify-content:flex-start;padding:14px 18px;" onclick="navigateTo('cc-complaint')">
-            📝 REGISTER COMPLAINT
-          </button>
-          <button class="btn-navy" style="border-radius:8px;justify-content:flex-start;padding:14px 18px;" onclick="navigateTo('cc-track')">
-            📍 TRACK QUERY STATUS
-          </button>
-          <button class="btn-navy" style="border-radius:8px;justify-content:flex-start;padding:14px 18px;" onclick="navigateTo('cc-feedback')">
-            ✍️ FEEDBACK
-          </button>
-        </div>
-      `;
-    }
-
-    function renderComplaintForm() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Customer Care &gt; Register Complaint</span></div>
-        <div class="card-box" style="max-width:680px;">
-          <h2 style="font-size:1.5rem;font-weight:900;margin-bottom:16px;">Ticket Registration Form</h2>
-
-          <div style="background:#3d4852;color:#fff;padding:8px 12px;font-weight:700;border-radius:4px;margin-bottom:12px;">Complaint Details</div>
-          <div class="grid-2">
-            <div class="form-group"><label>ConsignmentNo*</label><input class="form-control" placeholder="ENTER CONSIGNMENT NO" /></div>
-            <div class="form-group"><label>Booking Date*</label><input type="date" class="form-control" /></div>
-            <div class="form-group"><label>Booking Station*</label><input class="form-control" placeholder="ENTER BOOKING STN" /></div>
-            <div class="form-group"><label>Weight*</label><input class="form-control" placeholder="ENTER WEIGHT" /></div>
-            <div class="form-group"><label>Piece*</label><input class="form-control" placeholder="ENTER PIECE" /></div>
-            <div class="form-group"><label>Content*</label><input class="form-control" placeholder="ENTER CONTENT" /></div>
-            <div class="form-group"><label>Declared Value</label><input class="form-control" placeholder="ENTER DECLARED VALUE" /></div>
-            <div class="form-group"><label>Please mention about your complaint in short</label><input class="form-control" placeholder="ENTER CUSTOMER NOTES" /></div>
-          </div>
-
-          <div style="background:#3d4852;color:#fff;padding:8px 12px;font-weight:700;border-radius:4px;margin:14px 0 12px;">Shipper Details</div>
-          <div class="grid-2">
-            <div class="form-group"><label>Name*</label><input class="form-control" placeholder="ENTER NAME" /></div>
-            <div class="form-group"><label>MobileNo*</label><input class="form-control" placeholder="ENTER MOBILE NO" /></div>
-            <div class="form-group"><label>Address*</label><input class="form-control" placeholder="ENTER ADDRESS" /></div>
-            <div class="form-group"><label>Client Code</label><input class="form-control" placeholder="CLIENT" /></div>
-            <div class="form-group"><label>Pincode</label><input class="form-control" placeholder="ENTER PINCODE" /></div>
-          </div>
-
-          <div style="background:#3d4852;color:#fff;padding:8px 12px;font-weight:700;border-radius:4px;margin:14px 0 12px;">Receiver Details</div>
-          <div class="grid-2">
-            <div class="form-group"><label>Name*</label><input class="form-control" placeholder="ENTER NAME" /></div>
-            <div class="form-group"><label>Address* <span style="color:var(--tpc-red);">(Need Complete Address)</span></label><input class="form-control" placeholder="ENTER ADDRESS" /></div>
-            <div class="form-group"><label>MobileNo*</label><input class="form-control" placeholder="ENTER MOBILE NO" /></div>
-            <div class="form-group"><label>To Address Pincode* (For unknown: 0)</label><input class="form-control" placeholder="ENTER PINCODE" /></div>
-            <div class="form-group">
-              <label>Delivery Station*</label>
-              <select class="form-control">
-                <option value="">Select Station</option>
-                <option>COK - Kochi</option>
-                <option>BLR - Bengaluru</option>
-                <option>MAA - Chennai</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="background:#3d4852;color:#fff;padding:8px 12px;font-weight:700;border-radius:4px;margin:14px 0 10px;">Registered By</div>
-          <div style="display:flex;gap:18px;margin-bottom:14px;">
-            <label><input type="radio" name="regBy" checked /> I am the Shipper</label>
-            <label><input type="radio" name="regBy" /> I am the Receiver</label>
-          </div>
-
-          <div style="background:#3d4852;color:#fff;padding:8px 12px;font-weight:700;border-radius:4px;margin:14px 0 10px;">Terms &amp; Condition</div>
-          <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.86rem;margin-bottom:16px;">
-            <input type="checkbox" style="margin-top:4px;" />
-            <span>I hereby give my consent to receive communications from The Professional Couriers via WhatsApp and/or SMS. These messages may include service updates, order confirmations, marketing offers, and other relevant information.</span>
-          </label>
-
-          <button class="btn-red" onclick="document.getElementById('complaintMsg').innerHTML='<div class=&quot;success-banner&quot;>Complaint ticket registered successfully. Reference ID: TPC-TKT-2026.</div>'">Register</button>
-          <div id="complaintMsg"></div>
-        </div>
-      `;
-    }
-
-    function renderTrackQueryStatus() {
-      return `
-        <div class="card-box" style="max-width:520px;margin:0 auto 20px;">
-          <h2 style="text-align:center;font-size:1.55rem;font-weight:800;margin-bottom:18px;">Track Query Status</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;font-size:0.9rem;font-weight:600;">
-            <label><input type="radio" name="qMode" checked /> Consignment Number</label>
-            <label><input type="radio" name="qMode" /> CRMID No</label>
-            <label><input type="radio" name="qMode" /> Customer Mobile No <span style="font-size:0.78rem;color:#555;">(Last booked details can be fetched)</span></label>
-          </div>
-          <div class="form-group">
-            <input id="querySearchVal" class="form-control" placeholder="Enter number" />
-          </div>
-          <button class="btn-red" onclick="runQuerySearch()">Search</button>
-          <div id="querySearchOut"></div>
-        </div>
-      `;
-    }
-
-    function runQuerySearch() {
-      const v = (document.getElementById("querySearchVal").value || "").trim();
-      document.getElementById("querySearchOut").innerHTML = v
-        ? `<div class="success-banner">Query Status for <strong>${v}</strong>: Open &amp; Assigned to Support Desk.</div>`
-        : `<div class="error-banner-invalid">Please enter a Consignment Number, CRMID No, or Mobile No.</div>`;
-    }
-
-    function renderFeedbackForm() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Customer Care &gt; Feedback</span></div>
-        <div class="card-box" style="max-width:540px;">
-          <div style="background:var(--tpc-navy);color:#fff;padding:10px 16px;border-radius:8px;font-weight:800;display:inline-block;margin-bottom:16px;">
-            FEEDBACK
-          </div>
-          <div class="form-group">
-            <select id="fbCountry" class="form-control">
-              <option value="">*Country</option>
-              <option value="India" selected>India</option>
-              <option value="UAE">UAE</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <select id="fbStation" class="form-control">
-              <option value="">*Station</option>
-              <option value="Kochi">Kochi</option>
-              <option value="Bengaluru">Bengaluru</option>
-              <option value="Chennai">Chennai</option>
-            </select>
-          </div>
-          <div class="form-group"><input id="fbName" class="form-control" placeholder="*Name" /></div>
-          <div class="form-group"><input id="fbEmail" class="form-control" placeholder="*Email" /></div>
-          <div class="form-group"><input id="fbMobile" class="form-control" placeholder="*Mobile" /></div>
-          <div class="form-group"><textarea id="fbMsg" rows="4" class="form-control" placeholder="*Message"></textarea></div>
-          <button class="btn-red" onclick="submitFeedbackForm()">SUBMIT</button>
-          <div id="fbResult"></div>
-        </div>
-      `;
-    }
-
-    function submitFeedbackForm() {
-      const name = (document.getElementById("fbName").value || "").trim();
-      document.getElementById("fbResult").innerHTML =
-        `<div class="success-banner">Thank you${name ? ", " + name : ""}! Your feedback has been submitted successfully.</div>`;
-    }
-
-    function renderBusinessEnquiry() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Business Enquiry</span></div>
-        <div class="card-box" style="max-width:580px;">
-          <h2 class="section-heading-orange">Business Enquiry</h2>
-          <p class="section-sub">Partner with The Professional Couriers for corporate, e-commerce, and bulk shipping needs.</p>
-          <div class="form-group"><label>Company / Business Name*</label><input id="beCompany" class="form-control" placeholder="Enter company name" /></div>
-          <div class="grid-2">
-            <div class="form-group"><label>Contact Person*</label><input id="bePerson" class="form-control" placeholder="Your name" /></div>
-            <div class="form-group"><label>Phone / Mobile*</label><input id="bePhone" class="form-control" placeholder="10-digit mobile" /></div>
-          </div>
-          <div class="form-group"><label>Email*</label><input id="beEmail" type="email" class="form-control" placeholder="name@company.com" /></div>
-          <div class="form-group"><label>Monthly Shipment Volume / Requirements</label><textarea id="beNotes" rows="3" class="form-control" placeholder="Tell us about your pickup locations and volume"></textarea></div>
-          <button class="btn-red" onclick="submitBusinessEnquiry()">Submit Enquiry</button>
-          <div id="beResult"></div>
-        </div>
-      `;
-    }
-
-    function submitBusinessEnquiry() {
-      const comp = (document.getElementById("beCompany").value || "").trim();
-      document.getElementById("beResult").innerHTML =
-        `<div class="success-banner">Business enquiry submitted successfully${comp ? " for <strong>" + comp + "</strong>" : ""}. Our business team will contact you shortly.</div>`;
-    }
-
-    function renderContactUs() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; Contact Us</span></div>
-        <div class="card-box">
-          <h2 class="section-heading-orange">Contact Us</h2>
-          <p class="section-sub">Search branches or reach out to our regional support offices.</p>
-          <div class="track-strip" style="margin-bottom:16px;">
-            <input id="branchSearchInput" class="form-control" placeholder="Search branch by city or PIN (e.g. Kochi, Bengaluru, 560001)" />
-            <button class="btn-red" onclick="searchBranch()">Find Branch</button>
-          </div>
-          <div id="branchSearchResult"></div>
-          <div class="grid-2" style="margin-top:16px;">
-            <div class="station-card">
-              <div>
-                <strong>Corporate &amp; Regional Desk</strong>
-                <div style="font-size:0.86rem;color:#555;">Customer Care &amp; Patron Support • Mon–Sat</div>
-              </div>
-            </div>
-            <div class="station-card">
-              <div>
-                <strong>International Gateways</strong>
-                <div style="font-size:0.86rem;color:#555;">Mumbai • Chennai • Kolkata • New Delhi</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function searchBranch() {
-      const q = (document.getElementById("branchSearchInput").value || "").trim();
-      document.getElementById("branchSearchResult").innerHTML = q
-        ? `<div class="success-banner">Nearest TPC Service Desk found for <strong>${q}</strong>. Open during regular business hours.</div>`
-        : `<div class="error-banner-invalid">Please enter a city or PIN code to search a branch.</div>`;
-    }
-
-    function renderFAQ() {
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; FAQ</span></div>
-        <h2 class="section-heading-orange">Frequently Asked Questions</h2>
-        <div>
-          ${faqList.map((item, idx) => `
-            <div class="faq-item ${idx === 0 ? "open" : ""}" id="faqItem${idx}">
-              <button class="faq-q" onclick="document.getElementById('faqItem${idx}').classList.toggle('open')">
-                <span>${idx + 1}. ${item.q}</span>
-                <span>▾</span>
-              </button>
-              <div class="faq-a">${item.a}</div>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function renderSitemap() {
-      const mapLinks = [
-        ["Home", "home"], ["About Us", "about"], ["Key People", "about"], ["History", "about"], ["Features", "about"],
-        ["Service", "services"], ["Network", "network"], ["Operations", "operations"], ["Request a Pickup", "pickup"],
-        ["Customer care", "customercare"], ["Request to patrons", "business-enquiry"], ["International Service Guide", "international-guide"],
-        ["Media Room and Events", "media-events"], ["FAQ", "faq"], ["Contact Us", "contact"], ["Business Query", "business-enquiry"],
-        ["Track N Trace", "home"], ["PRO Premium", "services"], ["PRO Login", "propremium-login"], ["Careers", "careers"],
-        ["Android", "android-app"], ["Holiday List", "holiday-list"]
-      ];
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; About Us &gt; SITE MAP</span></div>
-        <div class="card-box">
-          <h2 class="section-heading-orange" style="text-align:center;">Sitemap</h2>
-          <div style="display:flex;flex-direction:column;gap:8px;max-width:420px;margin:14px auto;">
-            ${mapLinks.map(([label, r]) => `
-              <button class="drawer-link" style="color:#2659b5;" onclick="navigateTo('${r}')">➔ ${label}</button>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderHolidayList() {
-      return `
-        <div class="card-box">
-          <h2 style="font-size:1.5rem;font-weight:900;color:var(--tpc-navy);margin-bottom:14px;">Holiday List - 2026</h2>
-          <div class="state-chips">
-            ${holidayStates.map(st => `
-              <button class="state-chip ${selectedHolidayState === st ? "active" : ""}" onclick="selectHolidayState('${st.replace(/'/g, "\\'")}')">${st}</button>
-            `).join("")}
-          </div>
-          <div style="background:#2659b5;color:#fff;display:inline-block;padding:5px 12px;border-radius:4px;font-size:0.82rem;font-weight:700;margin-bottom:14px;">
-            ${selectedHolidayState} - Holiday List (2026)
-          </div>
-          <div>
-            ${holidays2026.map(h => `
-              <div style="border:1px solid var(--tpc-border);border-radius:6px;padding:12px 14px;margin-bottom:8px;">
-                <div style="font-weight:800;color:#222;">${h.name}</div>
-                <div style="font-size:0.82rem;color:#666;">${h.date}</div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    function selectHolidayState(st) {
-      selectedHolidayState = st;
-      navigateTo("holiday-list");
-    }
-
-    function renderInfoPage(route) {
-      const titles = {
-        "international-guide": ["International Service Guide", "Guidelines and service details for international shipments through TPC gateways."],
-        "media-events": ["Media Room & Events", "Latest announcements, industry milestones, and community updates from The Professional Couriers."],
-        "careers": ["Careers", "Explore opportunities across hub operations, customer service, and logistics management."],
-        "android-app": ["TPC Mobile App", "Download and use TPC GO / mobile tracking tools for quick updates on the go."],
-        "legal-disclaimer": ["Disclaimer Policy", "Information on this site is provided for courier and logistics service reference."],
-        "legal-terms": ["Terms of Usage", "Standard terms governing use of The Professional Couriers web portal."],
-        "legal-privacy": ["Privacy Policy", "How consignment and contact details are handled for delivery operations."],
-        "legal-return": ["Return Policy", "Procedures for return-to-origin and undelivered consignment handling."],
-        "legal-quality": ["Quality Policy", "Commitment to timely delivery, documentation accuracy, and safe handling."],
-        "legal-cookies": ["Cookie Settings", "Browser storage preferences used to keep navigation smooth."]
-      };
-      const [heading, desc] = titles[route] || ["Information", "The Professional Couriers service information."];
-      return `
-        <div class="breadcrumb-banner"><span>Home &gt; ${heading}</span></div>
-        <div class="card-box">
-          <h2 class="section-heading-orange">${heading}</h2>
-          <p>${desc}</p>
-        </div>
-      `;
-    }
-
-    /* Live Chat Popup Logic */
     function toggleChat(open) {
-      const popup = document.getElementById("chatPopup");
-      popup.classList.toggle("open", open);
-      if (open && document.getElementById("chatBody").children.length === 0) {
-        renderChatMainMenu();
+      const win = document.getElementById("chatWin");
+      win.classList.toggle("open", open);
+      if (open && !document.getElementById("chatMsgs").innerHTML) {
+        showChatMenu();
       }
       document.getElementById("globalFooter").style.display = "block";
     }
 
-    function renderChatMainMenu() {
-      chatAwaitingMode = null;
-      const body = document.getElementById("chatBody");
-      body.innerHTML = `
-        <div class="msg-bot">
-          <strong>Hello Sir/Madam,</strong><br/>
-          Kindly choose an option below:
-        </div>
-        <div class="chat-option-list">
-          <button class="chat-opt-btn" onclick="startChatTrackFlow()">Track your consignment</button>
-          <button class="chat-opt-btn" onclick="startChatPinFlow()">Check PIN code served by TPC</button>
-          <button class="chat-opt-btn" onclick="startChatAreaFlow()">Check destination served by TPC</button>
-          <button class="chat-opt-btn" onclick="chatJump('cc-complaint')">Register a complaint</button>
-          <button class="chat-opt-btn" onclick="chatJump('pickup')">Check rates</button>
-          <button class="chat-opt-btn" style="font-weight:800;margin-top:4px;" onclick="chatJump('home')">Home</button>
-          <button class="chat-opt-btn" style="font-weight:800;" onclick="chatJump('about')">About Us</button>
-          <button class="chat-opt-btn" style="font-weight:800;" onclick="chatJump('services')">Services</button>
-          <button class="chat-opt-btn" style="font-weight:800;" onclick="chatJump('network')">Network</button>
-          <button class="chat-opt-btn" style="font-weight:800;" onclick="chatJump('operations')">Operations</button>
-          <button class="chat-opt-btn primary-red" onclick="chatJump('pickup')">Request a Pickup</button>
-          <button class="chat-opt-btn" style="width:100%;text-align:center;" onclick="chatJump('customercare')">Customer Care</button>
-          <button class="chat-opt-btn" style="width:100%;text-align:center;" onclick="chatJump('login')">Login</button>
-          <button class="chat-opt-btn" onclick="endChatSession()">End Chat</button>
-        </div>
+    function showChatMenu() {
+      chatWait = null;
+      document.getElementById("chatMsgs").innerHTML = `
+        <div class="b-msg"><strong>Hello Sir/Madam,</strong><br/>Kindly choose an option below:</div>
+        <button class="c-opt" onclick="startChatTrack()">Track your consignment</button>
+        <button class="c-opt" onclick="startChatPin()">Check PIN code served by TPC</button>
+        <button class="c-opt" onclick="startChatArea()">Check destination served by TPC</button>
+        <button class="c-opt" onclick="toggleChat(false);goPage('cc-comp')">Register a complaint</button>
+        <button class="c-opt" onclick="toggleChat(false);goPage('pickup')">Check rates</button>
+        <button class="c-opt" onclick="toggleChat(false);goPage('about')">About Us</button>
+        <button class="c-opt" onclick="toggleChat(false);goPage('services')">Services</button>
+        <button class="c-opt" onclick="toggleChat(false);goPage('network')">Network</button>
+        <button class="c-opt" onclick="toggleChat(false);goPage('operations')">Operations</button>
+        <button class="c-opt red-full" onclick="toggleChat(false);goPage('pickup')">Request a Pickup</button>
+        <button class="c-opt" style="width:100%;text-align:center;" onclick="toggleChat(false);goPage('customercare')">Customer Care</button>
+        <button class="c-opt" style="width:100%;text-align:center;" onclick="toggleChat(false);goPage('login')">Login</button>
+        <button class="c-opt" onclick="endChat()">End Chat</button>
       `;
-      body.scrollTop = body.scrollHeight;
     }
 
-    function chatJump(route) {
-      toggleChat(false);
-      navigateTo(route);
-    }
-
-    function startChatTrackFlow() {
-      const body = document.getElementById("chatBody");
-      const userBubble = document.createElement("div");
-      userBubble.className = "msg-user";
-      userBubble.textContent = "Track a consignment";
-      body.appendChild(userBubble);
-
-      const typingBubble = document.createElement("div");
-      typingBubble.className = "msg-bot";
-      typingBubble.id = "chatTypingIndicator";
-      typingBubble.textContent = "Typing...";
-      body.appendChild(typingBubble);
-      body.scrollTop = body.scrollHeight;
-
+    function startChatTrack() {
+      const m = document.getElementById("chatMsgs");
+      m.innerHTML += `<div class="u-msg">Track a consignment</div><div id="typ" class="b-msg">Typing...</div>`;
+      m.scrollTop = m.scrollHeight;
       setTimeout(() => {
-        const ind = document.getElementById("chatTypingIndicator");
-        if (ind) {
-          ind.innerHTML = "Please enter consignment number, three alphabets origin code and numbers as on your booking consignment note.";
-        }
-        chatAwaitingMode = "tracking";
-        document.getElementById("chatInput").focus();
-        body.scrollTop = body.scrollHeight;
-      }, 650);
+        const el = document.getElementById("typ");
+        if (el) el.textContent = "Please enter consignment number, three alphabets origin code and numbers as on your booking consignment note.";
+        chatWait = "track";
+        m.scrollTop = m.scrollHeight;
+      }, 600);
     }
 
-    function startChatPinFlow() {
-      const body = document.getElementById("chatBody");
-      const u = document.createElement("div");
-      u.className = "msg-user";
-      u.textContent = "Our Network";
-      body.appendChild(u);
-
-      const b = document.createElement("div");
-      b.className = "msg-bot";
-      b.textContent = "Please enter PIN code";
-      body.appendChild(b);
-
-      chatAwaitingMode = "pin";
-      body.scrollTop = body.scrollHeight;
+    function startChatPin() {
+      const m = document.getElementById("chatMsgs");
+      m.innerHTML += `<div class="u-msg">Our Network</div><div class="b-msg">Please enter PIN code</div>`;
+      chatWait = "pin";
+      m.scrollTop = m.scrollHeight;
     }
 
-    function startChatAreaFlow() {
-      const body = document.getElementById("chatBody");
-      const u = document.createElement("div");
-      u.className = "msg-user";
-      u.textContent = "Check area name";
-      body.appendChild(u);
-
-      const b = document.createElement("div");
-      b.className = "msg-bot";
-      b.textContent = "Please enter area name";
-      body.appendChild(b);
-
-      chatAwaitingMode = "area";
-      body.scrollTop = body.scrollHeight;
+    function startChatArea() {
+      const m = document.getElementById("chatMsgs");
+      m.innerHTML += `<div class="u-msg">Check area name</div><div class="b-msg">Please enter area name</div>`;
+      chatWait = "area";
+      m.scrollTop = m.scrollHeight;
     }
 
-    function endChatSession() {
-      const body = document.getElementById("chatBody");
-      chatAwaitingMode = null;
-      const b = document.createElement("div");
-      b.className = "msg-bot";
-      b.innerHTML = `Chat ended. Thank you for contacting The Professional Couriers.<br/><button class="chat-opt-btn" style="margin-top:8px;" onclick="renderChatMainMenu()">Start New Chat</button>`;
-      body.appendChild(b);
-      body.scrollTop = body.scrollHeight;
+    function endChat() {
+      const m = document.getElementById("chatMsgs");
+      chatWait = null;
+      m.innerHTML += `<div class="b-msg">Chat ended. <button class="c-opt" onclick="showChatMenu()">Start Chat</button></div>`;
+      m.scrollTop = m.scrollHeight;
     }
 
-    function handleChatKey(e) {
-      if (e.key === "Enter") {
-        sendChatInput();
-      }
-    }
+    function sendChat() {
+      const inp = document.getElementById("chatInp");
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      const m = document.getElementById("chatMsgs");
+      m.innerHTML += `<div class="u-msg">${val}</div>`;
 
-    function sendChatInput() {
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
-
-      const body = document.getElementById("chatBody");
-      const u = document.createElement("div");
-      u.className = "msg-user";
-      u.textContent = text;
-      body.appendChild(u);
-
-      const reply = document.createElement("div");
-      reply.className = "msg-bot";
-
-      if (chatAwaitingMode === "tracking") {
-        const res = getConsignmentResult(text);
-        reply.innerHTML = `
-          <strong>Consignment: ${res.id}</strong><br/>
-          Status: <strong style="color:${res.status === "Booked" ? "#0b57d0" : "#d91e2a"};">${res.status}</strong><br/>
-          <button class="chat-opt-btn" style="margin-top:8px;" onclick="renderChatMainMenu()">Back to Options</button>
-        `;
-        chatAwaitingMode = null;
-      } else if (chatAwaitingMode === "pin") {
-        reply.innerHTML = `PIN code <strong>${text}</strong> is covered under TPC service network.<br/><button class="chat-opt-btn" style="margin-top:8px;" onclick="renderChatMainMenu()">Back to Options</button>`;
-        chatAwaitingMode = null;
-      } else if (chatAwaitingMode === "area") {
-        reply.innerHTML = `Delivery area <strong>${text}</strong> is served by The Professional Couriers.<br/><button class="chat-opt-btn" style="margin-top:8px;" onclick="renderChatMainMenu()">Back to Options</button>`;
-        chatAwaitingMode = null;
+      if (chatWait === "track") {
+        const st = getStatusForId(val);
+        m.innerHTML += `<div class="b-msg">Consignment <strong>${val.toUpperCase()}</strong>: <strong>${st}</strong><br/><button class="c-opt" style="margin-top:6px;" onclick="showChatMenu()">Menu</button></div>`;
+        chatWait = null;
+      } else if (chatWait === "pin") {
+        m.innerHTML += `<div class="b-msg">PIN <strong>${val}</strong> is served.<br/><button class="c-opt" style="margin-top:6px;" onclick="showChatMenu()">Menu</button></div>`;
+        chatWait = null;
+      } else if (chatWait === "area") {
+        m.innerHTML += `<div class="b-msg">Area <strong>${val}</strong> is served.<br/><button class="c-opt" style="margin-top:6px;" onclick="showChatMenu()">Menu</button></div>`;
+        chatWait = null;
       } else {
-        reply.innerHTML = `Please select an option below:<br/><button class="chat-opt-btn" style="margin-top:8px;" onclick="renderChatMainMenu()">Show Menu</button>`;
+        m.innerHTML += `<div class="b-msg"><button class="c-opt" onclick="showChatMenu()">Show Menu</button></div>`;
       }
-
-      body.appendChild(reply);
-      body.scrollTop = body.scrollHeight;
+      m.scrollTop = m.scrollHeight;
     }
 
-    // Initial render
-    navigateTo("home");
+    goPage("home");
   </script>
 </body>
 </html>
