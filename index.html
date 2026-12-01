@@ -97,10 +97,7 @@
       background: #fff;
       display: inline-block;
       margin-bottom: 10px;
-      cursor: pointer;
-    }
-    .chat-option-pill:hover {
-      background: #f3f4f6;
+      cursor: default;
     }
   </style>
 </head>
@@ -111,16 +108,7 @@
     <!-- Top Sticky Header -->
     <header class="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-sm">
       <div onclick="goHome()" class="cursor-pointer flex items-center">
-        <img src="courier.png" onerror="this.style.display='none'; document.getElementById('fallbackLogo').classList.remove('hidden');" alt="The Professional Couriers" class="w-[185px] h-[42px] object-contain" />
-        <svg id="fallbackLogo" class="hidden" width="185" height="42" viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="10,12 28,6 24,22" fill="#FBB03B"/>
-          <polygon points="22,8 34,4 31,26" fill="#F15A24"/>
-          <text x="38" y="18" fill="#DA121A" font-family="Arial, sans-serif" font-weight="bold" font-size="9">THE</text>
-          <text x="38" y="33" fill="#DA121A" font-family="Arial, sans-serif" font-weight="900" font-size="18">PROFESSIONAL</text>
-          <path d="M32 28 L195 28 L189 23 M195 28 L189 33" stroke="#DA121A" stroke-width="1.8" fill="none"/>
-          <text x="142" y="42" fill="#DA121A" font-family="Arial, sans-serif" font-weight="bold" font-size="9">COURIERS</text>
-          <text x="38" y="51" fill="#3FA9F5" font-family="Arial, sans-serif" font-weight="600" font-size="6.2">DOMESTIC • INTERNATIONAL • COURIER, CARGO &amp; PREMIUM SERVICES</text>
-        </svg>
+        <img src="courier.png" alt="The Professional Couriers" class="w-[185px] h-[42px] object-contain" />
       </div>
 
       <button onclick="toggleMenu()" class="border border-gray-300 rounded px-3 py-2 bg-white hover:bg-gray-50 focus:outline-none">
@@ -140,20 +128,20 @@
         <li><a href="#footerSection" onclick="goHome(); toggleMenu()" class="block">Operations</a></li>
       </ul>
       <div class="mt-5 space-y-3 flex flex-col items-start">
-        <button onclick="openPickupModal(); toggleMenu()" class="tpc-red text-white font-medium text-sm px-6 py-2.5 rounded-full w-44 text-center leading-tight shadow">
+        <button class="tpc-red text-white font-medium text-sm px-6 py-2.5 rounded-full w-44 text-center leading-tight shadow">
           Request a<br>Pickup
         </button>
-        <button onclick="openChatWidget(); toggleMenu()" class="border border-gray-500 text-black font-medium text-sm px-6 py-2.5 rounded-2xl w-44 text-center leading-tight">
+        <button class="border border-gray-500 text-black font-medium text-sm px-6 py-2.5 rounded-2xl w-44 text-center leading-tight">
           Customer<br>Care
         </button>
-        <button onclick="openLoginModal(); toggleMenu()" class="border border-gray-500 text-black font-medium text-sm px-6 py-2 rounded-full text-center">
+        <button class="border border-gray-500 text-black font-medium text-sm px-6 py-2 rounded-full text-center">
           Login
         </button>
       </div>
     </div>
 
     <!-- Left Floating Red Tab -->
-    <div onclick="openChatWidget()" class="fixed left-0 top-1/2 -translate-y-1/2 z-30 tpc-red text-white w-6 h-9 rounded-r-full flex items-center justify-center shadow-md cursor-pointer">
+    <div class="fixed left-0 top-1/2 -translate-y-1/2 z-30 tpc-red text-white w-6 h-9 rounded-r-full flex items-center justify-center shadow-md cursor-pointer">
       <span class="font-medium text-sm">&rsaquo;</span>
     </div>
 
@@ -206,7 +194,7 @@
             <label id="trackingLabel" class="block text-[13px] font-semibold text-black tracking-wide uppercase">
               CONSIGNMENT NUMBER
             </label>
-            <input id="trackingInput" type="text" oninput="clearSearchError()" onkeydown="if(event.key==='Enter') initiateTracking()" placeholder="Enter tracking number" class="w-full text-sm text-gray-700 placeholder-gray-400 border-b border-gray-200 py-1.5 focus:outline-none focus:border-red-600 uppercase" />
+            <input id="trackingInput" type="text" oninput="clearSearchError()" placeholder="Enter tracking number" class="w-full text-sm text-gray-700 placeholder-gray-400 border-b border-gray-200 py-1.5 focus:outline-none focus:border-red-600 uppercase" />
           </div>
           <button id="searchBtn" onclick="initiateTracking()" class="tpc-red text-white text-xs font-medium px-4 py-2.5 rounded shadow hover:bg-red-700 transition">
             SEARCH
@@ -415,7 +403,7 @@
 
       <div class="flex items-center gap-3 mb-2">
         <label class="text-sm font-normal text-gray-800 whitespace-nowrap">Consignment No</label>
-        <input id="massInput" type="text" oninput="clearMassError()" placeholder="Enter here" class="flex-1 border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-red-500 uppercase" />
+        <input id="massInput" type="text" oninput="clearMassError()" placeholder="Enter here" class="flex-1 border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-red-500" />
       </div>
       <p id="massError" class="hidden text-xs text-red-600 font-medium mb-3">Invalid</p>
 
@@ -438,7 +426,7 @@
           <button onclick="generateCaptcha()" class="text-blue-700 underline text-xs font-medium">Refresh</button>
         </div>
 
-        <input id="captchaInput" type="text" onkeydown="if(event.key==='Enter') verifyCaptchaAndTrack()" placeholder="Enter Captcha" class="w-full border border-gray-300 rounded px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-red-600" />
+        <input id="captchaInput" type="text" placeholder="Enter Captcha" class="w-full border border-gray-300 rounded px-3 py-2.5 text-sm mb-2 focus:outline-none focus:border-red-600" />
         <p id="captchaError" class="hidden text-xs text-red-600 font-medium mb-2">Invalid Captcha! Please try again.</p>
 
         <button onclick="verifyCaptchaAndTrack()" class="w-full tpc-red text-white font-medium py-2.5 rounded text-sm mt-2 shadow hover:bg-red-700">
@@ -473,7 +461,6 @@
 
     <!-- ==================== VIEW 4: TRACK N TRACE RESULT ==================== -->
     <section id="trackResultView" class="hidden flex-1 bg-gray-100 px-4 py-6 space-y-4">
-      
       <div id="loadingSpinner" class="hidden text-center py-10">
         <div class="inline-block w-8 h-8 border-4 border-red-600 border-t-transparent rounded-full animate-spin"></div>
         <p class="text-xs font-normal text-gray-600 mt-2">Fetching consignment details...</p>
@@ -488,7 +475,6 @@
             <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-[2px] bg-gray-200 z-0"></div>
             <div id="progressLineActive" class="absolute left-8 top-1/2 -translate-y-1/2 h-[2px] bg-red-600 z-0 transition-all duration-300" style="width: 0%;"></div>
 
-            <!-- Step 1: Booked -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconBooked" class="h-6 flex items-center justify-center text-lg mb-1">📦</div>
               <div id="dotBooked" class="w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center">
@@ -497,7 +483,6 @@
               <span class="text-[11px] font-medium text-gray-600 mt-2">Booked</span>
             </div>
 
-            <!-- Step 2: Transit -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconTransit" class="h-6 flex items-center justify-center text-lg mb-1 opacity-0">🚚</div>
               <div id="dotTransit" class="w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center">
@@ -506,7 +491,6 @@
               <span class="text-[11px] font-medium text-gray-600 mt-2">Transit</span>
             </div>
 
-            <!-- Step 3: Delivered -->
             <div class="relative z-10 flex flex-col items-center">
               <div id="iconDelivered" class="h-6 flex items-center justify-center text-lg mb-1 opacity-0">✅</div>
               <div id="dotDelivered" class="w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center">
@@ -517,7 +501,6 @@
           </div>
         </div>
 
-        <!-- Headline & Details Card -->
         <div class="bg-white rounded-xl shadow-sm p-5 text-center">
           <div class="bg-[#fdf2f2] border-l-4 border-[#da121a] rounded-r-lg p-4 mb-5">
             <p id="statusHeadline" class="text-[14px] font-normal text-gray-800"></p>
@@ -551,91 +534,17 @@
           </div>
         </div>
 
-        <!-- Shipment History Timeline -->
         <div class="bg-white rounded-xl shadow-sm p-5">
           <h3 class="text-sm font-semibold text-gray-800 mb-4">Shipment History</h3>
           <div id="timelineList" class="timeline-container space-y-5"></div>
         </div>
-
-        <button onclick="goHome()" class="w-full bg-white border border-gray-300 text-gray-800 font-medium py-2.5 rounded-lg text-xs shadow-sm hover:bg-gray-50">
-          Track Another Consignment
-        </button>
       </div>
     </section>
-
-    <!-- Footer -->
-    <footer id="footerSection" class="bg-[#23202e] text-gray-300 px-6 py-8 text-xs mt-auto">
-      <div class="space-y-4">
-        <div class="font-semibold text-white text-sm">The Professional Couriers</div>
-        <p class="text-gray-400 leading-relaxed">
-          Corporate Office: 32, Thiru Vi Ka Industrial Estate, Guindy, Chennai - 600032, Tamil Nadu, India.
-        </p>
-        <div class="border-t border-gray-700 pt-4 text-[11px] text-gray-400">
-          &copy; 2026 The Professional Couriers. All Rights Reserved.
-        </div>
-      </div>
-    </footer>
-
-    <!-- Floating Chat Button -->
-    <button onclick="openChatWidget()" class="fixed bottom-5 right-5 z-40 tpc-red text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-red-700 transition">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-      </svg>
-    </button>
-
-    <!-- Chat Widget Modal -->
-    <div id="chatModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-3">
-      <div class="bg-white w-full max-w-[390px] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
-        <div class="tpc-red text-white px-4 py-3 flex items-center justify-between">
-          <div class="font-semibold text-sm">TPC Virtual Assistant</div>
-          <button onclick="closeChatWidget()" class="text-white text-lg leading-none">&times;</button>
-        </div>
-        <div id="chatBody" class="p-4 overflow-y-auto space-y-3 text-xs flex-1 bg-gray-50">
-          <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-100 text-gray-700">
-            Hello! Enter your Consignment Number (e.g. <strong>EPNM...</strong> or <strong>PNY2001</strong>) to check live status.
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span onclick="quickChatTrack('PNY2001')" class="chat-option-pill">Track PNY2001</span>
-            <span onclick="quickChatTrack('TPC1001')" class="chat-option-pill">Track TPC1001</span>
-          </div>
-        </div>
-        <div class="p-3 bg-white border-t border-gray-200 flex gap-2">
-          <input id="chatTrackInput" type="text" onkeydown="if(event.key==='Enter') handleChatTrack()" placeholder="Enter tracking number..." class="flex-1 border border-gray-300 rounded-full px-3.5 py-2 text-xs focus:outline-none focus:border-red-600 uppercase" />
-          <button onclick="handleChatTrack()" class="tpc-red text-white px-4 py-2 rounded-full text-xs font-medium">Send</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mock Login Modal -->
-    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div class="bg-white w-full max-w-[350px] rounded-xl p-6 shadow-xl relative">
-        <button onclick="closeLoginModal()" class="absolute top-3 right-4 text-gray-500 text-xl">&times;</button>
-        <h3 class="text-base font-semibold text-gray-900 mb-4">Customer / Staff Login</h3>
-        <input id="loginUser" type="text" placeholder="Username / Email" class="w-full border border-gray-300 rounded px-3 py-2 text-xs mb-3 focus:outline-none focus:border-red-600" />
-        <input id="loginPass" type="password" placeholder="Password" class="w-full border border-gray-300 rounded px-3 py-2 text-xs mb-2 focus:outline-none focus:border-red-600" />
-        <p id="loginError" class="hidden text-xs text-red-600 font-medium mb-2">Invalid</p>
-        <button onclick="submitMockLogin()" class="w-full tpc-red text-white py-2 rounded text-xs font-medium mt-1">Login</button>
-      </div>
-    </div>
-
-    <!-- Request Pickup Modal -->
-    <div id="pickupModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <div class="bg-white w-full max-w-[360px] rounded-xl p-6 shadow-xl relative">
-        <button onclick="closePickupModal()" class="absolute top-3 right-4 text-gray-500 text-xl">&times;</button>
-        <h3 class="text-base font-semibold text-gray-900 mb-3">Request a Pickup</h3>
-        <input type="text" placeholder="Full Name" class="w-full border border-gray-300 rounded px-3 py-2 text-xs mb-2.5" />
-        <input type="tel" placeholder="Mobile Number" class="w-full border border-gray-300 rounded px-3 py-2 text-xs mb-2.5" />
-        <input type="text" placeholder="Pickup Pincode" class="w-full border border-gray-300 rounded px-3 py-2 text-xs mb-3" />
-        <p id="pickupMsg" class="hidden text-xs text-green-700 font-medium mb-2">Pickup request submitted!</p>
-        <button onclick="document.getElementById('pickupMsg').classList.remove('hidden')" class="w-full tpc-red text-white py-2 rounded text-xs font-medium">Submit Request</button>
-      </div>
-    </div>
 
   </div>
 
   <script>
-    // Firebase Realtime Database URL (live reads for EPNM, PNY2001, TPC1001, and any new ID)
-    const FIREBASE_DB_URL = "https://tcp-tracking-940d1-default-rtdb.firebaseio.com";
+    const FIREBASE_DB_URL = "https://tcp-tracking-940d1-default-rtdb.firebaseio.com";[cite: 1]
 
     let currentSlide = 0;
     let trackMode = "Domestic";
@@ -721,13 +630,11 @@
       return (val || "").replace(/\s+/g, "").toUpperCase();
     }
 
-    // Fetch ANY tracking ID from Firebase Realtime Database (supports spaces & case differences)
     async function fetchFromFirebase(rawId) {
       const cleanId = normalizeId(rawId);
       if (!cleanId) return null;
 
       try {
-        // 1. Direct lookup at root and common sub-paths
         const prefixes = ["", "/shipments", "/consignments", "/tracking", "/orders"];
         for (const p of prefixes) {
           const res = await fetch(`${FIREBASE_DB_URL}${p}/${encodeURIComponent(cleanId)}.json`);
@@ -739,7 +646,6 @@
           }
         }
 
-        // 2. Fallback: scan root keys (handles keys stored with spaces or mixed case, e.g., "EPNM 101" or "epnm101")
         const rootRes = await fetch(`${FIREBASE_DB_URL}/.json`);
         if (rootRes.ok) {
           const all = await rootRes.json();
@@ -835,15 +741,6 @@
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle noise lines
-      for (let i = 0; i < 4; i++) {
-        ctx.strokeStyle = "#cbd5e1";
-        ctx.beginPath();
-        ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
-        ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
-        ctx.stroke();
-      }
-
       ctx.font = "bold 22px monospace";
       ctx.fillStyle = "#1e293b";
       ctx.textBaseline = "middle";
@@ -886,7 +783,6 @@
         const dotDelivered = document.getElementById("dotDelivered");
         const innerDelivered = document.getElementById("innerDelivered");
 
-        // Reset progress bar
         progressLine.style.width = "0%";
         iconTransit.classList.add("opacity-0");
         iconDelivered.classList.add("opacity-0");
@@ -910,10 +806,9 @@
           innerTransit.classList.remove("hidden");
         }
 
-        const headlineEl = document.getElementById("statusHeadline");
-        headlineEl.textContent =
+        document.getElementById("statusHeadline").textContent =
           record?.headline ||
-          `${record?.id || ""} is ${statusRaw} at ${record?.origin || "Origin Hub"}`;
+          `${record?.id || ""} is ${statusRaw} at ${record?.origin || ""}`;
 
         document.getElementById("resConsignmentId").textContent = record?.id || "-";
         document.getElementById("resStatusText").textContent = statusRaw;
@@ -922,7 +817,6 @@
         document.getElementById("resDate").textContent = record?.date || "-";
         document.getElementById("resTime").textContent = record?.time || "-";
 
-        // Render timeline entries from Firebase if available, else build default entry
         const timelineEl = document.getElementById("timelineList");
         timelineEl.innerHTML = "";
 
@@ -937,10 +831,10 @@
           entries = [
             {
               status: statusRaw,
-              location: record?.origin || "Booked Hub",
+              location: record?.origin || "",
               date: record?.date || "",
               time: record?.time || "",
-              remarks: record?.headline || `Shipment ${statusRaw}`
+              remarks: record?.headline || ""
             }
           ];
         }
@@ -959,76 +853,6 @@
           timelineEl.appendChild(row);
         });
       }, 300);
-    }
-
-    // Chat Assistant Live Firebase Tracking
-    function openChatWidget() {
-      document.getElementById("chatModal").classList.remove("hidden");
-    }
-
-    function closeChatWidget() {
-      document.getElementById("chatModal").classList.add("hidden");
-    }
-
-    function quickChatTrack(id) {
-      document.getElementById("chatTrackInput").value = id;
-      handleChatTrack();
-    }
-
-    async function handleChatTrack() {
-      const input = document.getElementById("chatTrackInput");
-      const chatBody = document.getElementById("chatBody");
-      const val = input.value.trim();
-      if (!val) return;
-
-      const userBubble = document.createElement("div");
-      userBubble.className = "bg-red-600 text-white p-2.5 rounded-lg ml-auto max-w-[80%] text-right";
-      userBubble.textContent = val.toUpperCase();
-      chatBody.appendChild(userBubble);
-      input.value = "";
-      chatBody.scrollTop = chatBody.scrollHeight;
-
-      const botBubble = document.createElement("div");
-      botBubble.className = "bg-white p-3 rounded-lg shadow-sm border border-gray-100 text-gray-700 max-w-[85%]";
-      botBubble.textContent = "Checking live tracking...";
-      chatBody.appendChild(botBubble);
-      chatBody.scrollTop = chatBody.scrollHeight;
-
-      const record = await fetchFromFirebase(val);
-      if (!record) {
-        botBubble.innerHTML = `<span class="text-red-600 font-semibold">Invalid</span> — Consignment <strong>${normalizeId(val)}</strong> not found.`;
-      } else {
-        botBubble.innerHTML = `
-          <div class="font-semibold text-gray-900 mb-1">${record.id} — <span class="text-red-600">${record.status || "Booked"}</span></div>
-          <div>${record.headline || `${record.id} is ${record.status || "Booked"} at ${record.origin || ""}`}</div>
-          <div class="text-[11px] text-gray-500 mt-1">${record.origin || ""} &rarr; ${record.destination || ""}</div>
-        `;
-      }
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    // Mock Login Modal (Always returns Invalid)
-    function openLoginModal() {
-      document.getElementById("loginError").classList.add("hidden");
-      document.getElementById("loginModal").classList.remove("hidden");
-    }
-
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.add("hidden");
-    }
-
-    function submitMockLogin() {
-      document.getElementById("loginError").classList.remove("hidden");
-    }
-
-    // Pickup Modal
-    function openPickupModal() {
-      document.getElementById("pickupMsg").classList.add("hidden");
-      document.getElementById("pickupModal").classList.remove("hidden");
-    }
-
-    function closePickupModal() {
-      document.getElementById("pickupModal").classList.add("hidden");
     }
   </script>
 </body>
