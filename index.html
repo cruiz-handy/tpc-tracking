@@ -210,9 +210,9 @@
           </button>
         </div>
 
-        <!-- App Store Badges -->
+        <!-- App Store Badges (Redirect to Play Store & App Store) -->
         <div class="flex justify-center gap-3 mt-7">
-          <div class="bg-black text-white rounded-md px-3 py-1.5 flex items-center gap-2 border border-gray-700 cursor-pointer">
+          <a href="https://play.google.com/store/apps/details?id=com.tpc.tpcgo" target="_blank" rel="noopener noreferrer" class="bg-black text-white rounded-md px-3 py-1.5 flex items-center gap-2 border border-gray-700 hover:opacity-90 transition">
             <svg class="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
               <path fill="#34A853" d="M16 15.5l-3.1-3.1v-.2L16 9.1l.1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2.1-.1 0z"/>
@@ -223,9 +223,9 @@
               <div class="text-[8px] uppercase">GET IT ON</div>
               <div class="text-[13px] font-medium">Google Play</div>
             </div>
-          </div>
+          </a>
 
-          <div class="bg-black text-white rounded-md px-3 py-1.5 flex items-center gap-2 border border-gray-700 cursor-pointer">
+          <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="bg-black text-white rounded-md px-3 py-1.5 flex items-center gap-2 border border-gray-700 hover:opacity-90 transition">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.01 2.97 1.07.08 2.16-.53 2.83-1.34z"/>
             </svg>
@@ -233,7 +233,7 @@
               <div class="text-[8px]">Download on the</div>
               <div class="text-[13px] font-medium">App Store</div>
             </div>
-          </div>
+          </a>
         </div>
 
         <!-- Red Category Bar -->
@@ -441,20 +441,20 @@
         </button>
 
         <div class="flex justify-center gap-2.5 mt-7">
-          <div class="bg-black text-white rounded px-2.5 py-1 flex items-center gap-1.5">
+          <a href="https://play.google.com/store/apps/details?id=com.tpc.tpcgo" target="_blank" rel="noopener noreferrer" class="bg-black text-white rounded px-2.5 py-1 flex items-center gap-1.5">
             <span class="text-green-400 text-sm">&#9654;</span>
             <div class="text-left leading-none">
               <div class="text-[7px]">GET IT ON</div>
               <div class="text-[11px] font-medium">Google Play</div>
             </div>
-          </div>
-          <div class="bg-black text-white rounded px-2.5 py-1 flex items-center gap-1.5">
+          </a>
+          <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="bg-black text-white rounded px-2.5 py-1 flex items-center gap-1.5">
             <span class="text-white text-sm">&#63743;</span>
             <div class="text-left leading-none">
               <div class="text-[7px]">Download on the</div>
               <div class="text-[11px] font-medium">App Store</div>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -478,27 +478,27 @@
             <!-- Active Red Progress Line -->
             <div id="progressLineActive" class="absolute left-8 top-1/2 -translate-y-1/2 h-[2px] bg-red-600 z-0 transition-all duration-300" style="width: 0%;"></div>
 
-            <!-- Step 1: Booked -->
+            <!-- Step 1: Booked (📦 stays visible once reached) -->
             <div class="relative z-10 flex flex-col items-center">
-              <div id="iconBooked" class="text-lg mb-1">📦</div>
+              <div id="iconBooked" class="h-6 flex items-center justify-center text-lg mb-1">📦</div>
               <div id="dotBooked" class="w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center">
                 <div id="innerBooked" class="w-2.5 h-2.5 rounded-full bg-red-600"></div>
               </div>
               <span class="text-[11px] font-medium text-gray-600 mt-2">Booked</span>
             </div>
 
-            <!-- Step 2: Transit -->
+            <!-- Step 2: Transit (🚚 appears when Transit or Delivered) -->
             <div class="relative z-10 flex flex-col items-center">
-              <div id="iconTransit" class="hidden text-lg mb-1">🚚</div>
+              <div id="iconTransit" class="h-6 flex items-center justify-center text-lg mb-1 opacity-0">🚚</div>
               <div id="dotTransit" class="w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center">
                 <div id="innerTransit" class="hidden w-2.5 h-2.5 rounded-full bg-red-600"></div>
               </div>
               <span class="text-[11px] font-medium text-gray-600 mt-2">Transit</span>
             </div>
 
-            <!-- Step 3: Delivered -->
+            <!-- Step 3: Delivered (✅ appears when Delivered) -->
             <div class="relative z-10 flex flex-col items-center">
-              <div id="iconDelivered" class="hidden text-lg mb-1">✅</div>
+              <div id="iconDelivered" class="h-6 flex items-center justify-center text-lg mb-1 opacity-0">✅</div>
               <div id="dotDelivered" class="w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center">
                 <div id="innerDelivered" class="hidden w-2.5 h-2.5 rounded-full bg-red-600"></div>
               </div>
@@ -602,23 +602,58 @@
 
         <div class="mb-6">
           <p class="text-[12px] text-gray-200 mb-2">Sign up for industry alert, news and insights from us!</p>
-          <button class="tpc-red text-white text-xs font-medium px-4 py-1.5 rounded">Subscribe</button>
+          <a href="https://www.youtube.com/@theprofessionalcouriers" target="_blank" rel="noopener noreferrer" class="inline-block tpc-red text-white text-xs font-medium px-4 py-1.5 rounded hover:bg-red-700 transition">
+            Subscribe
+          </a>
         </div>
 
-        <div class="flex items-center justify-center gap-3 mb-6">
-          <span class="text-xs font-normal">Follow us on</span>
-          <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">IG</span>
-          <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">f</span>
-          <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">𝕏</span>
-          <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">in</span>
-          <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">&#9654;</span>
+        <!-- Follow us on Icons (Matching IMG_5362.jpeg) -->
+        <div class="flex items-center justify-center gap-2.5 mb-6">
+          <span class="text-xs font-normal mr-1">Follow us on</span>
+
+          <!-- Instagram Camera Icon -->
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-7 h-7 rounded-full border border-white flex items-center justify-center hover:bg-white/10 transition">
+            <svg class="w-3.5 h-3.5 stroke-white fill-none" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+            </svg>
+          </a>
+
+          <!-- Facebook Icon -->
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-7 h-7 rounded-full border border-white flex items-center justify-center hover:bg-white/10 transition">
+            <svg class="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
+              <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.6v3.2h2.7V21h3.2z"/>
+            </svg>
+          </a>
+
+          <!-- Twitter Bird Icon -->
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-7 h-7 rounded-full border border-white flex items-center justify-center hover:bg-white/10 transition">
+            <svg class="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
+              <path d="M22 5.8c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1-.7-.8-1.8-1.3-3-1.3-2.3 0-4.1 1.8-4.1 4.1 0 .3 0 .6.1.9-3.4-.2-6.4-1.8-8.4-4.3-.4.6-.6 1.3-.6 2.1 0 1.4.7 2.7 1.8 3.4-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.7 3.3 4.1-.3.1-.7.1-1.1.1-.3 0-.5 0-.8-.1.5 1.6 2 2.8 3.8 2.8-1.4 1.1-3.2 1.8-5.1 1.8-.3 0-.7 0-1-.1 1.8 1.2 4 1.9 6.3 1.9 7.6 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.2z"/>
+            </svg>
+          </a>
+
+          <!-- LinkedIn Icon -->
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-7 h-7 rounded-full border border-white flex items-center justify-center hover:bg-white/10 transition">
+            <svg class="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
+              <path d="M6.9 8.5H3.8V19h3.1V8.5zM5.3 4C4.3 4 3.5 4.8 3.5 5.8s.8 1.8 1.8 1.8 1.8-.8 1.8-1.8S6.3 4 5.3 4zM20.2 13c0-2.7-1.4-4.7-4-4.7-1.8 0-2.9 1-3.3 1.9h-.1V8.5H9.8V19h3.1v-5.5c0-1.4.3-2.8 2-2.8s1.8 1.6 1.8 2.9V19h3.1v-6z"/>
+            </svg>
+          </a>
+
+          <!-- YouTube Icon -->
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-7 h-7 rounded-full border border-white flex items-center justify-center hover:bg-white/10 transition">
+            <svg class="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
+              <path d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3-5.2 3z"/>
+            </svg>
+          </a>
         </div>
 
         <div>
           <p class="text-[12px] font-normal mb-2">TPC GO 🚀 has officially launched — check it out!</p>
           <div class="flex justify-center gap-3">
-            <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">&#9654;</span>
-            <span class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">&#63743;</span>
+            <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">&#9654;</a>
+            <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-full border border-white flex items-center justify-center text-xs">&#63743;</a>
           </div>
         </div>
       </div>
@@ -678,17 +713,16 @@
 
   <!-- ==================== JAVASCRIPT & FIREBASE LOGIC ==================== -->
   <script>
-    // Replace with your Firebase Console -> Project Settings -> General config
     const firebaseConfig = {
-     apiKey: "AIzaSyBmMEIOeVPnwqo3_VuiolIvC0BmVIXUN5I",
-     authDomain: "tcp-tracking-940d1.firebaseapp.com",
-     databaseURL: "https://tcp-tracking-940d1-default-rtdb.firebaseio.com",
-     projectId: "tcp-tracking-940d1",
-     storageBucket: "tcp-tracking-940d1.firebasestorage.app",
-     messagingSenderId: "799605517593",
-     appId: "1:799605517593:web:1d4837b5adf67330c4a988"
-   };
-
+      apiKey: "AIzaSyBmMEIOeVPnwqo3_VuiolIvC0BmVIXUN5I",
+      authDomain: "tcp-tracking-940d1.firebaseapp.com",
+      databaseURL: "https://tcp-tracking-940d1-default-rtdb.firebaseio.com",
+      projectId: "tcp-tracking-940d1",
+      storageBucket: "tcp-tracking-940d1.firebasestorage.app",
+      messagingSenderId: "799605517593",
+      appId: "1:799605517593:web:1d4837b5adf67330c4a988"
+    };
+    
     let db = null;
     try {
       if (firebaseConfig.databaseURL) {
@@ -759,6 +793,12 @@
     }
 
     function goHome() {
+      // Clear saved tracking session & URL ?id= param when explicitly going Home
+      sessionStorage.removeItem('activeTrackingId');
+      const url = new URL(window.location.href);
+      url.searchParams.delete('id');
+      window.history.replaceState({}, '', url.toString());
+
       hideAllViews();
       document.getElementById('homeView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -822,6 +862,14 @@
 
     let activeTrackingId = "TPC1001";
 
+    function setTrackingUrlAndSession(id) {
+      activeTrackingId = id;
+      sessionStorage.setItem('activeTrackingId', id);
+      const url = new URL(window.location.href);
+      url.searchParams.set('id', id);
+      window.history.replaceState({}, '', url.toString());
+    }
+
     function initiateTracking() {
       const val = document.getElementById('trackingInput').value.trim().toUpperCase();
       activeTrackingId = val || "TPC1001";
@@ -851,9 +899,14 @@
         return;
       }
 
+      showTrackingResultDirectly(activeTrackingId);
+    }
+
+    function showTrackingResultDirectly(id) {
+      setTrackingUrlAndSession(id);
       hideAllViews();
       document.getElementById('trackResultView').classList.remove('hidden');
-      loadConsignmentFromFirebase(activeTrackingId);
+      loadConsignmentFromFirebase(id);
     }
 
     function loadConsignmentFromFirebase(trackingId) {
@@ -878,7 +931,7 @@
       } else {
         setTimeout(() => {
           renderTrackingUI(trackingId, sampleConsignments[trackingId] || getDefaultChennaiBooked(trackingId));
-        }, 350);
+        }, 300);
       }
     }
 
@@ -900,8 +953,18 @@
       document.getElementById('loadingSpinner').classList.add('hidden');
       document.getElementById('trackingResultContent').classList.remove('hidden');
 
-      const rawStatus = data.status || "Booked";
+      let rawStatus = data.status || "Booked";
+
+      // Automatic 24-hour transition to Transit if bookedTimestamp is provided and >= 24h has passed
+      const twentyFourHoursMs = 24 * 60 * 60 * 1000;
+      if (data.bookedTimestamp && (Date.now() - Number(data.bookedTimestamp)) >= twentyFourHoursMs) {
+        if (rawStatus.toLowerCase().trim() === "booked") {
+          rawStatus = "In Transit";
+        }
+      }
+
       const status = rawStatus.toLowerCase().trim();
+
       const iconBooked = document.getElementById('iconBooked');
       const iconTransit = document.getElementById('iconTransit');
       const iconDelivered = document.getElementById('iconDelivered');
@@ -915,46 +978,38 @@
       const innerDelivered = document.getElementById('innerDelivered');
       const progressLine = document.getElementById('progressLineActive');
 
-      // Reset Stepper
-      iconBooked.classList.add('hidden');
-      iconTransit.classList.add('hidden');
-      iconDelivered.classList.add('hidden');
+      // Reset dots & progress line, while keeping 📦 fixed on Booked
+      iconBooked.classList.remove('opacity-0');
+      iconTransit.classList.add('opacity-0');
+      iconDelivered.classList.add('opacity-0');
 
-      dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center";
+      dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
       dotTransit.className = "w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center";
       dotDelivered.className = "w-5 h-5 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center";
 
-      innerBooked.classList.add('hidden');
+      innerBooked.classList.remove('hidden');
       innerTransit.classList.add('hidden');
       innerDelivered.classList.add('hidden');
       progressLine.style.width = "0%";
 
       if (status.includes('delivered')) {
-        iconDelivered.classList.remove('hidden');
-        dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
+        iconTransit.classList.remove('opacity-0');
+        iconDelivered.classList.remove('opacity-0');
         dotTransit.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
         dotDelivered.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
-        innerBooked.classList.remove('hidden');
         innerTransit.classList.remove('hidden');
         innerDelivered.classList.remove('hidden');
         progressLine.style.width = "calc(100% - 64px)";
       } else if (status.includes('transit')) {
-        iconTransit.classList.remove('hidden');
-        dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
+        iconTransit.classList.remove('opacity-0');
         dotTransit.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
-        innerBooked.classList.remove('hidden');
         innerTransit.classList.remove('hidden');
         progressLine.style.width = "calc(50% - 32px)";
-      } else {
-        iconBooked.classList.remove('hidden');
-        dotBooked.className = "w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center";
-        innerBooked.classList.remove('hidden');
-        progressLine.style.width = "0%";
       }
 
       const dest = data.destination || "Kochi";
       const defaultHeadline = status.includes('transit')
-        ? `${trackingId} is in transit to ${dest.toUpperCase()}`
+        ? `${trackingId} is in transit - Despatched to ${dest.toUpperCase()}`
         : `${trackingId} is ${rawStatus} at ${dest.toUpperCase()}`;
 
       document.getElementById('statusHeadline').innerText = data.headline || defaultHeadline;
@@ -968,9 +1023,18 @@
       const timelineContainer = document.getElementById('forwardingTimeline');
       timelineContainer.innerHTML = "";
 
-      const events = data.timeline || [
+      let events = data.timeline || [
         { date: "Dec 01 2026 • 01:49", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
       ];
+
+      // If 24h auto-transit triggered and timeline only had Chennai booked, add transit step on top
+      if (status.includes('transit') && events.length === 1) {
+        events = [
+          { date: "Dec 02 2026 • 01:49", title: "Despatched to", area: dest.toUpperCase(), from: "CHENNAI MAIN HUB" },
+          { date: "Dec 01 2026 • 18:00", title: "Received at", area: "CHENNAI MAIN HUB", from: "CHENNAI" },
+          ...events
+        ];
+      }
 
       events.forEach((ev, index) => {
         const isCurrent = index === 0;
@@ -996,6 +1060,18 @@
     function scrollToDetails() {
       document.getElementById('allDetailsSection').scrollIntoView({ behavior: 'smooth' });
     }
+
+    // On Page Load / Refresh: Check URL ?id= or sessionStorage so user stays on Tracking Result page
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlId = params.get('id');
+      const savedId = sessionStorage.getItem('activeTrackingId');
+      const targetId = (urlId || savedId || "").trim().toUpperCase();
+
+      if (targetId) {
+        showTrackingResultDirectly(targetId);
+      }
+    });
   </script>
 </body>
 </html>
