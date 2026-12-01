@@ -29,6 +29,7 @@
     .tpc-red-text { color: #da121a; }
     .tpc-orange-text { color: #e85c1b; }
     .tpc-dark-purple { background-color: #464257; }
+    .tpc-slate-drawer { background-color: #3a374e; }
     
     input[type="radio"].tpc-radio {
       accent-color: #0075ff;
@@ -145,10 +146,40 @@
       </div>
     </div>
 
-    <!-- Left Floating Red Tab -->
-    <div class="fixed left-0 top-1/2 -translate-y-1/2 z-30 tpc-red text-white w-6 h-9 rounded-r-full flex items-center justify-center shadow-md cursor-pointer">
-      <span class="font-medium text-sm">&rsaquo;</span>
-    </div>
+    <!-- Left Floating Red Tab (Opens Quick Links Drawer) -->
+    <button onclick="toggleQuickLinks()" aria-label="Quick Links" class="fixed left-0 top-1/2 -translate-y-1/2 z-40 tpc-red text-white w-6 h-9 rounded-r-full flex items-center justify-center shadow-md cursor-pointer focus:outline-none">
+      <span id="quickArrowIcon" class="font-medium text-sm">&rsaquo;</span>
+    </button>
+
+    <!-- Quick Links Slide-Out Drawer -->
+    <div id="quickLinksBackdrop" onclick="closeQuickLinks()" class="hidden fixed inset-0 bg-black/30 z-40"></div>
+    <aside id="quickLinksDrawer" class="hidden fixed top-0 left-0 h-full w-[250px] tpc-slate-drawer text-white z-50 px-6 py-7 overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-1">
+        <h3 class="text-[20px] font-semibold">Quick Links</h3>
+        <button onclick="closeQuickLinks()" class="text-gray-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="w-12 h-0.5 bg-white/70 mb-6"></div>
+
+      <div class="space-y-4 text-[14.5px] font-medium leading-snug">
+        <div>
+          <div class="font-semibold text-white mb-2.5">Tools</div>
+          <div class="pl-5 space-y-2.5 text-[13.5px] font-normal text-gray-100">
+            <button onclick="openMeasurementConversion()" class="block text-left hover:text-orange-300 transition">Measurement Conversion</button>
+            <button onclick="openVolumetricWeight()" class="block text-left hover:text-orange-300 transition">Volumetric Weight</button>
+          </div>
+        </div>
+
+        <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">International Service Guide</button>
+        <button onclick="openVolumetricWeight()" class="block text-left hover:text-orange-300 transition w-full">Rate Finder</button>
+        <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">Media Room &amp; Events</button>
+        <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">Request to Patrons</button>
+        <button onclick="closeQuickLinks(); scrollToFooter();" class="block text-left hover:text-orange-300 transition w-full">Terms &amp; Conditions</button>
+        <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">Corporate Social Responsibility</button>
+        <button onclick="closeQuickLinks(); scrollToFooter();" class="block text-left hover:text-orange-300 transition w-full">Business Query</button>
+        <button onclick="closeQuickLinks(); scrollToFooter();" class="block text-left hover:text-orange-300 transition w-full">Contact Us</button>
+        <button onclick="closeQuickLinks(); scrollToFooter();" class="block text-left hover:text-orange-300 transition w-full">FAQ</button>
+      </div>
+    </aside>
 
     <!-- ==================== VIEW 1: HOME PAGE ==================== -->
     <main id="homeView" class="flex-1">
@@ -281,15 +312,7 @@
 
         <div class="pt-4">
           <div class="mb-2">
-            <svg width="175" height="40" viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="10,12 28,6 24,22" fill="#FBB03B"/>
-              <polygon points="22,8 34,4 31,26" fill="#F15A24"/>
-              <text x="38" y="18" fill="#DA121A" font-family="Arial, sans-serif" font-weight="bold" font-size="9">THE</text>
-              <text x="38" y="33" fill="#DA121A" font-family="Arial, sans-serif" font-weight="900" font-size="18">PROFESSIONAL</text>
-              <path d="M32 28 L195 28 L189 23 M195 28 L189 33" stroke="#DA121A" stroke-width="1.8" fill="none"/>
-              <text x="142" y="42" fill="#DA121A" font-family="Arial, sans-serif" font-weight="bold" font-size="9">COURIERS</text>
-              <text x="38" y="51" fill="#3FA9F5" font-family="Arial, sans-serif" font-weight="600" font-size="6.2">DOMESTIC • INTERNATIONAL • COURIER, CARGO &amp; PREMIUM SERVICES</text>
-            </svg>
+            <img src="courier.png" alt="The Professional Couriers" class="w-[175px] h-[40px] object-contain" />
           </div>
           <h3 class="tpc-orange-text font-bold text-[19px] mb-2">Our new logo</h3>
           <p class="text-[13px] font-normal leading-relaxed text-gray-800">
@@ -588,6 +611,186 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 5: MEASUREMENT CONVERSION RATE ==================== -->
+    <section id="measurementView" class="hidden flex-1 bg-white pb-8">
+      <!-- Banner -->
+      <div class="relative h-28 w-full bg-gradient-to-r from-[#2c2942] via-[#3a3654] to-[#4c466b] flex items-center px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-black/25"></div>
+        <div class="relative z-10 text-white text-[17px] font-medium flex items-center gap-2">
+          <button onclick="goHome()" class="hover:underline">Home</button>
+          <span class="text-gray-300">&rsaquo;</span>
+          <span>Measurement Conversion Rate</span>
+        </div>
+      </div>
+
+      <div class="px-5 pt-7 space-y-8">
+        <h2 class="tpc-orange-text font-bold text-[24px] leading-tight text-center">
+          Measurement<br>Conversion Rate
+        </h2>
+
+        <!-- Length Table -->
+        <div class="overflow-hidden border border-gray-200 shadow-xs">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="tpc-slate-drawer text-white text-[13px] font-semibold">
+                <th class="py-3.5 px-3 border-r border-white/15">Length</th>
+                <th class="py-3.5 px-3">Multiply by</th>
+              </tr>
+            </thead>
+            <tbody class="text-[12.5px] text-gray-800">
+              <tr class="bg-gray-100"><td class="py-3 px-3">Inches to Centimetres</td><td class="py-3 px-3 font-medium">2.54</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Centimetres to Inches</td><td class="py-3 px-3 font-medium">0.39</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Inches to Millimetres</td><td class="py-3 px-3 font-medium">25.40</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Millimetres to Inches</td><td class="py-3 px-3 font-medium">0.04</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Feet to Metres</td><td class="py-3 px-3 font-medium">0.31</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Metres to Feet</td><td class="py-3 px-3 font-medium">3.28</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Yards to Metres</td><td class="py-3 px-3 font-medium">0.91</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Metres to Yards</td><td class="py-3 px-3 font-medium">1.09</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Miles to Kilometres</td><td class="py-3 px-3 font-medium">1.61</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Kilometres to Miles</td><td class="py-3 px-3 font-medium">0.62</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Area Table -->
+        <div class="overflow-hidden border border-gray-200 shadow-xs">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="tpc-slate-drawer text-white text-[13px] font-semibold">
+                <th class="py-3 px-3 border-r border-white/15">Area</th>
+                <th class="py-3 px-3 leading-tight">Multiply<br>by</th>
+              </tr>
+            </thead>
+            <tbody class="text-[12.5px] text-gray-800">
+              <tr class="bg-gray-100"><td class="py-3 px-3 leading-snug">Square Inches to Square<br>Centimetres</td><td class="py-3 px-3 font-medium">6.451</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3 leading-snug">Square Centimetres to Square<br>Inches</td><td class="py-3 px-3 font-medium">0.15</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Square Feet to Square Metres</td><td class="py-3 px-3 font-medium">0.09</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Square Metres to Square Feet</td><td class="py-3 px-3 font-medium">10.76</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Square Yards to Square Metres</td><td class="py-3 px-3 font-medium">0.84</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Square Metres to Square Yards</td><td class="py-3 px-3 font-medium">1.20</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3 leading-snug">Square Miles to Square<br>Kilometres</td><td class="py-3 px-3 font-medium">2.59</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3 leading-snug">Square Kilometres to Square<br>Miles</td><td class="py-3 px-3 font-medium">0.39</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Acres to Hectares</td><td class="py-3 px-3 font-medium">0.40</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Hectares to Acres</td><td class="py-3 px-3 font-medium">2.47</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Volume Table -->
+        <div class="overflow-hidden border border-gray-200 shadow-xs">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="tpc-slate-drawer text-white text-[13px] font-semibold">
+                <th class="py-3 px-3 border-r border-white/15">Volume</th>
+                <th class="py-3 px-3 leading-tight">Multiply<br>by</th>
+              </tr>
+            </thead>
+            <tbody class="text-[12.5px] text-gray-800">
+              <tr class="bg-gray-100"><td class="py-3 px-3 leading-snug">Cubic Inches to Cubic<br>Centimetres</td><td class="py-3 px-3 font-medium">16.39</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3 leading-snug">Cubic Centimetres to Cubic<br>Inches</td><td class="py-3 px-3 font-medium">0.06</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Cubic Feet to Cubic Metres</td><td class="py-3 px-3 font-medium">0.03</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Cubic Metres to Cubic Feet</td><td class="py-3 px-3 font-medium">35.32</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Cubic Yards to Cubic Metres</td><td class="py-3 px-3 font-medium">0.76</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Cubic Metres to Cubic Yards</td><td class="py-3 px-3 font-medium">1.31</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Cubic Inches to Litres</td><td class="py-3 px-3 font-medium">0.02</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Litres to Cubic Inches</td><td class="py-3 px-3 font-medium">61.03</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Gallons to Litres</td><td class="py-3 px-3 font-medium">4.55</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Litres to Gallons</td><td class="py-3 px-3 font-medium">0.22</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">US Gallons to Litres</td><td class="py-3 px-3 font-medium">3.79</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Litres to US Gallons</td><td class="py-3 px-3 font-medium">0.26</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3 leading-snug">Fluid Ounces to Cubic<br>Millilitres</td><td class="py-3 px-3 font-medium">30.77</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3 leading-snug">Cubic Millilitres to Fluid<br>Ounces</td><td class="py-3 px-3 font-medium">0.03</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Weight Table -->
+        <div class="overflow-hidden border border-gray-200 shadow-xs">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="tpc-slate-drawer text-white text-[13px] font-semibold">
+                <th class="py-3 px-3 border-r border-white/15">Weight</th>
+                <th class="py-3 px-3 leading-tight">Multiply<br>by</th>
+              </tr>
+            </thead>
+            <tbody class="text-[12.5px] text-gray-800">
+              <tr class="bg-gray-100"><td class="py-3 px-3">Ounces to Grams</td><td class="py-3 px-3 font-medium">28.35</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Grams to Ounces</td><td class="py-3 px-3 font-medium">0.04</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Pounds to Kilograms</td><td class="py-3 px-3 font-medium">0.45</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Kilograms to Pounds</td><td class="py-3 px-3 font-medium">2.21</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Long Tons to Tonnes</td><td class="py-3 px-3 font-medium">1.02</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Tonnes to Long Tons</td><td class="py-3 px-3 font-medium">0.98</td></tr>
+              <tr class="bg-gray-100"><td class="py-3 px-3">Short Tons to Tonnes</td><td class="py-3 px-3 font-medium">0.91</td></tr>
+              <tr class="bg-white"><td class="py-3 px-3">Tonnes to Short Tons</td><td class="py-3 px-3 font-medium">1.10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: VOLUMETRIC WEIGHT CALCULATION ==================== -->
+    <section id="volumetricView" class="hidden flex-1 bg-white pb-8">
+      <!-- Banner -->
+      <div class="relative h-28 w-full bg-gradient-to-r from-[#2c2942] via-[#3a3654] to-[#4c466b] flex items-center px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-black/25"></div>
+        <div class="relative z-10 text-white text-[17px] font-medium leading-snug">
+          <button onclick="goHome()" class="hover:underline">Home</button>
+          <span class="text-gray-300 mx-1">&rsaquo;</span>
+          <span>Volumetric Weight<br>Calculation</span>
+        </div>
+      </div>
+
+      <div class="px-6 pt-7 space-y-5">
+        <h2 class="tpc-orange-text font-bold text-[22px] leading-snug">
+          Service Guide -<br>Volumetric Weight<br>Calculation
+        </h2>
+
+        <p class="text-[13px] font-medium text-gray-800 leading-relaxed">
+          Sometimes, large items with a light overall weight can be charged according to the space they take up on aircraft. In these cases, Volumetric Weight, or dimensional (Dim) weight, is used to calculate the shipment cost. It is recommended that you calculate the Volumetric Weight for every shipment that you send, then compare this to its actual weight. The greater weight of the two is used to work out the price that we charge you. International Volumetric Weights are calculated using the formula below:
+        </p>
+
+        <p class="text-[13px] font-semibold text-gray-900 leading-relaxed">
+          Length X Width X Height in centimetres / 5000 = Volumetric Weight in kilograms.
+        </p>
+
+        <p class="text-[13px] font-medium text-gray-800 leading-relaxed">
+          Alternatively, please feel free to this calculator
+        </p>
+
+        <div class="space-y-3.5 pt-1">
+          <div class="flex items-center gap-3">
+            <label for="volLength" class="w-16 text-[13px] font-medium text-gray-800">Length</label>
+            <input id="volLength" type="number" step="any" min="0" oninput="clearVolError()" class="w-40 border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-gray-500" />
+            <span class="text-[13px] font-medium text-gray-800">Cms</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label for="volWidth" class="w-16 text-[13px] font-medium text-gray-800">Width</label>
+            <input id="volWidth" type="number" step="any" min="0" oninput="clearVolError()" class="w-40 border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-gray-500" />
+            <span class="text-[13px] font-medium text-gray-800">Cms</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label for="volHeight" class="w-16 text-[13px] font-medium text-gray-800">Height</label>
+            <input id="volHeight" type="number" step="any" min="0" oninput="clearVolError()" class="w-40 border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-gray-500" />
+            <span class="text-[13px] font-medium text-gray-800">Cms</span>
+          </div>
+        </div>
+
+        <p id="volError" class="hidden text-xs text-red-600 font-medium">Please enter valid Length, Width, and Height in Cms.</p>
+
+        <div class="pt-1">
+          <button onclick="calculateVolumetricWeight()" class="border border-gray-500 text-gray-800 text-[12px] font-medium px-7 py-2 rounded-full hover:bg-gray-100 transition">
+            Calculate
+          </button>
+        </div>
+
+        <div id="volResultBox" class="hidden bg-[#fdf2f2] border-l-4 border-[#da121a] rounded-r-lg p-3.5 text-[13px] text-gray-800">
+          Volumetric Weight: <span id="volResultValue" class="font-bold text-[#da121a]">0.00</span> kg
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer id="footerSection" class="mt-auto">
       <div class="tpc-dark-purple text-white px-5 py-8 text-center">
@@ -787,6 +990,23 @@
       document.getElementById('chatModal').classList.toggle('hidden');
     }
 
+    function toggleQuickLinks() {
+      const drawer = document.getElementById('quickLinksDrawer');
+      const backdrop = document.getElementById('quickLinksBackdrop');
+      const isHidden = drawer.classList.contains('hidden');
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+      } else {
+        closeQuickLinks();
+      }
+    }
+
+    function closeQuickLinks() {
+      document.getElementById('quickLinksDrawer').classList.add('hidden');
+      document.getElementById('quickLinksBackdrop').classList.add('hidden');
+    }
+
     function clearSearchError() {
       document.getElementById('trackingError').classList.add('hidden');
     }
@@ -812,12 +1032,13 @@
     }
 
     function hideAllViews() {
-      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView'].forEach(id => {
+      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
 
     function goHome() {
+      closeQuickLinks();
       sessionStorage.removeItem('activeTrackingId');
       const url = new URL(window.location.href);
       url.searchParams.delete('id');
@@ -826,6 +1047,50 @@
       hideAllViews();
       document.getElementById('homeView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMeasurementConversion() {
+      closeQuickLinks();
+      hideAllViews();
+      document.getElementById('measurementView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openVolumetricWeight() {
+      closeQuickLinks();
+      clearVolError();
+      document.getElementById('volResultBox').classList.add('hidden');
+      hideAllViews();
+      document.getElementById('volumetricView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function clearVolError() {
+      document.getElementById('volError').classList.add('hidden');
+    }
+
+    function calculateVolumetricWeight() {
+      const l = parseFloat(document.getElementById('volLength').value);
+      const w = parseFloat(document.getElementById('volWidth').value);
+      const h = parseFloat(document.getElementById('volHeight').value);
+      const errEl = document.getElementById('volError');
+      const resBox = document.getElementById('volResultBox');
+      const resVal = document.getElementById('volResultValue');
+
+      if (isNaN(l) || isNaN(w) || isNaN(h) || l <= 0 || w <= 0 || h <= 0) {
+        errEl.classList.remove('hidden');
+        resBox.classList.add('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      const volWeight = (l * w * h) / 5000;
+      resVal.innerText = volWeight.toFixed(2);
+      resBox.classList.remove('hidden');
+    }
+
+    function scrollToFooter() {
+      document.getElementById('footerSection').scrollIntoView({ behavior: 'smooth' });
     }
 
     function openMassTracking() {
