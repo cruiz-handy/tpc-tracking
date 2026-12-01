@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Professional Couriers | tpcindia.com</title>
+
+  <!-- The Professional Couriers Logo Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpolygon points='10,20 34,10 28,38' fill='%23FBB03B'/%3E%3Cpolygon points='26,14 44,8 39,44' fill='%23F15A24'/%3E%3Ctext x='8' y='56' fill='%23DA121A' font-family='Arial, sans-serif' font-weight='900' font-size='13'%3ETPC%3C/text%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   
@@ -203,12 +207,13 @@
             <label id="trackingLabel" class="block text-[13px] font-semibold text-black tracking-wide uppercase">
               CONSIGNMENT NUMBER
             </label>
-            <input id="trackingInput" type="text" placeholder="Enter tracking number" class="w-full text-sm text-gray-700 placeholder-gray-400 border-b border-gray-200 py-1.5 focus:outline-none focus:border-red-600 uppercase" />
+            <input id="trackingInput" type="text" oninput="clearSearchError()" placeholder="Enter tracking number" class="w-full text-sm text-gray-700 placeholder-gray-400 border-b border-gray-200 py-1.5 focus:outline-none focus:border-red-600 uppercase" />
           </div>
-          <button onclick="initiateTracking()" class="tpc-red text-white text-xs font-medium px-4 py-2.5 rounded shadow hover:bg-red-700 transition">
+          <button id="searchBtn" onclick="initiateTracking()" class="tpc-red text-white text-xs font-medium px-4 py-2.5 rounded shadow hover:bg-red-700 transition">
             SEARCH
           </button>
         </div>
+        <p id="trackingError" class="hidden text-xs text-red-600 font-medium mt-1.5">Invalid</p>
 
         <!-- App Store Badges (Color Google Play Icon + Apple Icon) -->
         <div class="flex justify-center gap-3 mt-7">
@@ -409,12 +414,13 @@
         </label>
       </div>
 
-      <div class="flex items-center gap-3 mb-4">
+      <div class="flex items-center gap-3 mb-2">
         <label class="text-sm font-normal text-gray-800 whitespace-nowrap">Consignment No</label>
-        <input id="massInput" type="text" placeholder="Enter here" class="flex-1 border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-red-500" />
+        <input id="massInput" type="text" oninput="clearMassError()" placeholder="Enter here" class="flex-1 border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-red-500" />
       </div>
+      <p id="massError" class="hidden text-xs text-red-600 font-medium mb-3">Invalid</p>
 
-      <button onclick="initiateMassTracking()" class="border border-gray-600 rounded-full px-7 py-2 text-xs font-medium hover:bg-gray-100">
+      <button id="massTrackBtn" onclick="initiateMassTracking()" class="border border-gray-600 rounded-full px-7 py-2 text-xs font-medium hover:bg-gray-100 mt-1">
         Track
       </button>
     </section>
@@ -789,7 +795,16 @@
       document.getElementById('chatModal').classList.toggle('hidden');
     }
 
+    function clearSearchError() {
+      document.getElementById('trackingError').classList.add('hidden');
+    }
+
+    function clearMassError() {
+      document.getElementById('massError').classList.add('hidden');
+    }
+
     function selectTrackMode(mode) {
+      clearSearchError();
       const label = document.getElementById('trackingLabel');
       const input = document.getElementById('trackingInput');
       if (mode === 'Domestic') {
@@ -822,6 +837,7 @@
     }
 
     function openMassTracking() {
+      clearMassError();
       hideAllViews();
       document.getElementById('massTrackingView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -844,6 +860,36 @@
         prmBtn.classList.remove('bg-gray-100');
         instr.innerText = "Please enter a maximum of 100 consignment numbers only each time for multiple tracking. Enter the Consignment number seperated by comma (,) Eg:-(BLR12345678, BLR12345679) for discontinuous numbers or first consignment number and last 3 digits of the last consignment number separated by hyphen (-) (BLR12345678-098)";
       }
+    }
+
+    // Check if trackingId exists in Firebase consignments or sampleConsignments
+    function fetchValidConsignmentData(trackingId) {
+      const cleanId = (trackingId || "").trim().toUpperCase();
+      if (!cleanId) return Promise.resolve(null);
+
+      if (db) {
+        return db.ref('consignments/' + cleanId).once('value')
+          .then((snapshot) => {
+            if (snapshot.exists() && snapshot.val()) {
+              return { id: cleanId, data: snapshot.val() };
+            }
+            if (Object.prototype.hasOwnProperty.call(sampleConsignments, cleanId)) {
+              return { id: cleanId, data: sampleConsignments[cleanId] };
+            }
+            return null;
+          })
+          .catch(() => {
+            if (Object.prototype.hasOwnProperty.call(sampleConsignments, cleanId)) {
+              return { id: cleanId, data: sampleConsignments[cleanId] };
+            }
+            return null;
+          });
+      }
+
+      if (Object.prototype.hasOwnProperty.call(sampleConsignments, cleanId)) {
+        return Promise.resolve({ id: cleanId, data: sampleConsignments[cleanId] });
+      }
+      return Promise.resolve(null);
     }
 
     let currentCaptchaCode = "";
@@ -877,7 +923,7 @@
       }
     }
 
-    let activeTrackingId = "TPC1001";
+    let activeTrackingId = "";
 
     function setTrackingUrlAndSession(id) {
       activeTrackingId = id;
@@ -889,14 +935,63 @@
 
     function initiateTracking() {
       const val = document.getElementById('trackingInput').value.trim().toUpperCase();
-      activeTrackingId = val || "TPC1001";
-      openCaptchaPage();
+      const errEl = document.getElementById('trackingError');
+      const btn = document.getElementById('searchBtn');
+
+      if (!val) {
+        errEl.innerText = "Invalid";
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "...";
+
+      fetchValidConsignmentData(val).then((found) => {
+        btn.disabled = false;
+        btn.innerText = "SEARCH";
+
+        if (!found) {
+          errEl.innerText = "Invalid";
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        errEl.classList.add('hidden');
+        activeTrackingId = found.id;
+        openCaptchaPage();
+      });
     }
 
     function initiateMassTracking() {
-      const val = document.getElementById('massInput').value.trim().toUpperCase();
-      activeTrackingId = val ? val.split(',')[0].trim() : "TPC1001";
-      openCaptchaPage();
+      const rawVal = document.getElementById('massInput').value.trim().toUpperCase();
+      const errEl = document.getElementById('massError');
+      const btn = document.getElementById('massTrackBtn');
+      const firstId = rawVal ? rawVal.split(',')[0].trim() : "";
+
+      if (!firstId) {
+        errEl.innerText = "Invalid";
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "...";
+
+      fetchValidConsignmentData(firstId).then((found) => {
+        btn.disabled = false;
+        btn.innerText = "Track";
+
+        if (!found) {
+          errEl.innerText = "Invalid";
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        errEl.classList.add('hidden');
+        activeTrackingId = found.id;
+        openCaptchaPage();
+      });
     }
 
     function openCaptchaPage() {
@@ -920,10 +1015,12 @@
     }
 
     function showTrackingResultDirectly(id) {
-      setTrackingUrlAndSession(id);
+      const cleanId = (id || "").trim().toUpperCase();
+      if (!cleanId) return;
+
       hideAllViews();
       document.getElementById('trackResultView').classList.remove('hidden');
-      loadConsignmentFromFirebase(id);
+      loadConsignmentFromFirebase(cleanId);
     }
 
     function loadConsignmentFromFirebase(trackingId) {
@@ -932,38 +1029,25 @@
       spinner.classList.remove('hidden');
       content.classList.add('hidden');
 
-      if (db) {
-        db.ref('consignments/' + trackingId).once('value')
-          .then((snapshot) => {
-            const data = snapshot.val();
-            if (data) {
-              renderTrackingUI(trackingId, data);
-            } else {
-              renderTrackingUI(trackingId, sampleConsignments[trackingId] || getDefaultChennaiBooked(trackingId));
-            }
-          })
-          .catch(() => {
-            renderTrackingUI(trackingId, sampleConsignments[trackingId] || getDefaultChennaiBooked(trackingId));
-          });
-      } else {
-        setTimeout(() => {
-          renderTrackingUI(trackingId, sampleConsignments[trackingId] || getDefaultChennaiBooked(trackingId));
-        }, 300);
-      }
-    }
+      fetchValidConsignmentData(trackingId).then((found) => {
+        if (!found) {
+          sessionStorage.removeItem('activeTrackingId');
+          const url = new URL(window.location.href);
+          url.searchParams.delete('id');
+          window.history.replaceState({}, '', url.toString());
 
-    function getDefaultChennaiBooked(id) {
-      return {
-        origin: "Chennai",
-        destination: "Chennai",
-        status: "Booked",
-        date: "Tuesday, December 01, 2026",
-        time: "01:49:00",
-        headline: `${id} is booked at CHENNAI on Tuesday, December 01, 2026 at 01:49:00`,
-        timeline: [
-          { date: "Dec 01 2026 • 01:49", title: "Booked - Area :", area: "CHENNAI", from: "CHENNAI" }
-        ]
-      };
+          hideAllViews();
+          document.getElementById('homeView').classList.remove('hidden');
+          document.getElementById('trackingInput').value = trackingId;
+          const errEl = document.getElementById('trackingError');
+          errEl.innerText = "Invalid";
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        setTrackingUrlAndSession(found.id);
+        renderTrackingUI(found.id, found.data);
+      });
     }
 
     function renderTrackingUI(trackingId, data) {
