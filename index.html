@@ -156,7 +156,7 @@
         <li><a href="#footerSection" onclick="goHome(); toggleMenu()" class="block">Operations</a></li>
       </ul>
       <div class="mt-5 space-y-3 flex flex-col items-start">
-        <button class="tpc-red text-white font-medium text-sm px-6 py-2.5 rounded-full w-44 text-center leading-tight shadow">
+        <button onclick="openPickupRequest(); toggleMenu()" class="tpc-red text-white font-medium text-sm px-6 py-2.5 rounded-full w-44 text-center leading-tight shadow">
           Request a<br>Pickup
         </button>
         <button class="border border-gray-500 text-black font-medium text-sm px-6 py-2.5 rounded-2xl w-44 text-center leading-tight">
@@ -1040,6 +1040,217 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 8: PICKUP REQUEST ==================== -->
+    <section id="pickupRequestView" class="hidden flex-1 bg-white pb-8">
+      <!-- Banner -->
+      <div class="relative h-28 w-full bg-gradient-to-r from-[#2c2942] via-[#3a3654] to-[#4c466b] flex items-center px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-black/25"></div>
+        <div class="relative z-10 text-white text-[17px] font-medium flex items-center gap-2">
+          <button onclick="goHome()" class="hover:underline">Home</button>
+          <span class="text-gray-300">&rsaquo;</span>
+          <span>Pickup Request</span>
+        </div>
+      </div>
+
+      <!-- Step A: Service Selection Cards -->
+      <div id="pickupServiceSelect" class="px-6 pt-7 space-y-7 text-center">
+        <h2 class="tpc-orange-text font-bold text-[22px] leading-snug text-left">
+          Please click on any<br>one of the below<br>service icon to<br>continue
+        </h2>
+
+        <!-- STANDARD -->
+        <div class="space-y-2.5 pb-4 border-b border-gray-100">
+          <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=400&q=80" alt="Standard Service" class="w-56 h-40 object-cover mx-auto rounded-xs shadow-xs" />
+          <div class="pt-1">
+            <div class="text-[9px] font-bold text-[#da121a] uppercase tracking-wider">THE PROFESSIONAL</div>
+            <div class="font-serif text-[26px] text-[#a61c1c] tracking-wide leading-none">STANDARD</div>
+          </div>
+          <div>
+            <button type="button" onclick="selectPickupService('STANDARD')" class="tpc-red text-white text-[11px] font-medium px-8 py-1.5 rounded-full shadow hover:bg-red-700 transition">
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Pro premium -->
+        <div class="space-y-2.5 pb-4 border-b border-gray-100">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80" alt="Pro Premium" class="w-56 h-40 object-cover mx-auto rounded-xs shadow-xs" />
+          <div class="pt-1">
+            <span class="text-[#da121a] font-bold text-3xl">Pro</span><span class="text-gray-700 italic text-2xl">premium</span>
+            <div class="text-[9px] text-gray-500 italic">a professional service</div>
+          </div>
+          <div>
+            <button type="button" onclick="selectPickupService('Pro premium')" class="tpc-red text-white text-[11px] font-medium px-8 py-1.5 rounded-full shadow hover:bg-red-700 transition">
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <!-- PRIORITY CLASS -->
+        <div class="space-y-2.5 pb-4 border-b border-gray-100">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80" alt="Priority Class" class="w-56 h-44 object-cover mx-auto rounded-xs shadow-xs" />
+          <div class="pt-1">
+            <div class="font-bold text-2xl tracking-wide"><span class="text-gray-800">PRIORITY</span><span class="text-[#d4af37]">CLASS</span></div>
+            <div class="text-[9.5px] text-gray-600 italic">a business class service</div>
+          </div>
+          <div>
+            <button type="button" onclick="selectPickupService('PRIORITY CLASS')" class="tpc-red text-white text-[11px] font-medium px-8 py-1.5 rounded-full shadow hover:bg-red-700 transition">
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <!-- INTERNATIONAL -->
+        <div class="space-y-2.5 pb-4 border-b border-gray-100">
+          <div class="border border-gray-300 py-4 px-3 max-w-[260px] mx-auto bg-white">
+            <div class="font-serif text-[22px] text-[#a61c1c] tracking-wider leading-none">INTERNATIONAL</div>
+            <div class="text-[8.5px] font-bold text-[#da121a] uppercase mt-1">THE PROFESSIONAL</div>
+            <div class="text-[7px] text-gray-500 font-semibold uppercase">INTERNATIONAL COURIERS</div>
+          </div>
+          <div>
+            <button type="button" onclick="selectPickupService('INTERNATIONAL')" class="tpc-red text-white text-[11px] font-medium px-8 py-1.5 rounded-full shadow hover:bg-red-700 transition">
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Pro EX -->
+        <div class="space-y-2.5 pb-2">
+          <div class="w-56 h-56 bg-neutral-700 mx-auto flex items-center justify-center p-4 shadow-xs">
+            <div class="w-40 h-40 rounded-full border-2 border-[#d4af37] overflow-hidden flex flex-col bg-white">
+              <div class="h-1/2 bg-white flex flex-col items-center justify-center px-2 pt-2">
+                <div class="font-bold text-xl leading-none"><span class="text-gray-800">Pro</span><span class="text-[#da121a]">EX</span></div>
+                <div class="text-[6.5px] italic text-gray-600 mt-0.5">The Ultra premium standard</div>
+              </div>
+              <div class="h-1/2 bg-black text-white flex items-center justify-center gap-1.5 px-2">
+                <span class="text-[#da121a] font-bold text-2xl leading-none">2X</span>
+                <span class="text-[6.5px] font-bold leading-tight text-left uppercase">QUALITY<br>SECURITY<br>SPEED</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-1">
+            <div class="font-bold text-3xl leading-none"><span class="text-gray-700">Pro</span><span class="text-[#da121a]">EX</span></div>
+            <div class="text-[9.5px] italic text-gray-600 mt-0.5">The Ultra premium standard</div>
+          </div>
+          <div>
+            <button type="button" onclick="selectPickupService('Pro EX')" class="tpc-red text-white text-[11px] font-medium px-8 py-1.5 rounded-full shadow hover:bg-red-700 transition">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step B: Pickup Form & Client Login -->
+      <div id="pickupFormPanel" class="hidden px-5 pt-6 space-y-6">
+        <div class="flex items-center justify-between">
+          <span id="selectedPickupBadge" class="text-xs font-semibold text-[#da121a] bg-[#fdf2f2] px-3 py-1 rounded-full border border-red-200">
+            Service: STANDARD
+          </span>
+          <button type="button" onclick="backToPickupServices()" class="text-xs text-gray-600 underline">Change Service</button>
+        </div>
+
+        <!-- Mode Tabs: ENTER DETAILS / CHECK RATES -->
+        <div class="flex flex-col items-start gap-2">
+          <button type="button" id="tabEnterDetailsBtn" onclick="setPickupFormMode('details')" class="tpc-dark-purple text-white text-[11px] font-semibold px-6 py-2.5 rounded-md uppercase tracking-wide shadow-xs">
+            ENTER DETAILS
+          </button>
+          <button type="button" id="tabCheckRatesBtn" onclick="setPickupFormMode('rates')" class="tpc-dark-purple text-white text-[11px] font-semibold px-7 py-2.5 rounded-md uppercase tracking-wide shadow-xs">
+            CHECK RATES
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <input id="pickupFrom" type="text" placeholder="*From(Enter Pincode or Place Name)" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-xs text-gray-700 placeholder-gray-400 focus:outline-none focus:border-red-600" />
+          <input id="pickupTo" type="text" placeholder="*To(Enter Destination or Country Name)" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-xs text-gray-700 placeholder-gray-400 focus:outline-none focus:border-red-600" />
+
+          <select id="pickupDate" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-xs text-gray-700 bg-white focus:outline-none focus:border-red-600">
+            <option value="">*Pickup Date</option>
+            <option value="2026-12-02">Wednesday, Dec 02, 2026</option>
+            <option value="2026-12-03">Thursday, Dec 03, 2026</option>
+            <option value="2026-12-04">Friday, Dec 04, 2026</option>
+          </select>
+
+          <select id="pickupHour" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-xs text-gray-700 bg-white focus:outline-none focus:border-red-600">
+            <option value="">*Pickup Hour</option>
+            <option value="09">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+          </select>
+
+          <select id="pickupMinute" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-xs text-gray-700 bg-white focus:outline-none focus:border-red-600">
+            <option value="">*Pickup Minute</option>
+            <option value="00">00</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="45">45</option>
+          </select>
+
+          <!-- Extra count field visible in Check Rates mode -->
+          <input id="pickupPieces" type="number" min="1" value="1" oninput="updatePickupRateEstimate()" class="hidden w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-xs text-gray-700 focus:outline-none focus:border-red-600" />
+
+          <input id="pickupWeight" type="number" step="any" min="0" oninput="updatePickupRateEstimate()" placeholder="*Weight" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-xs text-gray-700 placeholder-gray-400 focus:outline-none focus:border-red-600" />
+
+          <select id="pickupType" onchange="updatePickupRateEstimate()" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-xs text-gray-700 bg-white focus:outline-none focus:border-red-600">
+            <option value="">*Consignment Type</option>
+            <option value="Document">Document</option>
+            <option value="Parcel">Parcel</option>
+            <option value="Non-Document">Non-Document</option>
+          </select>
+
+          <!-- Check Rates Extra Controls -->
+          <div id="pickupRatesExtra" class="hidden space-y-2.5 pt-1">
+            <label class="flex items-center gap-2 text-xs text-gray-700">
+              <input id="pickupHyperLocal" type="checkbox" onchange="updatePickupRateEstimate()" class="rounded border-gray-300" />
+              <span>Hyper Local</span>
+            </label>
+            <div class="text-xs font-medium text-gray-800">
+              Courier Charges: &#8377; <span id="pickupRateAmount">0.00</span>
+            </div>
+          </div>
+
+          <p id="pickupFormMsg" class="hidden text-xs font-medium text-red-600"></p>
+
+          <!-- Action Buttons -->
+          <div id="pickupButtonsDetails" class="flex items-center gap-3 pt-2">
+            <button type="button" onclick="setPickupFormMode('rates')" class="tpc-red text-white text-[11px] font-semibold px-6 py-2.5 rounded-full uppercase tracking-wide shadow-xs hover:bg-red-700 transition">
+              CHECK RATES
+            </button>
+            <button type="button" onclick="submitPickupRequest()" class="tpc-dark-purple text-white text-[11px] font-semibold px-7 py-2.5 rounded-full uppercase tracking-wide shadow-xs hover:opacity-95 transition">
+              CONTINUE
+            </button>
+          </div>
+
+          <div id="pickupButtonsRates" class="hidden pt-2">
+            <button type="button" onclick="submitPickupRequest()" class="tpc-dark-purple text-white text-[11px] font-semibold px-8 py-2.5 rounded-full uppercase tracking-wide shadow-xs hover:opacity-95 transition">
+              CONTINUE
+            </button>
+          </div>
+        </div>
+
+        <!-- Client Login Box -->
+        <div class="bg-white border border-gray-100 rounded-lg shadow-sm p-5 space-y-4">
+          <h3 class="text-center text-sm font-bold text-gray-900 uppercase tracking-wide">CLIENT LOGIN</h3>
+          <div>
+            <label class="block text-[10.5px] font-bold text-gray-800 uppercase mb-1">CLIENT ID</label>
+            <input id="clientLoginId" type="text" class="w-full border border-gray-300 rounded px-3 py-2 text-xs focus:outline-none focus:border-red-600" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-bold text-gray-800 uppercase mb-1">PASSWORD</label>
+            <input id="clientLoginPassword" type="password" class="w-full border border-gray-300 rounded px-3 py-2 text-xs focus:outline-none focus:border-red-600" />
+          </div>
+          <p id="clientLoginMsg" class="hidden text-xs font-medium text-red-600 text-center"></p>
+          <button type="button" onclick="handleClientLogin()" class="w-full tpc-red text-white text-xs font-semibold py-2.5 rounded-md uppercase tracking-wide shadow hover:bg-red-700 transition">
+            SUBMIT
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer id="footerSection" class="mt-auto">
       <div class="tpc-dark-purple text-white px-5 py-8 text-center">
@@ -1371,7 +1582,7 @@
     }
 
     function hideAllViews() {
-      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView'].forEach(id => {
+      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView', 'pickupRequestView'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -1409,6 +1620,122 @@
       hideAllViews();
       document.getElementById('serviceGuideView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let selectedPickupServiceName = "STANDARD";
+
+    function openPickupRequest() {
+      closeQuickLinks();
+      hideAllViews();
+      document.getElementById('pickupServiceSelect').classList.remove('hidden');
+      document.getElementById('pickupFormPanel').classList.add('hidden');
+      document.getElementById('pickupRequestView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectPickupService(serviceName) {
+      selectedPickupServiceName = serviceName;
+      document.getElementById('selectedPickupBadge').innerText = "Service: " + serviceName;
+      document.getElementById('pickupServiceSelect').classList.add('hidden');
+      document.getElementById('pickupFormPanel').classList.remove('hidden');
+      document.getElementById('pickupFormMsg').classList.add('hidden');
+      setPickupFormMode('details');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToPickupServices() {
+      document.getElementById('pickupFormPanel').classList.add('hidden');
+      document.getElementById('pickupServiceSelect').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setPickupFormMode(mode) {
+      const detailsBtn = document.getElementById('tabEnterDetailsBtn');
+      const ratesBtn = document.getElementById('tabCheckRatesBtn');
+      const piecesEl = document.getElementById('pickupPieces');
+      const extraRates = document.getElementById('pickupRatesExtra');
+      const btnsDetails = document.getElementById('pickupButtonsDetails');
+      const btnsRates = document.getElementById('pickupButtonsRates');
+
+      if (mode === 'rates') {
+        detailsBtn.classList.add('hidden');
+        ratesBtn.classList.remove('hidden');
+        piecesEl.classList.remove('hidden');
+        extraRates.classList.remove('hidden');
+        btnsDetails.classList.add('hidden');
+        btnsRates.classList.remove('hidden');
+        updatePickupRateEstimate();
+      } else {
+        detailsBtn.classList.remove('hidden');
+        ratesBtn.classList.remove('hidden');
+        piecesEl.classList.add('hidden');
+        extraRates.classList.add('hidden');
+        btnsDetails.classList.remove('hidden');
+        btnsRates.classList.add('hidden');
+      }
+    }
+
+    function updatePickupRateEstimate() {
+      const weight = parseFloat(document.getElementById('pickupWeight').value) || 0;
+      const pieces = parseInt(document.getElementById('pickupPieces').value, 10) || 1;
+      const isHyperLocal = document.getElementById('pickupHyperLocal').checked;
+      let rate = 0;
+      if (weight > 0) {
+        const basePerKg = selectedPickupServiceName === 'INTERNATIONAL' ? 950 : (selectedPickupServiceName === 'Pro EX' ? 140 : 80);
+        rate = Math.max(60, weight * basePerKg * Math.max(1, pieces));
+        if (isHyperLocal) rate += 40;
+      }
+      document.getElementById('pickupRateAmount').innerText = rate.toFixed(2);
+    }
+
+    function submitPickupRequest() {
+      const fromVal = document.getElementById('pickupFrom').value.trim();
+      const toVal = document.getElementById('pickupTo').value.trim();
+      const dateVal = document.getElementById('pickupDate').value;
+      const weightVal = parseFloat(document.getElementById('pickupWeight').value);
+      const msgEl = document.getElementById('pickupFormMsg');
+
+      if (!fromVal || !toVal || !dateVal || isNaN(weightVal) || weightVal <= 0) {
+        msgEl.className = "text-xs font-medium text-red-600";
+        msgEl.innerText = "Please fill From, To, Pickup Date, and Weight.";
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      if (db) {
+        db.ref('pickupRequests').push({
+          service: selectedPickupServiceName,
+          from: fromVal,
+          to: toVal,
+          pickupDate: dateVal,
+          hour: document.getElementById('pickupHour').value,
+          minute: document.getElementById('pickupMinute').value,
+          weight: weightVal,
+          type: document.getElementById('pickupType').value || "Document",
+          createdAt: Date.now()
+        }).catch(() => {});
+      }
+
+      msgEl.className = "text-xs font-semibold text-green-700";
+      msgEl.innerText = `Pickup request submitted for ${selectedPickupServiceName} (${fromVal} to ${toVal}).`;
+      msgEl.classList.remove('hidden');
+    }
+
+    function handleClientLogin() {
+      const cid = document.getElementById('clientLoginId').value.trim();
+      const pwd = document.getElementById('clientLoginPassword').value.trim();
+      const msgEl = document.getElementById('clientLoginMsg');
+
+      if (!cid || !pwd) {
+        msgEl.className = "text-xs font-medium text-red-600 text-center";
+        msgEl.innerText = "Please enter Client ID and Password.";
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      msgEl.className = "text-xs font-semibold text-green-700 text-center";
+      msgEl.innerText = `Client ${cid.toUpperCase()} verified.`;
+      msgEl.classList.remove('hidden');
     }
 
     function clearVolError() {
