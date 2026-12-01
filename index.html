@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Professional Couriers | tpcindia.com</title>
 
-  <!-- Site Favicon from logo.png -->
-  <link rel="icon" type="image/png" href="logo.png" />
+  <!-- Smaller/Padded Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23ffffff'/%3E%3Cg transform='translate(14,14) scale(0.56)'%3E%3Cpolygon points='8,18 36,6 28,44' fill='%23FBB03B'/%3E%3Cpolygon points='28,10 52,4 45,56' fill='%23F15A24'/%3E%3C/g%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
@@ -111,12 +111,34 @@
   <div class="w-full max-w-[430px] bg-white min-h-screen shadow-xl relative flex flex-col">
 
     <!-- Top Sticky Header -->
-    <header class="sticky top-0 z-40 bg-white border-b border-gray-200 px-4 py-2.5 flex items-center justify-between shadow-sm">
-      <div onclick="goHome()" class="cursor-pointer flex items-center">
-        <img src="logo.png" alt="The Professional Couriers" class="h-10 w-auto object-contain" />
+    <header class="sticky top-0 z-40 bg-white border-b border-gray-200 px-3.5 py-2.5 flex items-center justify-between shadow-sm">
+      <div onclick="goHome()" class="cursor-pointer flex items-center overflow-hidden">
+        <!-- Exact TPC Logo with Airplane Line & Kites -->
+        <svg width="245" height="48" viewBox="0 0 360 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full h-auto">
+          <!-- Yellow & Orange Kites -->
+          <polygon points="8,18 32,9 26,33" fill="#FBB03B"/>
+          <polygon points="24,11 40,5 36,41" fill="#F15A24"/>
+
+          <!-- THE -->
+          <text x="46" y="21" fill="#DA121A" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.5">THE</text>
+
+          <!-- PROFESSIONAL -->
+          <text x="46" y="42" fill="#DA121A" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.4">PROFESSIONAL</text>
+
+          <!-- Red Line with Airplane passing through PROFESSIONAL -->
+          <line x1="36" y1="34" x2="334" y2="34" stroke="#DA121A" stroke-width="2.4"/>
+          <!-- Airplane Icon on Right -->
+          <path d="M332 34 L323 25 L326 25 L337 34 L348 32.5 C350.5 32.2 352 33 352 34 C352 35 350.5 35.8 348 35.5 L337 34 L326 43 L323 43 Z" fill="#DA121A"/>
+
+          <!-- COURIERS -->
+          <text x="228" y="54" fill="#DA121A" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12" letter-spacing="0.6">COURIERS</text>
+
+          <!-- Tagline -->
+          <text x="46" y="66" fill="#46A5E5" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="7.4" letter-spacing="0.2">DOMESTIC &amp; INTERNATIONAL - COURIER, CARGO &amp; PREMIUM SERVICES</text>
+        </svg>
       </div>
 
-      <button onclick="toggleMenu()" class="border border-gray-300 rounded px-3 py-2 bg-white hover:bg-gray-50 focus:outline-none">
+      <button onclick="toggleMenu()" class="border border-gray-300 rounded px-3 py-2 bg-white hover:bg-gray-50 focus:outline-none shrink-0 ml-2">
         <div class="w-5 h-0.5 bg-gray-600 mb-1"></div>
         <div class="w-5 h-0.5 bg-gray-600 mb-1"></div>
         <div class="w-5 h-0.5 bg-gray-600"></div>
@@ -124,7 +146,7 @@
     </header>
 
     <!-- Dropdown Menu Overlay -->
-    <div id="mobileMenu" class="hidden absolute top-[66px] left-0 w-full bg-white z-50 px-6 py-5 shadow-lg border-b border-gray-200">
+    <div id="mobileMenu" class="hidden absolute top-[68px] left-0 w-full bg-white z-50 px-6 py-5 shadow-lg border-b border-gray-200">
       <ul class="space-y-4 font-semibold text-[16px] text-black">
         <li><a href="#" onclick="goHome(); toggleMenu()" class="block">Home</a></li>
         <li><a href="#aboutSection" onclick="goHome(); toggleMenu()" class="block">About Us</a></li>
@@ -281,7 +303,16 @@
 
         <div class="pt-4">
           <div class="mb-2">
-            <img src="logo.png" alt="The Professional Couriers" class="h-10 w-auto object-contain" />
+            <svg width="220" height="44" viewBox="0 0 360 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="8,18 32,9 26,33" fill="#FBB03B"/>
+              <polygon points="24,11 40,5 36,41" fill="#F15A24"/>
+              <text x="46" y="21" fill="#DA121A" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5">THE</text>
+              <text x="46" y="42" fill="#DA121A" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23.5">PROFESSIONAL</text>
+              <line x1="36" y1="34" x2="334" y2="34" stroke="#DA121A" stroke-width="2.4"/>
+              <path d="M332 34 L323 25 L326 25 L337 34 L348 32.5 C350.5 32.2 352 33 352 34 C352 35 350.5 35.8 348 35.5 L337 34 L326 43 L323 43 Z" fill="#DA121A"/>
+              <text x="228" y="54" fill="#DA121A" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12">COURIERS</text>
+              <text x="46" y="66" fill="#46A5E5" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="7.4">DOMESTIC &amp; INTERNATIONAL - COURIER, CARGO &amp; PREMIUM SERVICES</text>
+            </svg>
           </div>
           <h3 class="tpc-orange-text font-bold text-[19px] mb-2">Our new logo</h3>
           <p class="text-[13px] font-normal leading-relaxed text-gray-800">
