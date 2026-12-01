@@ -102,8 +102,13 @@
       color: #444;
       background: #fff;
       display: inline-block;
-      margin-bottom: 10px;
-      cursor: default;
+      margin-bottom: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s;
+    }
+    .chat-option-pill:hover {
+      background-color: #f9fafb;
     }
   </style>
 </head>
@@ -905,25 +910,32 @@
       </svg>
     </button>
 
-    <div id="chatModal" class="hidden fixed bottom-20 right-4 z-50 w-[330px] bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden">
+    <div id="chatModal" class="hidden fixed bottom-20 right-4 z-50 w-[335px] bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden">
       <div class="tpc-dark-purple text-white px-4 py-3 flex justify-between items-center">
         <span class="text-xs font-semibold tracking-wider uppercase">TPC LIVE CHAT</span>
         <button onclick="toggleChatBox()" class="text-white font-bold text-base leading-none">&times;</button>
       </div>
-      <div class="p-4 bg-white max-h-[420px] overflow-y-auto">
-        <div class="bg-white border border-gray-200 rounded-lg p-3.5 shadow-sm text-[13px] text-gray-700 leading-relaxed mb-4">
+      <div id="chatBody" class="p-4 bg-white max-h-[430px] overflow-y-auto space-y-3">
+        <div class="bg-white border border-gray-200 rounded-lg p-3.5 shadow-sm text-[13px] text-gray-700 leading-relaxed">
           Hello Sir/Madam,<br>
           I am your TPC digital assistant.<br>
           How may I assist you?<br>
           Kindly choose an option below:
         </div>
-        <div class="flex flex-col items-start">
-          <div class="chat-option-pill">Track your consignment</div>
-          <div class="chat-option-pill">Check PIN code served by TPC</div>
-          <div class="chat-option-pill">Check destination served by TPC</div>
-          <div class="chat-option-pill">Register a complaint</div>
-          <div class="chat-option-pill">Check rates</div>
-          <div class="chat-option-pill">End Chat</div>
+        <div id="chatOptionsList" class="flex flex-col items-start">
+          <button type="button" onclick="handleChatTrackOption()" class="chat-option-pill">Track your consignment</button>
+          <button type="button" onclick="appendBotChatMessage('Please enter PIN code in the main page or contact your nearest TPC branch.')" class="chat-option-pill">Check PIN code served by TPC</button>
+          <button type="button" onclick="appendBotChatMessage('We serve over 70,000 destinations across India and 200+ countries.')" class="chat-option-pill">Check destination served by TPC</button>
+          <button type="button" onclick="appendBotChatMessage('For service issues or complaints, please reach out to Customer Care or email ho@tpcglobe.com.')" class="chat-option-pill">Register a complaint</button>
+          <button type="button" onclick="openVolumetricWeight(); toggleChatBox();" class="chat-option-pill">Check rates</button>
+          <button type="button" onclick="resetChatConversation(); toggleChatBox();" class="chat-option-pill">End Chat</button>
+        </div>
+        <div id="chatMessagesContainer" class="space-y-2.5"></div>
+        <div id="chatTrackInputArea" class="hidden pt-1">
+          <input id="chatTrackingInput" type="text" placeholder="Enter consignment no (e.g. PNY2001)" class="w-full border border-gray-300 rounded px-3 py-2 text-xs uppercase focus:outline-none focus:border-red-600 mb-2" onkeydown="if(event.key==='Enter') submitChatTrackingId()" />
+          <button type="button" onclick="submitChatTrackingId()" class="tpc-red text-white text-xs font-medium px-5 py-1.5 rounded-full shadow hover:bg-red-700 transition">
+            SEND
+          </button>
         </div>
       </div>
     </div>
@@ -988,6 +1000,89 @@
     }
     function toggleChatBox() {
       document.getElementById('chatModal').classList.toggle('hidden');
+    }
+
+    function appendUserChatMessage(text) {
+      const container = document.getElementById('chatMessagesContainer');
+      const div = document.createElement('div');
+      div.className = "flex justify-end";
+      div.innerHTML = `<div class="bg-[#6b6d72] text-white text-xs px-4 py-2 rounded-lg max-w-[85%] shadow-xs">${text}</div>`;
+      container.appendChild(div);
+      const body = document.getElementById('chatBody');
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function appendBotChatMessage(htmlContent) {
+      const container = document.getElementById('chatMessagesContainer');
+      const div = document.createElement('div');
+      div.className = "flex justify-start";
+      div.innerHTML = `<div class="bg-white border border-gray-200 text-gray-800 text-xs p-3 rounded-lg max-w-[92%] shadow-xs leading-relaxed">${htmlContent}</div>`;
+      container.appendChild(div);
+      const body = document.getElementById('chatBody');
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function handleChatTrackOption() {
+      appendUserChatMessage("Track a consignment");
+      appendBotChatMessage("Please enter consignment number, three alphabets origin code and numbers as on your booking consignment note.");
+      const inputArea = document.getElementById('chatTrackInputArea');
+      inputArea.classList.remove('hidden');
+      const inputEl = document.getElementById('chatTrackingInput');
+      inputEl.value = "";
+      inputEl.focus();
+      const body = document.getElementById('chatBody');
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function submitChatTrackingId() {
+      const inputEl = document.getElementById('chatTrackingInput');
+      const rawId = inputEl.value.trim().toUpperCase();
+      if (!rawId) return;
+
+      appendUserChatMessage(rawId);
+      inputEl.value = "";
+      appendBotChatMessage("Checking consignment details...");
+
+      fetchValidConsignmentData(rawId).then((found) => {
+        const container = document.getElementById('chatMessagesContainer');
+        if (container.lastElementChild && container.lastElementChild.innerText.includes("Checking consignment details...")) {
+          container.removeChild(container.lastElementChild);
+        }
+
+        if (!found) {
+          appendBotChatMessage(`No consignment found for <b>${rawId}</b>. Please check the number and try again.`);
+          return;
+        }
+
+        const d = found.data || {};
+        const status = d.status || "Booked";
+        const origin = d.origin || "N/A";
+        const destination = d.destination || "N/A";
+        const date = d.date || "";
+        const time = d.time || "";
+        const headline = d.headline || `${found.id} - ${status}`;
+
+        appendBotChatMessage(`
+          <div class="font-semibold text-[#da121a] mb-1">Consignment: ${found.id}</div>
+          <div class="mb-1.5">${headline}</div>
+          <div class="space-y-0.5 text-[11.5px] text-gray-700 border-t border-gray-100 pt-1.5">
+            <div><b>Status:</b> ${status}</div>
+            <div><b>Origin:</b> ${origin}</div>
+            <div><b>Destination:</b> ${destination}</div>
+            ${date ? `<div><b>Date:</b> ${date}</div>` : ""}
+            ${time ? `<div><b>Time:</b> ${time}</div>` : ""}
+          </div>
+          <button type="button" onclick="toggleChatBox(); showTrackingResultDirectly('${found.id}');" class="mt-2.5 inline-block tpc-red text-white text-[11px] font-medium px-3.5 py-1 rounded-full">
+            View Full Tracking
+          </button>
+        `);
+      });
+    }
+
+    function resetChatConversation() {
+      document.getElementById('chatMessagesContainer').innerHTML = "";
+      document.getElementById('chatTrackInputArea').classList.add('hidden');
+      document.getElementById('chatTrackingInput').value = "";
     }
 
     function toggleQuickLinks() {
