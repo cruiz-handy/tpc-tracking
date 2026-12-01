@@ -152,7 +152,7 @@
         <li><a href="#" onclick="goHome(); toggleMenu()" class="block">Home</a></li>
         <li><a href="#aboutUsSection" onclick="openAboutUs(); toggleMenu()" class="block">About Us</a></li>
         <li><a href="#servicesSection" onclick="goHome(); toggleMenu()" class="block">Services</a></li>
-        <li><a href="#footerSection" onclick="goHome(); toggleMenu()" class="block">Network</a></li>
+        <li><a href="#rateFinderView" onclick="openRateFinder(); toggleMenu()" class="block">Network</a></li>
         <li><a href="#footerSection" onclick="goHome(); toggleMenu()" class="block">Operations</a></li>
       </ul>
       <div class="mt-5 space-y-3 flex flex-col items-start">
@@ -192,7 +192,7 @@
         </div>
 
         <button onclick="openServiceGuide()" class="block text-left hover:text-orange-300 transition w-full">International Service Guide</button>
-        <button onclick="openVolumetricWeight()" class="block text-left hover:text-orange-300 transition w-full">Rate Finder</button>
+        <button onclick="openRateFinder()" class="block text-left hover:text-orange-300 transition w-full">Rate Finder</button>
         <button onclick="openServiceGuide()" class="block text-left hover:text-orange-300 transition w-full">Media Room &amp; Events</button>
         <button onclick="openAboutUs()" class="block text-left hover:text-orange-300 transition w-full">About Us</button>
         <button onclick="closeQuickLinks(); goHome();" class="block text-left hover:text-orange-300 transition w-full">Request to Patrons</button>
@@ -1393,6 +1393,60 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 10: RATE FINDER (ALL COUNTRIES) ==================== -->
+    <section id="rateFinderView" class="hidden flex-1 bg-white pb-8">
+      <!-- Banner -->
+      <div class="relative h-28 w-full bg-gradient-to-r from-[#2c2942] via-[#3a3654] to-[#4c466b] flex items-center px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-black/25"></div>
+        <div class="relative z-10 text-white text-[17px] font-medium flex items-center gap-2">
+          <button onclick="goHome()" class="hover:underline">Home</button>
+          <span class="text-gray-300">&rsaquo;</span>
+          <span>Network</span>
+        </div>
+      </div>
+
+      <div class="px-5 pt-6 space-y-5">
+        <!-- Country Search Box & Buttons -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <label for="countrySearchInput" class="text-[13px] font-medium text-gray-800 whitespace-nowrap">Country:</label>
+            <input id="countrySearchInput" type="text" oninput="filterCountriesList()" placeholder="Search country or code" class="flex-1 border border-gray-300 rounded px-3 py-1.5 text-xs text-gray-800 focus:outline-none focus:border-gray-500 uppercase" />
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="filterCountriesList()" class="bg-[#3a374e] text-white text-xs font-medium px-7 py-2 rounded-full shadow-xs hover:opacity-95 transition">
+              Search
+            </button>
+            <button type="button" onclick="resetCountrySearch()" class="bg-[#3a374e] text-white text-xs font-medium px-7 py-2 rounded-full shadow-xs hover:opacity-95 transition">
+              Back
+            </button>
+          </div>
+
+          <div id="countryCountLabel" class="text-[11px] text-gray-500 font-medium"></div>
+        </div>
+
+        <!-- Rate Details Box (Shows when Find Rate is clicked) -->
+        <div id="selectedCountryRateCard" class="hidden bg-[#fff8f2] border border-orange-200 rounded-md p-4 shadow-xs space-y-2">
+          <div class="flex items-center justify-between border-b border-orange-100 pb-2">
+            <h3 id="rateModalTitle" class="text-sm font-bold text-[#e85c1b] uppercase"></h3>
+            <button type="button" onclick="closeCountryRateCard()" class="text-gray-500 hover:text-gray-800 text-lg leading-none">&times;</button>
+          </div>
+          <div id="rateModalBody" class="text-xs text-gray-800 space-y-1"></div>
+          <div class="pt-1 flex gap-2">
+            <button type="button" onclick="openPickupRequest()" class="tpc-red text-white text-[11px] font-medium px-4 py-1.5 rounded-full">
+              Book Shipment
+            </button>
+            <button type="button" onclick="openVolumetricWeight()" class="border border-gray-400 text-gray-700 text-[11px] font-medium px-4 py-1.5 rounded-full">
+              Volumetric Calc
+            </button>
+          </div>
+        </div>
+
+        <!-- Country Cards List -->
+        <div id="countriesListContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer id="footerSection" class="mt-auto">
       <div class="tpc-dark-purple text-white px-5 py-8 text-center">
@@ -1524,7 +1578,7 @@
           <button type="button" onclick="appendBotChatMessage('Please enter PIN code in the main page or contact your nearest TPC branch.')" class="chat-option-pill">Check PIN code served by TPC</button>
           <button type="button" onclick="appendBotChatMessage('We serve over 70,000 destinations across India and 200+ countries.')" class="chat-option-pill">Check destination served by TPC</button>
           <button type="button" onclick="appendBotChatMessage('For service issues or complaints, please reach out to Customer Care or email ho@tpcglobe.com.')" class="chat-option-pill">Register a complaint</button>
-          <button type="button" onclick="openVolumetricWeight(); toggleChatBox();" class="chat-option-pill">Check rates</button>
+          <button type="button" onclick="openRateFinder(); toggleChatBox();" class="chat-option-pill">Check rates</button>
           <button type="button" onclick="resetChatConversation(); toggleChatBox();" class="chat-option-pill">End Chat</button>
         </div>
         <div id="chatMessagesContainer" class="space-y-2.5"></div>
@@ -1576,6 +1630,142 @@
         ]
       }
     };
+
+    const worldCountries = [
+      ["AFGHANISTAN", "KBL"], ["ALBANIA", "TIR"], ["ALGERIA", "ALG"], ["AMERICAN SAMOA", "ASA"],
+      ["ANDORRA", "ALV"], ["ANGOLA", "LAD"], ["ANGUILLA", "AXA"], ["ANTIGUA AND BARBUDA", "ANU"],
+      ["ARGENTINA", "BUE"], ["ARMENIA", "EVN"], ["ARUBA", "AUA"], ["AUSTRALIA", "SYD"],
+      ["AUSTRIA", "VIE"], ["AZERBAIJAN", "GYD"], ["BAHAMAS", "NAS"], ["BAHRAIN", "BAH"],
+      ["BANGLADESH", "DAC"], ["BARBADOS", "BGI"], ["BELARUS", "MSQ"], ["BELGIUM", "BRU"],
+      ["BELIZE", "BZE"], ["BENIN", "COO"], ["BERMUDA", "BDA"], ["BHUTAN", "PBH"],
+      ["BOLIVIA", "LPB"], ["BOSNIA AND HERZEGOVINA", "SJJ"], ["BOTSWANA", "GBE"], ["BRAZIL", "SAO"],
+      ["BRITISH VIRGIN ISLANDS", "EIS"], ["BRUNEI DARUSSALAM", "BWN"], ["BULGARIA", "SOF"], ["BURKINA FASO", "OUA"],
+      ["BURUNDI", "BJM"], ["CAMBODIA", "PNH"], ["CAMEROON", "DLA"], ["CANADA", "YYZ"],
+      ["CAPE VERDE", "RAI"], ["CAYMAN ISLANDS", "GCM"], ["CENTRAL AFRICAN REPUBLIC", "BGF"], ["CHAD", "NDJ"],
+      ["CHILE", "SCL"], ["CHINA", "SHA"], ["COLOMBIA", "BOG"], ["COMOROS", "HAH"],
+      ["CONGO", "BZV"], ["CONGO, DEMOCRATIC REPUBLIC OF", "FIH"], ["COOK ISLANDS", "RAR"], ["COSTA RICA", "SJO"],
+      ["COTE D'IVOIRE", "ABJ"], ["CROATIA", "ZAG"], ["CUBA", "HAV"], ["CURACAO", "CUR"],
+      ["CYPRUS", "LCA"], ["CZECH REPUBLIC", "PRG"], ["DENMARK", "CPH"], ["DJIBOUTI", "JIB"],
+      ["DOMINICA", "DOM"], ["DOMINICAN REPUBLIC", "SDQ"], ["ECUADOR", "UIO"], ["EGYPT", "CAI"],
+      ["EL SALVADOR", "SAL"], ["EQUATORIAL GUINEA", "SSG"], ["ERITREA", "ASM"], ["ESTONIA", "TLL"],
+      ["ESWATINI", "MTS"], ["ETHIOPIA", "ADD"], ["FALKLAND ISLANDS", "MPN"], ["FAROE ISLANDS", "FAE"],
+      ["FIJI", "NAN"], ["FINLAND", "HEL"], ["FRANCE", "PAR"], ["FRENCH GUIANA", "CAY"],
+      ["FRENCH POLYNESIA", "PPT"], ["GABON", "LBV"], ["GAMBIA", "BJL"], ["GEORGIA", "TBS"],
+      ["GERMANY", "FRA"], ["GHANA", "ACC"], ["GIBRALTAR", "GIB"], ["GREECE", "ATH"],
+      ["GREENLAND", "GOH"], ["GRENADA", "GND"], ["GUADELOUPE", "PTP"], ["GUAM", "GUM"],
+      ["GUATEMALA", "GUA"], ["GUERNSEY", "GCI"], ["GUINEA", "CKY"], ["GUINEA-BISSAU", "OXB"],
+      ["GUYANA", "GEO"], ["HAITI", "PAP"], ["HONDURAS", "TGU"], ["HONG KONG", "HKG"],
+      ["HUNGARY", "BUD"], ["ICELAND", "KEF"], ["INDIA", "BOM"], ["INDONESIA", "JKT"],
+      ["IRAN", "THR"], ["IRAQ", "BGW"], ["IRELAND", "DUB"], ["ISLE OF MAN", "IOM"],
+      ["ISRAEL", "TLV"], ["ITALY", "ROM"], ["JAMAICA", "KIN"], ["JAPAN", "TYO"],
+      ["JERSEY", "JER"], ["JORDAN", "AMM"], ["KAZAKHSTAN", "ALA"], ["KENYA", "NBO"],
+      ["KIRIBATI", "TRW"], ["KOREA, NORTH", "FNJ"], ["KOREA, SOUTH", "SEL"], ["KOSOVO", "PRN"],
+      ["KUWAIT", "KWI"], ["KYRGYZSTAN", "FRU"], ["LAOS", "VTE"], ["LATVIA", "RIX"],
+      ["LEBANON", "BEY"], ["LESOTHO", "MSU"], ["LIBERIA", "ROB"], ["LIBYA", "TIP"],
+      ["LIECHTENSTEIN", "LIR"], ["LITHUANIA", "VNO"], ["LUXEMBOURG", "LUX"], ["MACAU", "MFM"],
+      ["MADAGASCAR", "TNR"], ["MALAWI", "LLW"], ["MALAYSIA", "KUL"], ["MALDIVES", "MLE"],
+      ["MALI", "BKO"], ["MALTA", "MLA"], ["MARSHALL ISLANDS", "MAJ"], ["MARTINIQUE", "FDF"],
+      ["MAURITANIA", "NKC"], ["MAURITIUS", "MRU"], ["MAYOTTE", "DZA"], ["MEXICO", "MEX"],
+      ["MICRONESIA", "PNI"], ["MOLDOVA", "KIV"], ["MONACO", "MCM"], ["MONGOLIA", "ULN"],
+      ["MONTENEGRO", "TGD"], ["MONTSERRAT", "MNI"], ["MOROCCO", "CAS"], ["MOZAMBIQUE", "MPM"],
+      ["MYANMAR", "RGN"], ["NAMIBIA", "WDH"], ["NAURU", "INU"], ["NEPAL", "KTM"],
+      ["NETHERLANDS", "AMS"], ["NEW CALEDONIA", "NOU"], ["NEW ZEALAND", "AKL"], ["NICARAGUA", "MGA"],
+      ["NIGER", "NIM"], ["NIGERIA", "LOS"], ["NIUE", "IUE"], ["NORFOLK ISLAND", "NLK"],
+      ["NORTH MACEDONIA", "SKP"], ["NORTHERN MARIANA ISLANDS", "SPN"], ["NORWAY", "OSL"], ["OMAN", "MCT"],
+      ["PAKISTAN", "KHI"], ["PALAU", "ROR"], ["PALESTINE", "GZA"], ["PANAMA", "PTY"],
+      ["PAPUA NEW GUINEA", "POM"], ["PARAGUAY", "ASU"], ["PERU", "LIM"], ["PHILIPPINES", "MNL"],
+      ["POLAND", "WAW"], ["PORTUGAL", "LIS"], ["PUERTO RICO", "SJU"], ["QATAR", "DOH"],
+      ["REUNION", "RUN"], ["ROMANIA", "BUH"], ["RUSSIA", "MOW"], ["RWANDA", "KGL"],
+      ["SAINT BARTHELEMY", "SBH"], ["SAINT HELENA", "ASI"], ["SAINT KITTS AND NEVIS", "SKB"], ["SAINT LUCIA", "SLU"],
+      ["SAINT MARTIN", "SFG"], ["SAINT PIERRE AND MIQUELON", "FSP"], ["SAINT VINCENT AND THE GRENADINES", "SVD"], ["SAMOA", "APW"],
+      ["SAN MARINO", "SMR"], ["SAO TOME AND PRINCIPE", "TMS"], ["SAUDI ARABIA", "RUH"], ["SENEGAL", "DKR"],
+      ["SERBIA", "BEG"], ["SEYCHELLES", "SEZ"], ["SIERRA LEONE", "FNA"], ["SINGAPORE", "SIN"],
+      ["SINT MAARTEN", "SXM"], ["SLOVAKIA", "BTS"], ["SLOVENIA", "LJU"], ["SOLOMON ISLANDS", "HIR"],
+      ["SOMALIA", "MGQ"], ["SOUTH AFRICA", "JNB"], ["SOUTH SUDAN", "JUB"], ["SPAIN", "MAD"],
+      ["SRI LANKA", "CMB"], ["SUDAN", "KRT"], ["SURINAME", "PBM"], ["SWEDEN", "STO"],
+      ["SWITZERLAND", "GVA"], ["SYRIA", "DAM"], ["TAIWAN", "TPE"], ["TAJIKISTAN", "DYU"],
+      ["TANZANIA", "DAR"], ["THAILAND", "BKK"], ["TIMOR-LESTE", "DIL"], ["TOGO", "LFW"],
+      ["TOKELAU", "TKF"], ["TONGA", "TBU"], ["TRINIDAD AND TOBAGO", "POS"], ["TUNISIA", "TUN"],
+      ["TURKEY", "IST"], ["TURKMENISTAN", "ASB"], ["TURKS AND CAICOS ISLANDS", "PLS"], ["TUVALU", "FUN"],
+      ["UGANDA", "EBB"], ["UKRAINE", "IEV"], ["UNITED ARAB EMIRATES", "DXB"], ["UNITED KINGDOM", "LON"],
+      ["UNITED STATES", "NYC"], ["URUGUAY", "MVD"], ["UZBEKISTAN", "TAS"], ["VANUATU", "VLI"],
+      ["VATICAN CITY", "VAT"], ["VENEZUELA", "CCS"], ["VIETNAM", "SGN"], ["WALLIS AND FUTUNA", "WLS"],
+      ["WESTERN SAHARA", "EUN"], ["YEMEN", "SAH"], ["ZAMBIA", "LUN"], ["ZIMBABWE", "HRE"]
+    ];
+
+    function renderCountriesList(list) {
+      const container = document.getElementById('countriesListContainer');
+      const countLabel = document.getElementById('countryCountLabel');
+      countLabel.innerText = `Showing ${list.length} of ${worldCountries.length} Countries`;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="border border-gray-200 rounded p-4 text-center text-xs text-gray-500">No matching country found.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(([name, code]) => {
+        const safeName = name.replace(/'/g, "\\'");
+        const safeCode = code.replace(/'/g, "\\'");
+        return `
+          <div class="bg-white border border-gray-200 shadow-xs px-4 py-3.5 space-y-2">
+            <div class="text-[12px] text-gray-800 font-normal">Country Name - ${name}</div>
+            <div class="text-[12px] text-gray-800 font-normal">Country Code - ${code}</div>
+            <div class="pt-0.5">
+              <button type="button" onclick="showCountryRate('${safeName}', '${safeCode}')" class="bg-[#e8651a] hover:bg-[#d3560e] text-white text-[11.5px] font-medium px-4 py-1.5 rounded-[3px] shadow-2xs transition">
+                Find Rate
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterCountriesList() {
+      const query = document.getElementById('countrySearchInput').value.trim().toUpperCase();
+      if (!query) {
+        renderCountriesList(worldCountries);
+        return;
+      }
+      const filtered = worldCountries.filter(([name, code]) =>
+        name.includes(query) || code.includes(query)
+      );
+      renderCountriesList(filtered);
+    }
+
+    function resetCountrySearch() {
+      document.getElementById('countrySearchInput').value = "";
+      closeCountryRateCard();
+      renderCountriesList(worldCountries);
+    }
+
+    function showCountryRate(name, code) {
+      const card = document.getElementById('selectedCountryRateCard');
+      const title = document.getElementById('rateModalTitle');
+      const body = document.getElementById('rateModalBody');
+
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = (hash * 31 + name.charCodeAt(i)) % 900;
+      }
+      const baseRate = 1150 + (hash % 1800);
+      const addKgRate = 480 + (hash % 650);
+      const transitDays = 3 + (hash % 6);
+
+      title.innerText = `${name} (${code})`;
+      body.innerHTML = `
+        <div><b>Destination Hub Code:</b> ${code}</div>
+        <div><b>Est. Transit Time:</b> ${transitDays} - ${transitDays + 2} Working Days</div>
+        <div><b>Starting Document / Parcel Rate (up to 500g):</b> &#8377; ${baseRate}.00</div>
+        <div><b>Additional per kg (Volumetric / Actual):</b> &#8377; ${addKgRate}.00</div>
+        <div class="text-[11px] text-gray-500 pt-1">*Indicative tariff. Final charges depend on actual/volumetric weight, customs clearance &amp; applicable taxes.</div>
+      `;
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeCountryRateCard() {
+      document.getElementById('selectedCountryRateCard').classList.add('hidden');
+    }
 
     let currentSlide = 0;
     const totalSlides = 5;
@@ -1724,7 +1914,7 @@
     }
 
     function hideAllViews() {
-      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView', 'pickupRequestView', 'aboutUsSection'].forEach(id => {
+      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView', 'pickupRequestView', 'aboutUsSection', 'rateFinderView'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -1745,6 +1935,16 @@
       closeQuickLinks();
       hideAllViews();
       document.getElementById('aboutUsSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRateFinder() {
+      closeQuickLinks();
+      hideAllViews();
+      closeCountryRateCard();
+      document.getElementById('countrySearchInput').value = "";
+      renderCountriesList(worldCountries);
+      document.getElementById('rateFinderView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2139,7 +2339,6 @@
 
       let rawStatus = data.status || "Booked";
 
-      // Automatic 24-hour transition to Transit if bookedTimestamp is provided and >= 24h has passed
       const twentyFourHoursMs = 24 * 60 * 60 * 1000;
       if (data.bookedTimestamp && (Date.now() - Number(data.bookedTimestamp)) >= twentyFourHoursMs) {
         if (rawStatus.toLowerCase().trim() === "booked") {
@@ -2162,7 +2361,6 @@
       const innerDelivered = document.getElementById('innerDelivered');
       const progressLine = document.getElementById('progressLineActive');
 
-      // Reset dots & progress line, while keeping 📦 fixed on Booked
       iconBooked.classList.remove('opacity-0');
       iconTransit.classList.add('opacity-0');
       iconDelivered.classList.add('opacity-0');
@@ -2245,6 +2443,8 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      renderCountriesList(worldCountries);
+
       const params = new URLSearchParams(window.location.search);
       const urlId = params.get('id');
       const savedId = sessionStorage.getItem('activeTrackingId');
