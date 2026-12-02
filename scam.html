@@ -44,7 +44,7 @@
         </div>
         <h2 class="text-lg font-bold text-gray-900">Admin Login</h2>
         <p class="text-xs text-gray-500">Enter 4-digit Admin PIN to manage tracking</p>
-        <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-center text-base tracking-widest focus:outline-none focus:border-red-600" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        <input id="adminPinInput" type="password" type="password" placeholder="Enter Pin" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-center text-base tracking-widest focus:outline-none focus:border-red-600" onkeydown="if(event.key==='Enter') unlockAdmin()" />
         <p id="pinError" class="hidden text-xs text-red-600 font-medium">Incorrect PIN!</p>
         <button onclick="unlockAdmin()" class="w-full tpc-red text-white font-semibold py-2.5 rounded-lg text-sm shadow hover:bg-red-700 transition">
           Unlock Panel
