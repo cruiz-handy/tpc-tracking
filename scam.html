@@ -68,7 +68,6 @@
             </p>
           </div>
 
-          <!-- Toggle Switch UI -->
           <label class="relative inline-flex items-center cursor-pointer shrink-0">
             <input type="checkbox" id="bulkTransitSwitch" onchange="handleBulkTransitToggle(this)" class="sr-only peer">
             <div class="w-14 h-7 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-green-600"></div>
@@ -168,7 +167,7 @@
 
         <p id="createMsg" class="hidden text-xs font-semibold text-center py-1"></p>
 
-        <button onclick="createNewConsignment()" class="w-full tpc-red text-white font-semibold py-3 rounded-xl text-sm shadow hover:bg-red-700 transition">
+        <button id="savePublishBtn" onclick="createNewConsignment()" class="w-full tpc-red text-white font-semibold py-3 rounded-xl text-sm shadow hover:bg-red-700 transition">
           Save &amp; Publish Tracking ID
         </button>
       </section>
@@ -225,7 +224,6 @@
           </button>
         </div>
 
-        <!-- Live Preview of Selected ID's Timeline -->
         <div id="selectedIdPreviewBox" class="hidden bg-white border border-gray-200 rounded-xl p-4 space-y-2.5">
           <div class="flex items-center justify-between border-b border-gray-100 pb-2">
             <span id="previewHeaderTitle" class="text-xs font-bold text-[#da121a]"></span>
@@ -245,7 +243,6 @@
   </div>
 
   <script>
-    // Change this PIN if you want a custom password
     const ADMIN_PIN = "Gappzzefx@1";
 
     const firebaseConfig = {
@@ -262,6 +259,16 @@
     const db = firebase.database();
 
     let allConsignmentsCache = {};
+    let isDbListening = false;
+
+    function setDbBadge(connected, labelText) {
+      const badge = document.getElementById('dbStatusBadge');
+      if (!badge) return;
+      badge.innerText = labelText || (connected ? "Connected" : "Rule / Auth Error");
+      badge.className = connected
+        ? "text-[10px] bg-green-600 text-white px-2.5 py-1 rounded-full font-medium"
+        : "text-[10px] bg-red-600 text-white px-2.5 py-1 rounded-full font-medium";
+    }
 
     function unlockAdmin() {
       const entered = document.getElementById('adminPinInput').value.trim();
@@ -284,17 +291,33 @@
     });
 
     function startListeningFirebase() {
-      db.ref('consignments').on('value', (snap) => {
-        allConsignmentsCache = snap.val() || {};
-        updateCountsAndLists();
-      });
+      if (isDbListening) return;
+      isDbListening = true;
+
+      db.ref('consignments').on(
+        'value',
+        (snap) => {
+          setDbBadge(true, "Connected");
+          allConsignmentsCache = snap.val() || {};
+          updateCountsAndLists();
+        },
+        (err) => {
+          setDbBadge(false, "Read Denied");
+          console.error("Firebase read error:", err);
+          const msgEl = document.getElementById('createMsg');
+          if (msgEl) {
+            msgEl.className = "text-xs font-semibold text-center text-red-600";
+            msgEl.innerText = "Cannot read consignments: " + (err.message || "Permission denied");
+            msgEl.classList.remove('hidden');
+          }
+        }
+      );
     }
 
     function updateCountsAndLists() {
       const keys = Object.keys(allConsignmentsCache);
       document.getElementById('totalIdsCount').innerText = keys.length;
 
-      // Count how many have next-day scheduled In-Transit waiting
       let readyCount = 0;
       keys.forEach((id) => {
         const item = allConsignmentsCache[id];
@@ -309,7 +332,6 @@
         sw.checked = false;
       }
 
-      // Update datalist for quick search
       const datalist = document.getElementById('existingIdsDatalist');
       datalist.innerHTML = keys.map(k => `<option value="${k}">`).join('');
 
@@ -368,7 +390,6 @@
       document.getElementById('newTrackId').value = p + num;
     }
 
-    // 1. CREATE NEW TRACKING ID + OPTIONAL NEXT-DAY SCHEDULED TRANSIT
     function createNewConsignment() {
       const trackId = document.getElementById('newTrackId').value.trim().toUpperCase();
       const origin = document.getElementById('newOrigin').value.trim().toUpperCase();
@@ -382,6 +403,7 @@
       const presetFrom = document.getElementById('presetFrom').value.trim().toUpperCase() || bookArea || origin;
 
       const msgEl = document.getElementById('createMsg');
+      const btn = document.getElementById('savePublishBtn');
 
       if (!trackId || !origin || !destination || !bookArea) {
         msgEl.className = "text-xs font-semibold text-center text-red-600";
@@ -419,20 +441,33 @@
         };
       }
 
-      db.ref('consignments/' + trackId).set(payload).then(() => {
-        msgEl.className = "text-xs font-semibold text-center text-green-700";
-        msgEl.innerText = savePreset && presetArea
-          ? `✅ ${trackId} created! Next-day In-Transit (${presetArea}) saved for switch.`
-          : `✅ ${trackId} created and live on website!`;
-        msgEl.classList.remove('hidden');
+      btn.disabled = true;
+      btn.innerText = "Saving...";
 
-        document.getElementById('newTrackId').value = "";
-        document.getElementById('newBookArea').value = "";
-        document.getElementById('presetArea').value = "";
-      });
+      db.ref('consignments/' + trackId).set(payload)
+        .then(() => {
+          btn.disabled = false;
+          btn.innerText = "Save & Publish Tracking ID";
+          msgEl.className = "text-xs font-semibold text-center text-green-700";
+          msgEl.innerText = savePreset && presetArea
+            ? `✅ ${trackId} created! Next-day In-Transit (${presetArea}) saved for switch.`
+            : `✅ ${trackId} created and live on website!`;
+          msgEl.classList.remove('hidden');
+
+          document.getElementById('newTrackId').value = "";
+          document.getElementById('newBookArea').value = "";
+          document.getElementById('presetArea').value = "";
+        })
+        .catch((err) => {
+          btn.disabled = false;
+          btn.innerText = "Save & Publish Tracking ID";
+          setDbBadge(false, "Write Denied");
+          msgEl.className = "text-xs font-semibold text-center text-red-600";
+          msgEl.innerText = "Save failed: " + (err.message || "Permission denied by Firebase Rules");
+          msgEl.classList.remove('hidden');
+        });
     }
 
-    // 2. ONE-CLICK MASTER SWITCH: PUSH ALL SCHEDULED ITEMS TO IN-TRANSIT
     function handleBulkTransitToggle(checkbox) {
       if (!checkbox.checked) return;
 
@@ -466,7 +501,6 @@
           from: sched.from || item.origin
         };
 
-        // Prepend new event to top of timeline (bottom-up display)
         const updatedTimeline = [newTopEvent, ...oldTimeline];
 
         updates[`consignments/${id}/status`] = "In Transit";
@@ -477,14 +511,19 @@
         updates[`consignments/${id}/scheduledTransit/pending`] = false;
       });
 
-      db.ref().update(updates).then(() => {
-        bulkMsg.innerText = `🚀 Activated! ${pendingIds.length} shipment(s) updated to In Transit on live site.`;
-        bulkMsg.classList.remove('hidden');
-        setTimeout(() => bulkMsg.classList.add('hidden'), 5000);
-      });
+      db.ref().update(updates)
+        .then(() => {
+          bulkMsg.innerText = `🚀 Activated! ${pendingIds.length} shipment(s) updated to In Transit on live site.`;
+          bulkMsg.classList.remove('hidden');
+          setTimeout(() => bulkMsg.classList.add('hidden'), 5000);
+        })
+        .catch((err) => {
+          checkbox.checked = false;
+          bulkMsg.innerText = "Update failed: " + (err.message || "Permission denied");
+          bulkMsg.classList.remove('hidden');
+        });
     }
 
-    // 3. MANUAL TIMELINE STEP UPDATE
     function autoSyncMainStatus() {
       const fmt = document.getElementById('updFormatTitle').value;
       const statusSel = document.getElementById('updMainStatus');
@@ -567,23 +606,28 @@
         time: now.fullTime,
         headline: headline,
         timeline: updatedTimeline
-      }).then(() => {
-        msgEl.className = "text-xs font-semibold text-center text-green-700";
-        msgEl.innerText = `✅ Updated ${id} (${fmtTitle} ${area})!`;
-        msgEl.classList.remove('hidden');
-        document.getElementById('updArea').value = "";
-        loadPreviewForUpdate();
-      });
+      })
+        .then(() => {
+          msgEl.className = "text-xs font-semibold text-center text-green-700";
+          msgEl.innerText = `✅ Updated ${id} (${fmtTitle} ${area})!`;
+          msgEl.classList.remove('hidden');
+          document.getElementById('updArea').value = "";
+          loadPreviewForUpdate();
+        })
+        .catch((err) => {
+          msgEl.className = "text-xs font-semibold text-center text-red-600";
+          msgEl.innerText = "Update failed: " + (err.message || "Permission denied");
+          msgEl.classList.remove('hidden');
+        });
     }
 
-    // 4. ALL IDS LIST VIEW
     function renderAllIdsList() {
       const container = document.getElementById('allConsignmentsContainer');
       const filter = (document.getElementById('listFilterInput').value || "").trim().toUpperCase();
       const keys = Object.keys(allConsignmentsCache).reverse();
 
       const filtered = keys.filter(id => {
-        const d = allConsignmentsCache[id];
+        const d = allConsignmentsCache[id] || {};
         return id.includes(filter) || (d.origin || "").includes(filter) || (d.destination || "").includes(filter);
       });
 
@@ -593,7 +637,7 @@
       }
 
       container.innerHTML = filtered.map(id => {
-        const d = allConsignmentsCache[id];
+        const d = allConsignmentsCache[id] || {};
         const hasPending = d.scheduledTransit && d.scheduledTransit.pending === true;
         const statusColor = (d.status || "").includes("Delivered")
           ? "bg-green-100 text-green-800"
