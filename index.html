@@ -159,7 +159,7 @@
         <button onclick="openPickupRequest(); toggleMenu()" class="tpc-red text-white font-medium text-sm px-6 py-2.5 rounded-full w-44 text-center leading-tight shadow">
           Request a<br>Pickup
         </button>
-        <button class="border border-gray-500 text-black font-medium text-sm px-6 py-2.5 rounded-2xl w-44 text-center leading-tight">
+        <button onclick="openCustomerCare(); toggleMenu()" class="border border-gray-500 text-black font-medium text-sm px-6 py-2.5 rounded-2xl w-44 text-center leading-tight">
           Customer<br>Care
         </button>
         <button class="border border-gray-500 text-black font-medium text-sm px-6 py-2 rounded-full text-center">
@@ -606,7 +606,7 @@
 
           <div class="flex items-center justify-between mt-5 pt-3 border-t border-gray-100">
             <span class="text-xs font-normal text-gray-700 text-left">If there is any service<br>issue</span>
-            <button class="border border-[#da121a] text-[#da121a] font-medium text-xs px-5 py-2 rounded-full">
+            <button onclick="openCustomerCare('complaint')" class="border border-[#da121a] text-[#da121a] font-medium text-xs px-5 py-2 rounded-full">
               Register<br>Complaint
             </button>
           </div>
@@ -1444,6 +1444,266 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 11: CUSTOMER CARE ==================== -->
+    <section id="customerCareView" class="hidden flex-1 bg-white pb-8">
+      <!-- Banner -->
+      <div class="relative h-28 w-full bg-gradient-to-r from-[#2c2942] via-[#3a3654] to-[#4c466b] flex items-center px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-black/25"></div>
+        <div class="relative z-10 text-white text-[17px] font-medium flex items-center gap-2">
+          <button onclick="goHome()" class="hover:underline">Home</button>
+          <span class="text-gray-300">&rsaquo;</span>
+          <span>Customer Care</span>
+        </div>
+      </div>
+
+      <!-- Main Action Buttons (IMG_5459) -->
+      <div id="ccMainMenu" class="px-6 pt-8 space-y-4">
+        <button type="button" onclick="openCustomerCareSub('complaint')" class="w-full max-w-[230px] tpc-red text-white font-semibold text-xs tracking-wide uppercase py-3.5 px-5 rounded-full shadow flex items-center justify-center gap-2.5 hover:bg-red-700 transition">
+          <span>📋</span>
+          <span>REGISTER COMPLAINT</span>
+        </button>
+
+        <button type="button" onclick="openCustomerCareSub('query')" class="w-full max-w-[230px] tpc-dark-purple text-white font-semibold text-xs tracking-wide uppercase py-3.5 px-5 rounded-full shadow flex items-center justify-center gap-2.5 hover:opacity-95 transition">
+          <span>📍</span>
+          <span>TRACK QUERY STATUS</span>
+        </button>
+
+        <button type="button" onclick="openCustomerCareSub('feedback')" class="w-full max-w-[230px] tpc-dark-purple text-white font-semibold text-xs tracking-wide uppercase py-3.5 px-5 rounded-full shadow flex items-center justify-center gap-2.5 hover:opacity-95 transition">
+          <span>📝</span>
+          <span>FEEDBACK</span>
+        </button>
+      </div>
+
+      <!-- Sub-View A: Ticket Registration Form / Complaint (IMG_5460 & IMG_5461) -->
+      <div id="ccComplaintPanel" class="hidden px-4 pt-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[20px] font-semibold text-gray-800">Ticket Registration Form</h2>
+          <button type="button" onclick="backToCustomerCareMenu()" class="text-xs text-[#da121a] font-medium underline">Back</button>
+        </div>
+
+        <!-- Complaint Details -->
+        <div class="border border-gray-300 rounded-md overflow-hidden bg-white shadow-2xs">
+          <div class="tpc-dark-purple text-white text-xs font-semibold px-3.5 py-2.5">Complaint Details</div>
+          <div class="p-3.5 space-y-3 text-xs">
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">ConsignmentNo*</label>
+              <input id="ccConsignmentNo" type="text" placeholder="ENTER CONSIGNMENT NO" class="w-full border border-gray-300 rounded px-3 py-2 uppercase focus:outline-none focus:border-red-600" />
+            </div>
+
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">Booking Date*</label>
+              <input id="ccBookingDate" type="date" class="w-full border border-gray-300 rounded px-3 py-2 text-gray-700 focus:outline-none focus:border-red-600" />
+            </div>
+
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">Booking Station*</label>
+              <input id="ccBookingStation" type="text" placeholder="ENTER BOOKING STN" class="w-full border border-gray-300 rounded px-3 py-2 uppercase focus:outline-none focus:border-red-600" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-medium text-gray-800 mb-1">Weight*</label>
+                <input id="ccWeight" type="number" step="any" min="0" placeholder="ENTER WEIGHT" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+              </div>
+              <div>
+                <label class="block font-medium text-gray-800 mb-1">Piece*</label>
+                <input id="ccPiece" type="number" min="1" value="1" placeholder="ENTER PIECES" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-medium text-gray-800 mb-1">Content*</label>
+                <input id="ccContent" type="text" placeholder="ENTER CONTENT" class="w-full border border-gray-300 rounded px-3 py-2 uppercase focus:outline-none focus:border-red-600" />
+              </div>
+              <div>
+                <label class="block font-medium text-gray-800 mb-1">Declared Value</label>
+                <input id="ccDeclaredValue" type="number" min="0" placeholder="ENTER DECLARED" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-medium text-gray-800 mb-1 leading-snug">Please mention about your complaint in short</label>
+              <input id="ccComplaintNotes" type="text" placeholder="ENTER CUSTOMER NOTES" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipper Details -->
+        <div class="border border-gray-300 rounded-md overflow-hidden bg-white shadow-2xs">
+          <div class="tpc-dark-purple text-white text-xs font-semibold px-3.5 py-2.5">Shipper Details</div>
+          <div class="p-3.5 space-y-3 text-xs">
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">Name*</label>
+              <input id="ccShipperName" type="text" placeholder="ENTER NAME" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">MobileNo*</label>
+              <input id="ccShipperMobile" type="tel" placeholder="ENTER MOBILE NO" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">Address*</label>
+              <input id="ccShipperAddress" type="text" placeholder="ENTER ADDRESS" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">Client Code</label>
+              <input id="ccClientCode" type="text" placeholder="CLIENT" class="w-full border border-gray-300 rounded px-3 py-2 uppercase focus:outline-none focus:border-red-600" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">Pincode</label>
+              <input id="ccShipperPincode" type="text" placeholder="ENTER PINCODE" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Receiver Details -->
+        <div class="border border-gray-300 rounded-md overflow-hidden bg-white shadow-2xs">
+          <div class="tpc-dark-purple text-white text-xs font-semibold px-3.5 py-2.5">Receiver Details</div>
+          <div class="p-3.5 space-y-3 text-xs">
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">Name*</label>
+              <input id="ccReceiverName" type="text" placeholder="ENTER NAME" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">Address* <span class="text-[#da121a]">(Need Complete Address)</span></label>
+              <input id="ccReceiverAddress" type="text" placeholder="ENTER ADDRESS" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-800 mb-1">MobileNo*</label>
+              <input id="ccReceiverMobile" type="tel" placeholder="ENTER MOBILE NO" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 items-end">
+              <div>
+                <label class="block font-medium text-gray-800 mb-1 leading-tight">To Address Pincode* (For unknown: 0)</label>
+                <input id="ccReceiverPincode" type="text" placeholder="ENTER PINCODE" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-red-600" />
+              </div>
+              <div>
+                <label class="block font-medium text-gray-800 mb-1">Delivery Station*</label>
+                <select id="ccDeliveryStation" class="w-full border border-gray-300 rounded px-2.5 py-2 bg-white focus:outline-none focus:border-red-600">
+                  <option value="">Select</option>
+                  <option value="KOCHI">KOCHI</option>
+                  <option value="CHENNAI">CHENNAI</option>
+                  <option value="BENGALURU">BENGALURU</option>
+                  <option value="MUMBAI">MUMBAI</option>
+                  <option value="DELHI">DELHI</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registered By -->
+        <div class="border border-gray-300 rounded-md overflow-hidden bg-white shadow-2xs">
+          <div class="tpc-dark-purple text-white text-xs font-semibold px-3.5 py-2.5">Registered By</div>
+          <div class="p-3.5 space-y-2.5 text-xs text-gray-800">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="ccRegisteredBy" value="Shipper" checked class="tpc-radio" />
+              <span>I am the Shipper</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="ccRegisteredBy" value="Receiver" class="tpc-radio" />
+              <span>I am the Receiver</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Terms & Condition -->
+        <div class="border border-gray-300 rounded-md overflow-hidden bg-white shadow-2xs">
+          <div class="tpc-dark-purple text-white text-xs font-semibold px-3.5 py-2.5">Terms &amp; Condition</div>
+          <div class="p-3.5 text-xs text-gray-700 leading-relaxed">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="ccConsentCheck" type="checkbox" class="mt-1 w-4 h-4 accent-[#da121a] shrink-0" />
+              <span>I hereby give my consent to receive communications from The Professional Couriers via WhatsApp and/or SMS. These messages may include service updates, order confirmations, marketing offers, and other relevant information.</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="ccComplaintMsg" class="hidden text-xs font-semibold text-center"></p>
+
+        <div>
+          <button type="button" onclick="submitComplaintTicket()" class="bg-[#e57373] hover:bg-[#da121a] text-white font-semibold text-sm px-8 py-2.5 rounded-full shadow transition">
+            Register
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-View B: Track Query Status (IMG_5462) -->
+      <div id="ccQueryPanel" class="hidden px-4 pt-7 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[22px] font-semibold text-gray-800">Track Query Status</h2>
+          <button type="button" onclick="backToCustomerCareMenu()" class="text-xs text-[#da121a] font-medium underline">Back</button>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 bg-white shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-800">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="ccQueryType" value="consignment" checked onchange="updateQueryPlaceholder()" class="tpc-radio" />
+              <span>Consignment Number</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="ccQueryType" value="crmid" onchange="updateQueryPlaceholder()" class="tpc-radio" />
+              <span>CRMID No</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="ccQueryType" value="mobile" onchange="updateQueryPlaceholder()" class="tpc-radio" />
+              <span>Customer Mobile No <span class="text-[11px] text-gray-600">(Last booked details can be fetched)</span></span>
+            </label>
+          </div>
+
+          <input id="ccQueryInput" type="text" placeholder="Enter Consignment Number" class="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs uppercase focus:outline-none focus:border-red-600" />
+
+          <button type="button" onclick="searchQueryStatus()" class="tpc-red hover:bg-red-700 text-white font-semibold text-xs px-8 py-2.5 rounded-full shadow transition">
+            Search
+          </button>
+
+          <div id="ccQueryResult" class="hidden border-t border-gray-100 pt-3 text-xs text-gray-800 space-y-1"></div>
+        </div>
+      </div>
+
+      <!-- Sub-View C: Feedback Form (IMG_5463) -->
+      <div id="ccFeedbackPanel" class="hidden px-5 pt-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="tpc-dark-purple text-white text-xs font-semibold uppercase tracking-wide px-5 py-2.5 rounded-md">
+            FEEDBACK
+          </span>
+          <button type="button" onclick="backToCustomerCareMenu()" class="text-xs text-[#da121a] font-medium underline">Back</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <select id="ccFbCountry" class="w-full border border-gray-300 rounded px-3.5 py-2.5 bg-white text-gray-700 focus:outline-none focus:border-red-600">
+            <option value="">*Country</option>
+            <option value="INDIA">INDIA</option>
+            <option value="UNITED ARAB EMIRATES">UNITED ARAB EMIRATES</option>
+            <option value="UNITED STATES">UNITED STATES</option>
+            <option value="UNITED KINGDOM">UNITED KINGDOM</option>
+            <option value="SINGAPORE">SINGAPORE</option>
+          </select>
+
+          <select id="ccFbStation" class="w-full border border-gray-300 rounded px-3.5 py-2.5 bg-white text-gray-700 focus:outline-none focus:border-red-600">
+            <option value="">*Station</option>
+            <option value="KOCHI">KOCHI</option>
+            <option value="CHENNAI">CHENNAI</option>
+            <option value="BENGALURU">BENGALURU</option>
+            <option value="MUMBAI">MUMBAI</option>
+            <option value="DELHI">DELHI</option>
+          </select>
+
+          <input id="ccFbName" type="text" placeholder="*Name" class="w-full border border-gray-300 rounded px-3.5 py-2.5 focus:outline-none focus:border-red-600" />
+          <input id="ccFbEmail" type="email" placeholder="*Email" class="w-full border border-gray-300 rounded px-3.5 py-2.5 focus:outline-none focus:border-red-600" />
+          <input id="ccFbMobile" type="tel" placeholder="*Mobile" class="w-full border border-gray-300 rounded px-3.5 py-2.5 focus:outline-none focus:border-red-600" />
+          <textarea id="ccFbMessage" rows="3" placeholder="*Message" class="w-full border border-gray-300 rounded px-3.5 py-2.5 focus:outline-none focus:border-red-600"></textarea>
+        </div>
+
+        <p id="ccFeedbackMsg" class="hidden text-xs font-semibold"></p>
+
+        <div>
+          <button type="button" onclick="submitCustomerFeedback()" class="tpc-red hover:bg-red-700 text-white font-semibold text-xs uppercase tracking-wide px-7 py-2.5 rounded-md shadow transition">
+            SUBMIT
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer id="footerSection" class="mt-auto">
       <div class="tpc-dark-purple text-white px-5 py-8 text-center">
@@ -1566,7 +1826,7 @@
           <button type="button" onclick="handleChatTrackOption()" class="chat-option-pill">Track your consignment</button>
           <button type="button" onclick="appendBotChatMessage('Please enter PIN code in the main page or contact your nearest TPC branch.')" class="chat-option-pill">Check PIN code served by TPC</button>
           <button type="button" onclick="appendBotChatMessage('We serve over 70,000 destinations across India and 200+ countries.')" class="chat-option-pill">Check destination served by TPC</button>
-          <button type="button" onclick="appendBotChatMessage('For service issues or complaints, please reach out to Customer Care or email ho@tpcglobe.com.')" class="chat-option-pill">Register a complaint</button>
+          <button type="button" onclick="toggleChatBox(); openCustomerCare('complaint');" class="chat-option-pill">Register a complaint</button>
           <button type="button" onclick="openRateFinder(); toggleChatBox();" class="chat-option-pill">Check rates</button>
           <button type="button" onclick="resetChatConversation(); toggleChatBox();" class="chat-option-pill">End Chat</button>
         </div>
@@ -1903,7 +2163,7 @@
     }
 
     function hideAllViews() {
-      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView', 'pickupRequestView', 'aboutUsSection', 'rateFinderView'].forEach(id => {
+      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView', 'pickupRequestView', 'aboutUsSection', 'rateFinderView', 'customerCareView'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -1935,6 +2195,223 @@
       renderCountriesList(worldCountries);
       document.getElementById('rateFinderView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCustomerCare(subTab = null) {
+      closeQuickLinks();
+      hideAllViews();
+      document.getElementById('customerCareView').classList.remove('hidden');
+      if (subTab) {
+        openCustomerCareSub(subTab);
+      } else {
+        backToCustomerCareMenu();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToCustomerCareMenu() {
+      document.getElementById('ccMainMenu').classList.remove('hidden');
+      document.getElementById('ccComplaintPanel').classList.add('hidden');
+      document.getElementById('ccQueryPanel').classList.add('hidden');
+      document.getElementById('ccFeedbackPanel').classList.add('hidden');
+    }
+
+    function openCustomerCareSub(mode) {
+      document.getElementById('ccMainMenu').classList.add('hidden');
+      document.getElementById('ccComplaintPanel').classList.add('hidden');
+      document.getElementById('ccQueryPanel').classList.add('hidden');
+      document.getElementById('ccFeedbackPanel').classList.add('hidden');
+
+      if (mode === 'complaint') {
+        document.getElementById('ccComplaintPanel').classList.remove('hidden');
+      } else if (mode === 'query') {
+        document.getElementById('ccQueryPanel').classList.remove('hidden');
+        updateQueryPlaceholder();
+      } else if (mode === 'feedback') {
+        document.getElementById('ccFeedbackPanel').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function submitComplaintTicket() {
+      const cNo = document.getElementById('ccConsignmentNo').value.trim().toUpperCase();
+      const bDate = document.getElementById('ccBookingDate').value;
+      const bStation = document.getElementById('ccBookingStation').value.trim().toUpperCase();
+      const weight = parseFloat(document.getElementById('ccWeight').value);
+      const piece = parseInt(document.getElementById('ccPiece').value, 10) || 1;
+      const content = document.getElementById('ccContent').value.trim();
+      const sName = document.getElementById('ccShipperName').value.trim();
+      const sMobile = document.getElementById('ccShipperMobile').value.trim();
+      const sAddress = document.getElementById('ccShipperAddress').value.trim();
+      const rName = document.getElementById('ccReceiverName').value.trim();
+      const rAddress = document.getElementById('ccReceiverAddress').value.trim();
+      const rMobile = document.getElementById('ccReceiverMobile').value.trim();
+      const rPincode = document.getElementById('ccReceiverPincode').value.trim();
+      const dStation = document.getElementById('ccDeliveryStation').value;
+      const regBy = document.querySelector('input[name="ccRegisteredBy"]:checked')?.value || "Shipper";
+      const consent = document.getElementById('ccConsentCheck').checked;
+      const msgEl = document.getElementById('ccComplaintMsg');
+
+      if (!cNo || !bDate || !bStation || isNaN(weight) || weight <= 0 || !content || !sName || !sMobile || !sAddress || !rName || !rAddress || !rMobile || !rPincode || !dStation) {
+        msgEl.className = "text-xs font-semibold text-center text-red-600";
+        msgEl.innerText = "Please fill all required (*) complaint, shipper, and receiver fields.";
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!consent) {
+        msgEl.className = "text-xs font-semibold text-center text-red-600";
+        msgEl.innerText = "Please accept the Terms & Condition consent checkbox.";
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      const ticketId = "CRM" + Math.floor(100000 + Math.random() * 900000);
+      const ticketData = {
+        ticketId,
+        consignmentNo: cNo,
+        bookingDate: bDate,
+        bookingStation: bStation,
+        weight,
+        piece,
+        content,
+        declaredValue: document.getElementById('ccDeclaredValue').value.trim() || "0",
+        notes: document.getElementById('ccComplaintNotes').value.trim(),
+        shipper: {
+          name: sName,
+          mobile: sMobile,
+          address: sAddress,
+          clientCode: document.getElementById('ccClientCode').value.trim().toUpperCase(),
+          pincode: document.getElementById('ccShipperPincode').value.trim()
+        },
+        receiver: {
+          name: rName,
+          address: rAddress,
+          mobile: rMobile,
+          pincode: rPincode,
+          deliveryStation: dStation
+        },
+        registeredBy: regBy,
+        status: "Open",
+        createdAt: Date.now()
+      };
+
+      if (db) {
+        db.ref('complaints/' + ticketId).set(ticketData).catch(() => {});
+      }
+
+      msgEl.className = "text-xs font-semibold text-center text-green-700";
+      msgEl.innerText = `Ticket registered! Your CRMID is ${ticketId}.`;
+      msgEl.classList.remove('hidden');
+    }
+
+    function updateQueryPlaceholder() {
+      const selected = document.querySelector('input[name="ccQueryType"]:checked')?.value || "consignment";
+      const input = document.getElementById('ccQueryInput');
+      if (selected === "crmid") {
+        input.placeholder = "Enter CRMID No (e.g. CRM123456)";
+      } else if (selected === "mobile") {
+        input.placeholder = "Enter Customer Mobile No";
+      } else {
+        input.placeholder = "Enter Consignment Number";
+      }
+      document.getElementById('ccQueryResult').classList.add('hidden');
+    }
+
+    function searchQueryStatus() {
+      const selected = document.querySelector('input[name="ccQueryType"]:checked')?.value || "consignment";
+      const val = document.getElementById('ccQueryInput').value.trim().toUpperCase();
+      const resBox = document.getElementById('ccQueryResult');
+
+      if (!val) {
+        resBox.className = "border-t border-gray-100 pt-3 text-xs text-red-600 font-medium";
+        resBox.innerText = "Please enter a value to search.";
+        resBox.classList.remove('hidden');
+        return;
+      }
+
+      if (selected === "consignment") {
+        fetchValidConsignmentData(val).then((found) => {
+          resBox.className = "border-t border-gray-100 pt-3 text-xs text-gray-800 space-y-1";
+          if (!found) {
+            resBox.innerHTML = `<span class="text-red-600 font-medium">No consignment or query found for ${val}.</span>`;
+          } else {
+            const d = found.data || {};
+            resBox.innerHTML = `
+              <div class="font-semibold text-[#da121a]">Consignment: ${found.id}</div>
+              <div><b>Status:</b> ${d.status || "Booked"}</div>
+              <div><b>Route:</b> ${d.origin || "N/A"} &rarr; ${d.destination || "N/A"}</div>
+              <div><b>Latest Update:</b> ${d.headline || "Updated"}</div>
+            `;
+          }
+          resBox.classList.remove('hidden');
+        });
+        return;
+      }
+
+      if (db && selected === "crmid") {
+        db.ref('complaints/' + val).once('value').then((snap) => {
+          resBox.className = "border-t border-gray-100 pt-3 text-xs text-gray-800 space-y-1";
+          if (!snap.exists()) {
+            resBox.innerHTML = `<span class="text-red-600 font-medium">No ticket found for CRMID ${val}.</span>`;
+          } else {
+            const t = snap.val();
+            resBox.innerHTML = `
+              <div class="font-semibold text-[#da121a]">Ticket CRMID: ${t.ticketId}</div>
+              <div><b>Consignment No:</b> ${t.consignmentNo}</div>
+              <div><b>Status:</b> ${t.status || "Open"}</div>
+            `;
+          }
+          resBox.classList.remove('hidden');
+        }).catch(() => {
+          resBox.className = "border-t border-gray-100 pt-3 text-xs text-gray-700";
+          resBox.innerText = `Query status for ${val}: Under review by Customer Care.`;
+          resBox.classList.remove('hidden');
+        });
+        return;
+      }
+
+      resBox.className = "border-t border-gray-100 pt-3 text-xs text-gray-700";
+      resBox.innerText = `No recent query record found for ${val}.`;
+      resBox.classList.remove('hidden');
+    }
+
+    function submitCustomerFeedback() {
+      const country = document.getElementById('ccFbCountry').value;
+      const station = document.getElementById('ccFbStation').value;
+      const name = document.getElementById('ccFbName').value.trim();
+      const email = document.getElementById('ccFbEmail').value.trim();
+      const mobile = document.getElementById('ccFbMobile').value.trim();
+      const message = document.getElementById('ccFbMessage').value.trim();
+      const msgEl = document.getElementById('ccFeedbackMsg');
+
+      if (!country || !station || !name || !email || !mobile || !message) {
+        msgEl.className = "text-xs font-semibold text-red-600";
+        msgEl.innerText = "Please fill all required (*) feedback fields.";
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      if (db) {
+        db.ref('feedbacks').push({
+          country,
+          station,
+          name,
+          email,
+          mobile,
+          message,
+          createdAt: Date.now()
+        }).catch(() => {});
+      }
+
+      msgEl.className = "text-xs font-semibold text-green-700";
+      msgEl.innerText = "Thank you! Your feedback has been submitted.";
+      msgEl.classList.remove('hidden');
+
+      document.getElementById('ccFbName').value = "";
+      document.getElementById('ccFbEmail').value = "";
+      document.getElementById('ccFbMobile').value = "";
+      document.getElementById('ccFbMessage').value = "";
     }
 
     function openMeasurementConversion() {
