@@ -1704,6 +1704,20 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 12: FOOTER IMPORTANT LINKS VIEW ==================== -->
+    <section id="footerLinksView" class="hidden flex-1 bg-white pb-8">
+      <div class="relative h-28 w-full bg-gradient-to-r from-[#2c2942] via-[#3a3654] to-[#4c466b] flex items-center px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-black/25"></div>
+        <div class="relative z-10 text-white text-[17px] font-medium flex items-center gap-2">
+          <button type="button" onclick="goHome()" class="hover:underline">Home</button>
+          <span class="text-gray-300">&rsaquo;</span>
+          <span id="footerSubTitle">Important Link</span>
+        </div>
+      </div>
+
+      <div id="footerSubContent" class="px-5 pt-6 space-y-4 text-xs text-gray-800 leading-relaxed"></div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer id="footerSection" class="mt-auto">
       <div class="tpc-dark-purple text-white px-5 py-8 text-center">
@@ -1711,14 +1725,30 @@
         <div class="w-14 h-0.5 bg-[#da121a] mx-auto mb-5"></div>
 
         <p class="text-[11.5px] leading-loose text-gray-200 font-normal mb-6">
-          Home &nbsp;|&nbsp; About Us &nbsp;|&nbsp; Services &nbsp;|&nbsp; Network &nbsp;|&nbsp;
-          Operations &nbsp;|&nbsp; Request a pickup &nbsp;|&nbsp; Log In &nbsp;|&nbsp;
-          Customer Care &nbsp;|&nbsp; Request to Patrons &nbsp;|&nbsp;
-          International Service Guide &nbsp;|&nbsp; Media Room &amp; Events &nbsp;|&nbsp;
-          FAQ &nbsp;|&nbsp; Contact Us &nbsp;|&nbsp; ProPremium &nbsp;|&nbsp; OTP Login &nbsp;|&nbsp;
-          ProPremium Login &nbsp;|&nbsp; Priority Class Login &nbsp;|&nbsp; Sitemap &nbsp;|&nbsp;
-          Careers &nbsp;|&nbsp; TPC Login &nbsp;|&nbsp; International &nbsp;|&nbsp; Domestic &nbsp;|&nbsp;
-          Android &nbsp;|&nbsp; Holiday List
+          <a href="#" onclick="goHome(); return false;" class="hover:underline">Home</a> &nbsp;|&nbsp;
+          <a href="#aboutUsSection" onclick="openAboutUs(); return false;" class="hover:underline">About Us</a> &nbsp;|&nbsp;
+          <a href="#servicesSection" onclick="goHome(); setTimeout(() => document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'}), 100); return false;" class="hover:underline">Services</a> &nbsp;|&nbsp;
+          <a href="#rateFinderView" onclick="openRateFinder(); return false;" class="hover:underline">Network</a> &nbsp;|&nbsp;
+          <a href="#operationsInfo" onclick="openFooterSubPage('operations'); return false;" class="hover:underline">Operations</a> &nbsp;|&nbsp;
+          <a href="#pickupRequestView" onclick="openPickupRequest(); return false;" class="hover:underline">Request a pickup</a> &nbsp;|&nbsp;
+          <a href="#loginHub" onclick="openFooterSubPage('login'); return false;" class="hover:underline">Log In</a> &nbsp;|&nbsp;
+          <a href="#customerCareView" onclick="openCustomerCare(); return false;" class="hover:underline">Customer Care</a> &nbsp;|&nbsp;
+          <a href="#requestToPatrons" onclick="openFooterSubPage('patrons'); return false;" class="hover:underline">Request to Patrons</a> &nbsp;|&nbsp;
+          <a href="#serviceGuideView" onclick="openServiceGuide(); return false;" class="hover:underline">International Service Guide</a> &nbsp;|&nbsp;
+          <a href="#mediaEvents" onclick="openFooterSubPage('media'); return false;" class="hover:underline">Media Room &amp; Events</a> &nbsp;|&nbsp;
+          <a href="#faqPage" onclick="openFooterSubPage('faq'); return false;" class="hover:underline">FAQ</a> &nbsp;|&nbsp;
+          <a href="#contactUsPage" onclick="openFooterSubPage('contact'); return false;" class="hover:underline">Contact Us</a> &nbsp;|&nbsp;
+          <a href="#proPremiumPage" onclick="openFooterSubPage('propremium'); return false;" class="hover:underline">ProPremium</a> &nbsp;|&nbsp;
+          <a href="#otpLoginPage" onclick="openFooterSubPage('otp'); return false;" class="hover:underline">OTP Login</a> &nbsp;|&nbsp;
+          <a href="#proPremiumLoginPage" onclick="openFooterSubPage('prologin'); return false;" class="hover:underline">ProPremium Login</a> &nbsp;|&nbsp;
+          <a href="#priorityLoginPage" onclick="openFooterSubPage('prioritylogin'); return false;" class="hover:underline">Priority Class Login</a> &nbsp;|&nbsp;
+          <a href="#sitemapPage" onclick="openFooterSubPage('sitemap'); return false;" class="hover:underline">Sitemap</a> &nbsp;|&nbsp;
+          <a href="#careersPage" onclick="openFooterSubPage('careers'); return false;" class="hover:underline">Careers</a> &nbsp;|&nbsp;
+          <a href="#tpcLoginPage" onclick="openFooterSubPage('tpclogin'); return false;" class="hover:underline">TPC Login</a> &nbsp;|&nbsp;
+          <a href="#internationalPage" onclick="openFooterSubPage('international'); return false;" class="hover:underline">International</a> &nbsp;|&nbsp;
+          <a href="#domesticPage" onclick="openFooterSubPage('domestic'); return false;" class="hover:underline">Domestic</a> &nbsp;|&nbsp;
+          <a href="https://play.google.com/store/apps/details?id=com.tpcgo.example" target="_blank" rel="noopener noreferrer" class="hover:underline">Android</a> &nbsp;|&nbsp;
+          <a href="#holidayListPage" onclick="openFooterSubPage('holidays'); return false;" class="hover:underline">Holiday List</a>
         </p>
 
         <div class="mb-6">
@@ -2163,7 +2193,7 @@
     }
 
     function hideAllViews() {
-      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView', 'pickupRequestView', 'aboutUsSection', 'rateFinderView', 'customerCareView'].forEach(id => {
+      ['homeView', 'massTrackingView', 'captchaView', 'trackResultView', 'measurementView', 'volumetricView', 'serviceGuideView', 'pickupRequestView', 'aboutUsSection', 'rateFinderView', 'customerCareView', 'footerLinksView'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -2230,6 +2260,234 @@
       } else if (mode === 'feedback') {
         document.getElementById('ccFeedbackPanel').classList.remove('hidden');
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openFooterSubPage(type) {
+      closeQuickLinks();
+      hideAllViews();
+
+      const titleEl = document.getElementById('footerSubTitle');
+      const boxEl = document.getElementById('footerSubContent');
+
+      const pages = {
+        operations: {
+          title: "Operations",
+          html: `
+            <h2 class="tpc-orange-text font-bold text-lg">Convenient. Systematic. Cost-Effective.</h2>
+            <p>All our operations are based on the hub &amp; spoke concept and aim to offer cost-effective, reliable and timely services as the key criterion. Through our extensive domestic and international network operations, we ensure the smooth and speedy movement of loads.</p>
+            <p>Our network across India encompasses over 200+ Major Hubs and 850+ support Hubs with more than 3300+ branches, ensuring our network's connectivity to 70,000+ Destinations in India.</p>
+            <p>Our International Gateways at Mumbai, Chennai, Kolkata &amp; New Delhi ensure smooth working for International Operations while co-ordinating with our International Business Associate hubs located at New York, Dubai, Singapore and London.</p>
+            <p>We execute the dispatch of our loads through our Fleet of Vehicles, Leased Railway Wagons, and via On Travel Courier (OTC) by Train or Transport. It is also carried out through On-Board Courier (OBC) by commercial flights and Special Messenger Services (SMS) across the Country.</p>
+            <h3 class="tpc-orange-text font-bold text-base pt-1">Complete Traceability</h3>
+            <p>We are committed to providing affordable delivery service adhering to strict time schedules while maintaining high-quality standards. Systematic documentation provides support for efficiency in operations and enables complete traceability of all consignments. Our advanced track and trace.</p>
+          `
+        },
+        login: {
+          title: "Log In",
+          html: `
+            <h2 class="text-base font-bold text-gray-900">Sign In</h2>
+            <div class="border border-gray-200 rounded-lg p-4 space-y-3 bg-gray-50">
+              <div class="font-semibold text-sm text-[#da121a]">Member (Stations &amp; Employees) / Client Sign In</div>
+              <input type="text" placeholder="Client ID / Station or Sub-branch code (e.g. BLR or BLRBSR)" class="w-full border border-gray-300 rounded px-3 py-2 text-xs bg-white" />
+              <input type="password" placeholder="Enter your password" class="w-full border border-gray-300 rounded px-3 py-2 text-xs bg-white" />
+              <input type="text" placeholder="Enter Captcha" class="w-full border border-gray-300 rounded px-3 py-2 text-xs bg-white" />
+              <button type="button" onclick="alert('Sign in request submitted.')" class="w-full tpc-red text-white font-semibold py-2.5 rounded text-xs">Sign in</button>
+            </div>
+          `
+        },
+        patrons: {
+          title: "Request to Patrons",
+          html: `
+            <h2 class="tpc-orange-text font-bold text-lg">Corporate Social Responsibility &amp; Patron Guidelines</h2>
+            <p>The Professional Couriers Charitable Trust was established in 2009 to provide financial assistance for medical care and disaster relief, including Kerala Flood Relief, Maharashtra Flood Relief, and Tamil Nadu Flood Relief.</p>
+            <p>Please never share OTP/payments via unofficial links or UPI requests. For any suspicious communication, contact <b>ho@tpcglobe.com</b>.</p>
+          `
+        },
+        media: {
+          title: "Media Room & Events",
+          html: `
+            <h2 class="tpc-orange-text font-bold text-lg">Media Room &amp; Events</h2>
+            <p>Updates on TPC GO app launch, community flood relief initiatives across states, and network milestones.</p>
+          `
+        },
+        faq: {
+          title: "FAQ",
+          html: `
+            <h2 class="tpc-orange-text font-bold text-lg">Frequently Asked Questions - FAQ</h2>
+            <p><b>1. How can I know whether a particular location is served by your company?</b><br>Click on Network and enter the destination name or its PIN code.</p>
+            <p><b>2. How can I find out the delivery status of my consignments?</b><br>Enter your consignment number with three alphabets station code prefix in the Tracking No box and click search.</p>
+            <p><b>3. How can I request you to pick up a courier?</b><br>Click on Pickup Request and enter your relevant details.</p>
+            <p><b>4. What are the customs requirement for despatch of International shipments?</b><br>Click on International documentation for relevant details.</p>
+            <p><b>5. What are the regulatory requirements for despatch of domestic consignments in India?</b><br>Click on Terms and conditions for relevant details.</p>
+            <p><b>6. How can I meet your representative to discuss about availing your services on a regular basis?</b><br>Go to Network and enter your city name. Click on name of the collection center for details of our local contact in your city.</p>
+          `
+        },
+        contact: {
+          title: "Contact Us",
+          html: `
+            <h2 class="text-base font-bold text-gray-900">Find a Branch</h2>
+            <input type="text" placeholder="Search by city, e.g. Chennai, Dubai, Kuwait" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <div class="border border-gray-200 rounded p-3 space-y-1">
+              <div class="font-bold text-sm">Corporate Office</div>
+              <div>No.1203/A, Bhumiraj Costarica, Plot No. 1 &amp; 2, Sector 18, Sanpada, Navi Mumbai - 400 705</div>
+              <div>Phone: 022 - 27813309 | Email: ho@tpcglobe.com</div>
+            </div>
+            <div class="border border-gray-200 rounded p-3 space-y-1">
+              <div class="font-bold text-sm">Cochin</div>
+              <div>33/1695D, Vivekananda Road, Vennala, Cochin - 682 028</div>
+              <div>Phone: 0484-4632331 | Operations: 0484-2807351 | Business enquiries: +91 9020632526 | Email: koc-mkt@tpcglobe.co.in</div>
+            </div>
+            <div class="border border-gray-200 rounded p-3 space-y-1">
+              <div class="font-bold text-sm">Chennai</div>
+              <div>17, Cathedral Garden Road, Nungambakkam, Chennai - 600 034</div>
+              <div>Customer care: 044-66202200/66202020 | Business enquiries: 044-45553222</div>
+            </div>
+            <div class="border border-gray-200 rounded p-3 space-y-1">
+              <div class="font-bold text-sm">Bengaluru</div>
+              <div>49/3, Professional House, Margosa Road, Between 16th &amp; 17th Cross, Malleswaram, Bengaluru - 560 055</div>
+              <div>Phone: 080-22110641-45</div>
+            </div>
+            <h3 class="font-bold text-sm text-gray-900 pt-1">Business associates abroad</h3>
+            <div class="border border-gray-200 rounded p-3 space-y-1">
+              <div class="font-bold text-sm">Dubai</div>
+              <div>P.O. Box No: 35200, Dubai - UAE | +971 50 6501290 | info@tpcuae.com</div>
+            </div>
+            <div class="border border-gray-200 rounded p-3 space-y-1">
+              <div class="font-bold text-sm">Singapore</div>
+              <div>30 Race Course Lane, #01-03 City Studios, Singapore - 218745 | +65-62910900 | customercare@tpcglobe.sg</div>
+            </div>
+          `
+        },
+        propremium: {
+          title: "ProPremium",
+          html: `
+            <h2 class="text-lg font-bold text-[#da121a]">Pro<span class="italic text-gray-700 font-normal">premium</span></h2>
+            <p>Priority express courier service designed for urgent and time-sensitive consignments.</p>
+          `
+        },
+        otp: {
+          title: "OTP Login",
+          html: `
+            <h2 class="text-base font-bold text-gray-900">OTP Login</h2>
+            <input type="text" placeholder="Enter Mobile Number or Login ID" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <button type="button" onclick="alert('OTP sent to registered contact.')" class="tpc-red text-white text-xs font-semibold px-5 py-2 rounded-full">Send OTP</button>
+          `
+        },
+        prologin: {
+          title: "ProPremium Login",
+          html: `
+            <h2 class="text-base font-bold text-gray-900">Pro<span class="italic text-gray-700 font-normal">premium</span> - Sign In</h2>
+            <input type="text" placeholder="Login ID" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <input type="password" placeholder="Password" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <input type="text" placeholder="Enter Captcha" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <div class="flex gap-4 text-xs text-gray-700">
+              <label class="flex items-center gap-1"><input type="radio" name="proLoginType" value="STD" /> STD</label>
+              <label class="flex items-center gap-1"><input type="radio" name="proLoginType" value="PEX" /> PEX</label>
+              <label class="flex items-center gap-1"><input type="radio" name="proLoginType" value="PRO" checked /> PRO</label>
+              <label class="flex items-center gap-1"><input type="radio" name="proLoginType" value="PRC" /> PRC</label>
+            </div>
+            <button type="button" onclick="alert('Signing in to ProPremium...')" class="w-full tpc-red text-white font-semibold py-2 rounded text-xs uppercase">SIGN IN</button>
+          `
+        },
+        prioritylogin: {
+          title: "Priority Class Login",
+          html: `
+            <h2 class="text-base font-bold text-gray-900">PRIORITY<span class="text-[#d4af37]">CLASS</span> - Sign In</h2>
+            <input type="text" placeholder="Login ID" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <input type="password" placeholder="Password" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <input type="text" placeholder="Enter Captcha" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <div class="flex gap-4 text-xs text-gray-700">
+              <label class="flex items-center gap-1"><input type="radio" name="prcLoginType" value="STD" /> STD</label>
+              <label class="flex items-center gap-1"><input type="radio" name="prcLoginType" value="PEX" /> PEX</label>
+              <label class="flex items-center gap-1"><input type="radio" name="prcLoginType" value="PRO" /> PRO</label>
+              <label class="flex items-center gap-1"><input type="radio" name="prcLoginType" value="PRC" checked /> PRC</label>
+            </div>
+            <button type="button" onclick="alert('Signing in to Priority Class...')" class="w-full tpc-red text-white font-semibold py-2 rounded text-xs uppercase">SIGN IN</button>
+          `
+        },
+        sitemap: {
+          title: "Sitemap",
+          html: `
+            <h2 class="tpc-orange-text font-bold text-lg">Sitemap</h2>
+            <ul class="list-disc pl-5 space-y-1 text-blue-700 font-medium">
+              <li><a href="#" onclick="goHome(); return false;" class="hover:underline">Home</a></li>
+              <li><a href="#" onclick="openAboutUs(); return false;" class="hover:underline">About Us</a></li>
+              <li><a href="#" onclick="openFooterSubPage('operations'); return false;" class="hover:underline">Operations</a></li>
+              <li><a href="#" onclick="openPickupRequest(); return false;" class="hover:underline">Request a Pickup</a></li>
+              <li><a href="#" onclick="openCustomerCare(); return false;" class="hover:underline">Customer care</a></li>
+              <li><a href="#" onclick="openFooterSubPage('patrons'); return false;" class="hover:underline">Request to patrons</a></li>
+              <li><a href="#" onclick="openMeasurementConversion(); return false;" class="hover:underline">Measurement Convertion</a></li>
+              <li><a href="#" onclick="openVolumetricWeight(); return false;" class="hover:underline">Volumetric Weight</a></li>
+              <li><a href="#" onclick="openServiceGuide(); return false;" class="hover:underline">Service Guide</a></li>
+              <li><a href="#" onclick="openFooterSubPage('faq'); return false;" class="hover:underline">FAQ</a></li>
+              <li><a href="#" onclick="openFooterSubPage('contact'); return false;" class="hover:underline">Contact Us</a></li>
+              <li><a href="#" onclick="openRateFinder(); return false;" class="hover:underline">Network</a></li>
+              <li><a href="#" onclick="openFooterSubPage('holidays'); return false;" class="hover:underline">Holiday List</a></li>
+            </ul>
+          `
+        },
+        careers: {
+          title: "Careers",
+          html: `
+            <h2 class="tpc-orange-text font-bold text-lg">Careers</h2>
+            <p>Join our operations, logistics, and customer support teams across India. Send your profile to <b>ho@tpcglobe.com</b>.</p>
+          `
+        },
+        tpclogin: {
+          title: "TPC Login",
+          html: `
+            <h2 class="text-base font-bold text-gray-900">Sign in</h2>
+            <input type="text" placeholder="Client ID / Station or Sub-branch code" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <input type="password" placeholder="Enter your password" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <input type="text" placeholder="Enter the captcha shown" class="w-full border border-gray-300 rounded px-3 py-2 text-xs" />
+            <button type="button" onclick="alert('Signing in...')" class="w-full tpc-red text-white font-semibold py-2 rounded text-xs">Sign in</button>
+          `
+        },
+        international: {
+          title: "International",
+          html: `
+            <h2 class="tpc-orange-text font-bold text-lg">International Service</h2>
+            <p><b>Global Express:</b> Worldwide document, package and consignment deliveries at competitive costs.</p>
+            <p><b>University Express:</b> Special messenger services for university applications and student documents overseas.</p>
+            <button type="button" onclick="openRateFinder()" class="tpc-red text-white text-xs font-semibold px-5 py-2 rounded-full">Check Country Rates</button>
+          `
+        },
+        domestic: {
+          title: "Domestic",
+          html: `
+            <h2 class="tpc-orange-text font-bold text-lg">National &amp; Domestic Service</h2>
+            <p><b>Express Service:</b> Time-sensitive documents &amp; parcels with next-day priority delivery across metros, cities and towns.</p>
+            <p><b>Surface Cargo:</b> Fleet vehicles, leased railway wagons and container LCVs for safe and timely bulk consignments.</p>
+            <p><b>Air Cargo:</b> Critical and priority shipments with door-to-door delivery within 24 to 48 hours.</p>
+            <p><b>Logistics Solutions, Pick it Pack it, Nation-wide Same Day Service, Mass Mail &amp; Advertising Material.</b></p>
+          `
+        },
+        holidays: {
+          title: "Holiday List - 2026",
+          html: `
+            <h2 class="text-base font-bold text-gray-900">Holiday List - 2026</h2>
+            <div class="border border-gray-200 rounded divide-y divide-gray-100">
+              <div class="p-2.5"><b>Republic Day</b><div class="text-[11px] text-gray-500">26-Jan-2026 (Monday)</div></div>
+              <div class="p-2.5"><b>Holi</b><div class="text-[11px] text-gray-500">04-Mar-2026 (Wednesday)</div></div>
+              <div class="p-2.5"><b>Eid-ul-Fitr</b><div class="text-[11px] text-gray-500">21-Mar-2026 (Saturday)</div></div>
+              <div class="p-2.5"><b>May Day</b><div class="text-[11px] text-gray-500">01-May-2026 (Friday)</div></div>
+              <div class="p-2.5"><b>Independence Day</b><div class="text-[11px] text-gray-500">15-Aug-2026 (Saturday)</div></div>
+              <div class="p-2.5"><b>Gandhi Jayanti</b><div class="text-[11px] text-gray-500">02-Oct-2026 (Friday)</div></div>
+              <div class="p-2.5"><b>Maha Ashtami</b><div class="text-[11px] text-gray-500">19-Oct-2026 (Monday)</div></div>
+              <div class="p-2.5"><b>Vijaya Dashami</b><div class="text-[11px] text-gray-500">20-Oct-2026 (Tuesday)</div></div>
+              <div class="p-2.5"><b>Diwali</b><div class="text-[11px] text-gray-500">08-Nov-2026 (Sunday)</div></div>
+              <div class="p-2.5"><b>Chhath Puja</b><div class="text-[11px] text-gray-500">15-Nov-2026 / 16-Nov-2026</div></div>
+              <div class="p-2.5"><b>Christmas</b><div class="text-[11px] text-gray-500">25-Dec-2026 (Friday)</div></div>
+            </div>
+          `
+        }
+      };
+
+      const selected = pages[type] || { title: "Important Link", html: "<p>Page details updated.</p>" };
+      titleEl.innerText = selected.title;
+      boxEl.innerHTML = selected.html;
+      document.getElementById('footerLinksView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
